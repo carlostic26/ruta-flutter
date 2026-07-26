@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:rutas_flutter/core/ads/ads_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -82,17 +81,23 @@ class _AppSupportState extends State<AppSupport> {
   Future<void> _showRewardedAd() async {
     if (_rewardedAd == null) {
       if (_rewardedAdAttempts <= maxAttempts) {
-        Fluttertoast.showToast(
-          msg: "Cargando anuncio... Por favor intenta de nuevo.",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Cargando anuncio...'),
+            duration: Duration(seconds: 3),
+            behavior: SnackBarBehavior.floating,
+            margin: EdgeInsets.only(bottom: 20.0, left: 10.0, right: 10.0),
+          ),
         );
         _createRewardedAd();
       } else {
-        Fluttertoast.showToast(
-          msg: "No hay anuncios disponibles en este momento. Vuelve más tarde.",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('No hay anuncios disponibles, intenta más tarde.'),
+            duration: Duration(seconds: 3),
+            behavior: SnackBarBehavior.floating,
+            margin: EdgeInsets.only(bottom: 20.0, left: 10.0, right: 10.0),
+          ),
         );
       }
       return;
@@ -112,10 +117,13 @@ class _AppSupportState extends State<AppSupport> {
         ad.dispose();
         _createRewardedAd();
         setState(() => _isLoading = false);
-        Fluttertoast.showToast(
-          msg: "Error al mostrar el anuncio",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Error al mostrar el anuncio. Inténtalo de nuevo.'),
+            duration: Duration(seconds: 3),
+            behavior: SnackBarBehavior.floating,
+            margin: EdgeInsets.only(bottom: 20.0, left: 10.0, right: 10.0),
+          ),
         );
       },
     );
@@ -161,10 +169,13 @@ class _AppSupportState extends State<AppSupport> {
 
     final hasConnection = await _checkInternetConnection();
     if (!hasConnection) {
-      Fluttertoast.showToast(
-        msg: "No hay conexión a internet. Conéctate para continuar.",
-        toastLength: Toast.LENGTH_LONG,
-        gravity: ToastGravity.BOTTOM,
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No tienes conexión a internet.'),
+          duration: Duration(seconds: 3),
+          behavior: SnackBarBehavior.floating,
+          margin: EdgeInsets.only(bottom: 20.0, left: 10.0, right: 10.0),
+        ),
       );
       return;
     }
