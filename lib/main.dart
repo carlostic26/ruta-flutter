@@ -5,6 +5,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:rutas_flutter/core/ads/ads_manager.dart';
+import 'package:rutas_flutter/core/app_config.dart';
 import 'package:rutas_flutter/core/database/database_helper.dart';
 import 'package:rutas_flutter/core/theme/theme_manager.dart';
 import 'package:rutas_flutter/core/theme/theme_notifier.dart';
@@ -49,6 +50,7 @@ void main() async {
   //LocalExamDataSource().printAllQuestions();
 
   await dotenv.load(fileName: '.env');
+  await AppConfig.loadVersionFromPubspec();
 
   final sharedPreferences = await SharedPreferences.getInstance();
 

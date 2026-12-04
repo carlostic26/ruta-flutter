@@ -54,6 +54,7 @@ flutter:
     - assets/animations/
     - assets/icons/bold_linea_asset.png
     - .env
+    - pubspec.yaml # Para mostrar la versión de la app en la UI (AppConfig)
 
   fonts:
     - family: Inter
