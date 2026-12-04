@@ -15,6 +15,7 @@ class LevelRepositoryImpl implements LevelRepository {
       'level',
       where: 'module = ?',
       whereArgs: [module],
+      orderBy: 'num_order ASC',
     );
 
     return List.generate(maps.length, (i) {

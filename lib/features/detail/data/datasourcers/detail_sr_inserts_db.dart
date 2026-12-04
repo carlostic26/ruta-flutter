@@ -10,25 +10,28 @@ class DetailSrLocalDatabaseHelper {
       await insertDetailsSrLevel4(db);
       await insertDetailsSrLevel5(db);
       await insertDetailsSrLevel6(db);
+      await insertDetailsSrLevel7(db);
+      await insertDetailsSrLevel8(db);
+      await insertDetailsSrLevel9(db);
     } catch (e) {
       debugPrint("Error inserting details sr: $e");
     }
   }
 
-  Future<void> insertDetailsSrLevel1(Database db) async {
+  Future<void> insertDetailsSrLevel5(Database db) async {
     try {
-      await _insertDetailsSrTopic1Level1(db); // Web Sockets
-      await _insertDetailsSrTopic2Level1(db); // GraphQL
+      await _insertDetailsSrTopic1Level5(db); // Web Sockets
+      await _insertDetailsSrTopic2Level5(db); // GraphQL
     } catch (e) {
-      debugPrint("Error inserting details sr level 1: $e");
+      debugPrint("Error inserting details sr level 5: $e");
     }
   }
 
-  Future<void> _insertDetailsSrTopic1Level1(Database db) async {
+  Future<void> _insertDetailsSrTopic1Level5(Database db) async {
     // Introducción a Web Sockets
     await db.insert('detail', {
       'id': 101,
-      'subtopic_id': 's01t01l01',
+      'subtopic_id': 's01t01l05',
       'module': 'Sr',
       'definition':
           'WebSockets proporcionan un canal de comunicación bidireccional y persistente entre un cliente y un servidor. A diferencia de HTTP, que es unidireccional, WebSockets permiten que el servidor envíe datos al cliente sin que este tenga que solicitarlos primero.\n\n'
@@ -59,7 +62,7 @@ channel.sink.close();
     // Uso para Comunicación en Tiempo Real
     await db.insert('detail', {
       'id': 102,
-      'subtopic_id': 's02t01l01',
+      'subtopic_id': 's02t01l05',
       'module': 'Sr',
       'definition':
           'WebSockets son ideales para aplicaciones que requieren actualizaciones en tiempo real como chats, dashboards financieros, juegos multijugador o sistemas de notificaciones.\n\n'
@@ -109,7 +112,7 @@ class WebSocketService {
     // Implementación en Flutter
     await db.insert('detail', {
       'id': 103,
-      'subtopic_id': 's03t01l01',
+      'subtopic_id': 's03t01l05',
       'module': 'Sr',
       'definition':
           'Integrar WebSockets en Flutter requiere considerar la arquitectura de la aplicación y cómo manejar los estados de conexión y los datos recibidos.\n\n'
@@ -149,11 +152,11 @@ class RealTimeDataWidget extends ConsumerWidget {
     });
   }
 
-  Future<void> _insertDetailsSrTopic2Level1(Database db) async {
+  Future<void> _insertDetailsSrTopic2Level5(Database db) async {
     // Introducción a GraphQL
     await db.insert('detail', {
       'id': 104,
-      'subtopic_id': 's01t02l01',
+      'subtopic_id': 's01t02l05',
       'module': 'Sr',
       'definition':
           'GraphQL es un lenguaje de consulta para APIs que permite a los clientes solicitar exactamente los datos que necesitan, evitando sobre-fetching o under-fetching común en REST.\n\n'
@@ -192,7 +195,7 @@ final variables = {'id': '123'};
     // Consultas y Mutaciones
     await db.insert('detail', {
       'id': 105,
-      'subtopic_id': 's02t02l01',
+      'subtopic_id': 's02t02l05',
       'module': 'Sr',
       'definition':
           'GraphQL distingue entre operaciones de lectura (consultas) y escritura (mutaciones), proporcionando una estructura clara para interactuar con la API.\n\n'
@@ -231,7 +234,7 @@ final result = await client.mutate(
     // Integración en Flutter
     await db.insert('detail', {
       'id': 106,
-      'subtopic_id': 's03t02l01',
+      'subtopic_id': 's03t02l05',
       'module': 'Sr',
       'definition':
           'Integrar GraphQL en Flutter requiere elegir un cliente adecuado (como graphql_flutter) y diseñar una arquitectura que maneje eficientemente el caching y las actualizaciones de UI.\n\n'
@@ -283,20 +286,20 @@ class UserProfile extends StatelessWidget {
     });
   }
 
-  Future<void> insertDetailsSrLevel2(Database db) async {
+  Future<void> insertDetailsSrLevel6(Database db) async {
     try {
-      await _insertDetailsSrTopic1Level2(db);
-      await _insertDetailsSrTopic2Level2(db);
+      await _insertDetailsSrTopic1Level6(db);
+      await _insertDetailsSrTopic2Level6(db);
     } catch (e) {
-      debugPrint("Error inserting details sr level 2: $e");
+      debugPrint("Error inserting details sr level 6: $e");
     }
   }
 
-  Future<void> _insertDetailsSrTopic1Level2(Database db) async {
+  Future<void> _insertDetailsSrTopic1Level6(Database db) async {
     // Optimización de Consultas en Firestore
     await db.insert('detail', {
       'id': 107,
-      'subtopic_id': 's01t01l02',
+      'subtopic_id': 's01t01l06',
       'module': 'Sr',
       'definition':
           'Optimizar consultas en Firestore es crucial para mantener bajos costos y buena performance, especialmente a medida que la aplicación escala.\n\n'
@@ -329,7 +332,7 @@ final nextPage = FirebaseFirestore.instance
     // Transacciones y Operaciones Atómicas
     await db.insert('detail', {
       'id': 108,
-      'subtopic_id': 's02t01l02',
+      'subtopic_id': 's02t01l06',
       'module': 'Sr',
       'definition':
           'Las transacciones en Firestore aseguran que operaciones múltiples se completen atómicamente, evitando estados inconsistentes cuando falla alguna parte de la operación.\n\n'
@@ -371,7 +374,7 @@ await batch.commit();
     // Seguridad y Reglas en Firestore
     await db.insert('detail', {
       'id': 109,
-      'subtopic_id': 's03t01l02',
+      'subtopic_id': 's03t01l06',
       'module': 'Sr',
       'definition':
           'Las reglas de seguridad en Firestore son fundamentales para proteger los datos y solo permitir acceso autorizado, funcionando como un firewall para tu base de datos.\n\n'
@@ -416,11 +419,11 @@ service cloud.firestore {
     });
   }
 
-  Future<void> _insertDetailsSrTopic2Level2(db) async {
+  Future<void> _insertDetailsSrTopic2Level6(db) async {
     // Optimización para Escalabilidad
     await db.insert('detail', {
       'id': 110,
-      'subtopic_id': 's01t02l02',
+      'subtopic_id': 's01t02l06',
       'module': 'Sr',
       'definition':
           'Optimizar Cloud Functions para escalabilidad implica diseñar funciones que puedan manejar picos de carga sin degradar el rendimiento o aumentar excesivamente los costos.\n\n'
@@ -465,7 +468,7 @@ async function processFileInBatches(file, {batchSize}) {
     // Procesamiento en Segundo Plano
     await db.insert('detail', {
       'id': 111,
-      'subtopic_id': 's02t02l02',
+      'subtopic_id': 's02t02l06',
       'module': 'Sr',
       'definition':
           'Cloud Functions es ideal para tareas en segundo plano que no requieren interacción inmediata del usuario, como procesamiento de datos, generación de reportes o envío de notificaciones.\n\n'
@@ -536,7 +539,7 @@ exports.processReportGeneration = functions
     // Seguridad en Cloud Functions
     await db.insert('detail', {
       'id': 112,
-      'subtopic_id': 's03t02l02',
+      'subtopic_id': 's03t02l06',
       'module': 'Sr',
       'definition':
           'La seguridad en Cloud Functions debe abordarse en múltiples niveles: autenticación, validación de entrada, control de acceso y protección de datos sensibles.\n\n'
@@ -775,21 +778,21 @@ final Animation<double> secondPart = Tween(begin: 0.0, end: 1.0).animate(
     });
   }
 
-  Future<void> insertDetailsSrLevel4(Database db) async {
+  Future<void> insertDetailsSrLevel1(Database db) async {
     try {
-      await _insertDetailsSrTopic1Level4(db);
-      await _insertDetailsSrTopic2Level4(db);
-      await _insertDetailsSrTopic3Level4(db);
+      await _insertDetailsSrTopic1Level1(db);
+      await _insertDetailsSrTopic2Level1(db);
+      await _insertDetailsSrTopic3Level1(db);
     } catch (e) {
-      debugPrint("Error inserting details sr level 4: $e");
+      debugPrint("Error inserting details sr level 1: $e");
     }
   }
 
-  Future<void> _insertDetailsSrTopic1Level4(Database db) async {
+  Future<void> _insertDetailsSrTopic1Level1(Database db) async {
     // Introducción a Render Objects
     await db.insert('detail', {
       'id': 116,
-      'subtopic_id': 's01t01l04',
+      'subtopic_id': 's01t01l01',
       'module': 'Sr',
       'definition':
           'Los Render Objects son los componentes de bajo nivel en Flutter responsables del layout, pintado y composición de los widgets en pantalla.\n\n'
@@ -834,7 +837,7 @@ class CustomWidget extends SingleChildRenderObjectWidget {
     // Widgets Personalizados con Render Objects
     await db.insert('detail', {
       'id': 117,
-      'subtopic_id': 's02t01l04',
+      'subtopic_id': 's02t01l01',
       'module': 'Sr',
       'definition':
           'Crear widgets personalizados usando Render Objects directamente permite un control total sobre el layout y rendering, útil para efectos visuales complejos o necesidades de performance crítica.\n\n'
@@ -917,7 +920,7 @@ class CircleShadowWidget extends LeafRenderObjectWidget {
     // Optimización de Render Objects
     await db.insert('detail', {
       'id': 118,
-      'subtopic_id': 's03t01l04',
+      'subtopic_id': 's03t01l01',
       'module': 'Sr',
       'definition':
           'Optimizar Render Objects es clave para lograr interfaces fluidas, especialmente en listas largas o animaciones complejas.\n\n'
@@ -985,11 +988,11 @@ class OptimizedRenderBox extends RenderBox {
     });
   }
 
-  Future<void> _insertDetailsSrTopic2Level4(Database db) async {
+  Future<void> _insertDetailsSrTopic2Level1(Database db) async {
     // Introducción a los 3 Árboles
     await db.insert('detail', {
       'id': 119,
-      'subtopic_id': 's01t02l04',
+      'subtopic_id': 's01t02l01',
       'module': 'Sr',
       'definition':
           'Flutter mantiene tres árboles principales durante la ejecución: Widget tree, Element tree y RenderObject tree, cada uno con responsabilidades específicas.\n\n'
@@ -1041,7 +1044,7 @@ class TreeDebugger extends StatelessWidget {
     // Depuración con los 3 Árboles
     await db.insert('detail', {
       'id': 120,
-      'subtopic_id': 's02t02l04',
+      'subtopic_id': 's02t02l01',
       'module': 'Sr',
       'definition':
           'Entender los tres árboles permite depurar problemas complejos de rendimiento, actualización de UI o comportamiento inesperado de widgets.\n\n'
@@ -1099,7 +1102,7 @@ class _DebuggingExampleState extends State<DebuggingExample> {
     // Optimización con los 3 Árboles
     await db.insert('detail', {
       'id': 121,
-      'subtopic_id': 's03t02l04',
+      'subtopic_id': 's03t02l01',
       'module': 'Sr',
       'definition':
           'Optimizar el rendimiento basado en el entendimiento de los tres árboles permite construir interfaces más eficientes con reconstrucciones mínimas.\n\n'
@@ -1171,11 +1174,11 @@ class CustomInheritedWidget extends InheritedWidget {
     });
   }
 
-  Future<void> _insertDetailsSrTopic3Level4(Database db) async {
+  Future<void> _insertDetailsSrTopic3Level1(Database db) async {
     // Introducción a la Inmutabilidad
     await db.insert('detail', {
       'id': 122,
-      'subtopic_id': 's01t03l04',
+      'subtopic_id': 's01t03l01',
       'module': 'Sr',
       'definition':
           'La inmutabilidad en Flutter se refiere a la práctica de crear objetos que no pueden modificarse después de su creación, favoreciendo la creación de nuevas instancias en lugar de la mutación.\n\n'
@@ -1241,7 +1244,7 @@ final user2 = user1.copyWith(name: 'Alice Smith');
     // Mejorar Rendimiento con Inmutabilidad
     await db.insert('detail', {
       'id': 123,
-      'subtopic_id': 's02t03l04',
+      'subtopic_id': 's02t03l01',
       'module': 'Sr',
       'definition':
           'La inmutabilidad puede mejorar el rendimiento en Flutter al permitir comparaciones rápidas de objetos y minimizar reconstrucciones innecesarias.\n\n'
@@ -1314,7 +1317,7 @@ class ExpensiveCalculation {
     // Comparación Inmutabilidad vs Mutabilidad
     await db.insert('detail', {
       'id': 124,
-      'subtopic_id': 's03t03l04',
+      'subtopic_id': 's03t03l01',
       'module': 'Sr',
       'definition':
           'La elección entre inmutabilidad y mutabilidad depende del contexto, y un desarrollador senior debe saber cuándo cada enfoque es apropiado.\n\n'
@@ -1398,19 +1401,19 @@ class HybridState {
     });
   }
 
-  Future<void> insertDetailsSrLevel5(Database db) async {
+  Future<void> insertDetailsSrLevel8(Database db) async {
     try {
-      await _insertDetailsSrTopic1Level5(db);
+      await _insertDetailsSrTopic1Level8(db);
     } catch (e) {
-      debugPrint("Error inserting details sr level 5: $e");
+      debugPrint("Error inserting details sr level 8: $e");
     }
   }
 
-  Future<void> _insertDetailsSrTopic1Level5(Database db) async {
+  Future<void> _insertDetailsSrTopic1Level8(Database db) async {
     // Introducción a CI/CD Avanzado
     await db.insert('detail', {
       'id': 125,
-      'subtopic_id': 's01t01l05',
+      'subtopic_id': 's01t01l08',
       'module': 'Sr',
       'definition':
           'CI/CD avanzado para Flutter implica pipelines sofisticados que automatizan no solo la construcción y despliegue, sino también pruebas, análisis de código, gestión de versiones y monitoreo.\n\n'
@@ -1483,7 +1486,7 @@ jobs:
     // Protocolos Avanzados para Automatización
     await db.insert('detail', {
       'id': 126,
-      'subtopic_id': 's02t01l05',
+      'subtopic_id': 's02t01l08',
       'module': 'Sr',
       'definition':
           'Los protocolos avanzados de automatización incluyen estrategias como feature flags, despliegues progresivos, A/B testing y monitoreo activo que permiten lanzamientos más seguros y controlados.\n\n'
@@ -1558,7 +1561,7 @@ class MyApp extends StatelessWidget {
     // Optimización de Pipelines
     await db.insert('detail', {
       'id': 127,
-      'subtopic_id': 's03t01l05',
+      'subtopic_id': 's03t01l08',
       'module': 'Sr',
       'definition':
           'Optimizar pipelines de CI/CD reduce tiempos de feedback, costos de ejecución y mejora la confiabilidad del proceso de entrega.\n\n'
@@ -1655,22 +1658,22 @@ jobs:
     });
   }
 
-  Future<void> insertDetailsSrLevel6(Database db) async {
+  Future<void> insertDetailsSrLevel9(Database db) async {
     try {
-      await _insertDetailsSrTopic1Level6(db);
-      await _insertDetailsSrTopic2Level6(db);
-      await _insertDetailsSrTopic3Level6(db);
-      await _insertDetailsSrTopic4Level6(db);
+      await _insertDetailsSrTopic1Level9(db);
+      await _insertDetailsSrTopic2Level9(db);
+      await _insertDetailsSrTopic3Level9(db);
+      await _insertDetailsSrTopic4Level9(db);
     } catch (e) {
-      debugPrint("Error inserting details sr level 6: $e");
+      debugPrint("Error inserting details sr level 9: $e");
     }
   }
 
-  Future<void> _insertDetailsSrTopic1Level6(db) async {
+  Future<void> _insertDetailsSrTopic1Level9(db) async {
     // Introducción a Segment
     await db.insert('detail', {
       'id': 128,
-      'subtopic_id': 's01t01l06',
+      'subtopic_id': 's01t01l09',
       'module': 'Sr',
       'definition':
           'Segment es una plataforma de gestión de datos de clientes (CDP) que actúa como capa intermedia entre tus aplicaciones y tus herramientas de analytics, marketing y data warehouses.\n\n'
@@ -1725,7 +1728,7 @@ await analytics.screen(
     // Seguimiento de Eventos con Segment
     await db.insert('detail', {
       'id': 129,
-      'subtopic_id': 's02t01l06',
+      'subtopic_id': 's02t01l09',
       'module': 'Sr',
       'definition':
           'El seguimiento de eventos con Segment debe ser consistente, significativo y diseñado para responder preguntas de negocio específicas.\n\n'
@@ -1792,7 +1795,7 @@ await analytics.trackProductView('123', 'Electronics', 99.99);
     // Integración en Flutter
     await db.insert('detail', {
       'id': 130,
-      'subtopic_id': 's03t01l06',
+      'subtopic_id': 's03t01l09',
       'module': 'Sr',
       'definition':
           'Integrar Segment en Flutter requiere considerar arquitectura, rendimiento y privacidad, especialmente para aplicaciones a gran escala.\n\n'
@@ -1901,11 +1904,11 @@ class ProductScreen extends ConsumerWidget {
     });
   }
 
-  Future<void> _insertDetailsSrTopic2Level6(db) async {
+  Future<void> _insertDetailsSrTopic2Level9(db) async {
     // Introducción a MixPanel
     await db.insert('detail', {
       'id': 131,
-      'subtopic_id': 's01t02l06',
+      'subtopic_id': 's01t02l09',
       'module': 'Sr',
       'definition':
           'MixPanel es una plataforma de analytics enfocada en el análisis de comportamiento de usuarios, permitiendo crear cohorts, funnels y análisis de retención.\n\n'
@@ -1954,7 +1957,7 @@ mixpanel.trackWithTime('Task Completed', stopwatch.elapsedMilliseconds, {
     // Análisis de Usuarios con MixPanel
     await db.insert('detail', {
       'id': 132,
-      'subtopic_id': 's02t02l06',
+      'subtopic_id': 's02t02l09',
       'module': 'Sr',
       'definition':
           'MixPanel brinda herramientas poderosas para analizar el comportamiento de usuarios a lo largo del tiempo, identificando patrones y oportunidades de mejora.\n\n'
@@ -2035,7 +2038,7 @@ class MixPanelAnalytics {
     // Integración en Flutter
     await db.insert('detail', {
       'id': 133,
-      'subtopic_id': 's03t02l06',
+      'subtopic_id': 's03t02l09',
       'module': 'Sr',
       'definition':
           'Integrar MixPanel en Flutter de manera efectiva requiere una arquitectura que permita capturar eventos de manera consistente sin impactar el rendimiento.\n\n'
@@ -2153,11 +2156,11 @@ void main() {
     });
   }
 
-  Future<void> _insertDetailsSrTopic3Level6(db) async {
+  Future<void> _insertDetailsSrTopic3Level9(db) async {
     // Introducción a Firebase Analytics
     await db.insert('detail', {
       'id': 134,
-      'subtopic_id': 's01t03l06',
+      'subtopic_id': 's01t03l09',
       'module': 'Sr',
       'definition':
           'Firebase Analytics es la solución de Google para el análisis de aplicaciones móviles, integrada con el ecosistema Firebase y Google BigQuery.\n\n'
@@ -2203,7 +2206,7 @@ await analytics.logScreenView(
     // Seguimiento de Eventos con Firebase Analytics
     await db.insert('detail', {
       'id': 135,
-      'subtopic_id': 's02t03l06',
+      'subtopic_id': 's02t03l09',
       'module': 'Sr',
       'definition':
           'Firebase Analytics permite un seguimiento detallado de eventos personalizados, pero requiere un diseño cuidadoso para obtener insights accionables.\n\n'
@@ -2298,7 +2301,7 @@ class FirebaseAnalyticsService {
     // Personalización de Eventos
     await db.insert('detail', {
       'id': 136,
-      'subtopic_id': 's03t03l06',
+      'subtopic_id': 's03t03l09',
       'module': 'Sr',
       'definition':
           'Personalizar eventos en Firebase Analytics permite adaptar la solución a las necesidades específicas de tu aplicación y modelo de negocio.\n\n'
@@ -2404,11 +2407,11 @@ await analytics.trackPerformanceMetric(
     });
   }
 
-  Future<void> _insertDetailsSrTopic4Level6(db) async {
+  Future<void> _insertDetailsSrTopic4Level9(db) async {
     // Introducción a Google Analytics
     await db.insert('detail', {
       'id': 137,
-      'subtopic_id': 's01t04l06',
+      'subtopic_id': 's01t04l09',
       'module': 'Sr',
       'definition':
           'Google Analytics para aplicaciones móviles (GA4) es la evolución de Universal Analytics, ofreciendo un modelo de eventos más flexible y análisis entre plataformas.\n\n'
@@ -2456,7 +2459,7 @@ await analytics.setCurrentScreen(
     // Análisis de Usuarios con Google Analytics
     await db.insert('detail', {
       'id': 138,
-      'subtopic_id': 's02t04l06',
+      'subtopic_id': 's02t04l09',
       'module': 'Sr',
       'definition':
           'Google Analytics proporciona herramientas poderosas para analizar el comportamiento de los usuarios, incluyendo retención, engagement y conversión.\n\n'
@@ -2542,7 +2545,7 @@ class GoogleAnalyticsService {
     // Integración en Flutter
     await db.insert('detail', {
       'id': 139,
-      'subtopic_id': 's03t04l06',
+      'subtopic_id': 's03t04l09',
       'module': 'Sr',
       'definition':
           'Integrar Google Analytics en Flutter eficientemente requiere considerar arquitectura, rendimiento y la relación con Firebase Analytics.\n\n'
@@ -2643,6 +2646,1003 @@ class AnalyticsScreen extends ConsumerWidget {
 // 1. Ir a Realtime > Events en la consola de GA4
 // 2. Verificar que los eventos aparecen al interactuar con la app
 // 3. Configurar DebugView en dispositivo de desarrollo
+''',
+    });
+  }
+
+  // ---- Nivel 2 (nuevo)
+  Future<void> insertDetailsSrLevel2(Database db) async {
+    try {
+      await _insertDetailsSrTopic1Level2(db); // Reconstrucciones eficientes
+      await _insertDetailsSrTopic2Level2(db); // Optimización del renderizado
+      await _insertDetailsSrTopic3Level2(db); // Concurrencia y medición
+    } catch (e) {
+      debugPrint("Error inserting details sr level 2: $e");
+    }
+  }
+
+  Future<void> _insertDetailsSrTopic1Level2(Database db) async {
+    // Constructores const
+    await db.insert('detail', {
+      'id': 201,
+      'subtopic_id': 's01t01l02',
+      'module': 'Sr',
+      'definition':
+          'Un widget creado con `const` es una **constante de compilación**: Flutter crea una sola instancia y la reutiliza. Durante una reconstrucción, si el widget es idéntico al anterior, Flutter se salta su `build` por completo.\n'
+              '\n'
+              '**Impacto real**:\n'
+              '- Menos objetos creados en cada frame y menos trabajo del recolector de basura.\n'
+              '- Subárboles completos que no se vuelven a construir al llamar a `setState` en el padre.\n'
+              '\n'
+              'Activa la regla de lint `prefer_const_constructors` para que el analizador te avise dónde falta `const`. Es una de las optimizaciones más baratas y efectivas.',
+      'img_url': '',
+      'code_example': '''
+class Contador extends StatefulWidget {
+  const Contador({super.key});
+
+  @override
+  State<Contador> createState() => _ContadorState();
+}
+
+class _ContadorState extends State<Contador> {
+  int _valor = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        // const: no se reconstruye cuando cambia _valor
+        const EncabezadoCostoso(),
+        Text('Valor: \$_valor'),
+        ElevatedButton(
+          onPressed: () => setState(() => _valor++),
+          child: const Text('Sumar'),
+        ),
+      ],
+    );
+  }
+}
+''',
+    });
+
+    // Dividir widgets para reducir rebuilds
+    await db.insert('detail', {
+      'id': 202,
+      'subtopic_id': 's02t01l02',
+      'module': 'Sr',
+      'definition':
+          'Cuando un `setState` o un provider cambia, Flutter reconstruye el método `build` completo donde ocurrió el cambio. Si ese build es enorme, reconstruyes mucho más de lo necesario.\n'
+              '\n'
+              '**Estrategias**:\n'
+              '- Extraer partes de la UI a **clases** de widget en lugar de métodos privados como `_buildHeader()`: las clases pueden ser `const` y tener su propio ciclo de reconstrucción.\n'
+              '- Bajar el estado lo más cerca posible del widget que lo usa.\n'
+              '- Con Riverpod, usar `ref.watch(provider.select(...))` para escuchar solo el campo que necesitas.\n'
+              '\n'
+              'Activa "Highlight repaints" y el contador de rebuilds en DevTools para ver qué se reconstruye en cada frame.',
+      'img_url': '',
+      'code_example': '''
+// Escucha solo el nombre: no se reconstruye si cambia otro campo del usuario
+class NombreUsuario extends ConsumerWidget {
+  const NombreUsuario({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final nombre = ref.watch(usuarioProvider.select((u) => u.nombre));
+    return Text(nombre);
+  }
+}
+
+// Mejor una clase que un método _buildAvatar()
+class Avatar extends StatelessWidget {
+  final String url;
+  const Avatar({super.key, required this.url});
+
+  @override
+  Widget build(BuildContext context) =>
+      CircleAvatar(backgroundImage: NetworkImage(url));
+}
+''',
+    });
+
+    // Keys y su impacto en el rendimiento
+    await db.insert('detail', {
+      'id': 203,
+      'subtopic_id': 's03t01l02',
+      'module': 'Sr',
+      'definition':
+          'Las **keys** le dicen a Flutter cómo emparejar los widgets viejos con los nuevos al reconstruir. Sin keys, Flutter compara por tipo y posición.\n'
+              '\n'
+              '**Cuándo usarlas**:\n'
+              '- `ValueKey` u `ObjectKey` en listas que se reordenan, filtran o eliminan elementos, para que cada elemento conserve su estado.\n'
+              '- `GlobalKey` solo cuando de verdad necesitas acceder al estado desde afuera, porque es costosa.\n'
+              '\n'
+              '**Error típico**: en una lista de `StatefulWidget` sin keys, al eliminar el primer elemento el estado se queda "pegado" a la posición y no al dato.',
+      'img_url': '',
+      'code_example': '''
+ListView.builder(
+  itemCount: tareas.length,
+  itemBuilder: (context, index) {
+    final tarea = tareas[index];
+    return Dismissible(
+      key: ValueKey(tarea.id), // Identifica la fila por el dato y no por la posición
+      onDismissed: (_) => eliminarTarea(tarea.id),
+      child: TareaTile(tarea: tarea),
+    );
+  },
+)
+''',
+    });
+  }
+
+  Future<void> _insertDetailsSrTopic2Level2(Database db) async {
+    // RepaintBoundary
+    await db.insert('detail', {
+      'id': 204,
+      'subtopic_id': 's01t02l02',
+      'module': 'Sr',
+      'definition':
+          'Flutter pinta la pantalla en **capas**. Cuando una parte cambia, por defecto se vuelve a pintar toda la capa a la que pertenece. `RepaintBoundary` crea una capa separada para su hijo.\n'
+              '\n'
+              '**Cuándo usarlo**:\n'
+              '- Animaciones continuas (un indicador de carga, un reloj) junto a contenido estático y complejo.\n'
+              '- Gráficos de `CustomPaint` costosos que cambian poco.\n'
+              '\n'
+              '**Cuidado**: cada capa consume memoria. Úsalo cuando DevTools te muestre repintados innecesarios, no en todos lados. `ListView` ya envuelve cada elemento en un `RepaintBoundary` automáticamente.',
+      'img_url': '',
+      'code_example': '''
+Stack(
+  children: [
+    // Fondo complejo que no cambia
+    const GraficoEstadisticas(),
+
+    // La animación se repinta en su propia capa
+    // sin volver a pintar el gráfico de fondo
+    const Positioned(
+      top: 16,
+      right: 16,
+      child: RepaintBoundary(
+        child: CircularProgressIndicator(),
+      ),
+    ),
+  ],
+)
+''',
+    });
+
+    // Opacity, clips y saveLayer
+    await db.insert('detail', {
+      'id': 205,
+      'subtopic_id': 's02t02l02',
+      'module': 'Sr',
+      'definition':
+          'Algunos widgets obligan al motor a pintar en un búfer fuera de pantalla con `saveLayer`, una de las operaciones más costosas de la GPU.\n'
+              '\n'
+              '**Widgets que pueden provocarlo**:\n'
+              '- `Opacity` con valores intermedios sobre subárboles grandes.\n'
+              '- `ClipRRect` y `ClipPath` con `Clip.antiAliasWithSaveLayer`.\n'
+              '- `ShaderMask` y `ColorFilter`.\n'
+              '\n'
+              '**Alternativas**:\n'
+              '- Para animar la opacidad usa `FadeTransition` o `AnimatedOpacity`.\n'
+              '- Para una imagen semitransparente usa el parámetro `opacity` de `Image`.\n'
+              '- Para un color translúcido usa el color con alfa: `Colors.black.withValues(alpha: 0.5)`.',
+      'img_url': '',
+      'code_example': '''
+// Evitar: Opacity sobre un subárbol grande
+Opacity(
+  opacity: 0.5,
+  child: ListaCompleja(),
+)
+
+// Mejor: animación de opacidad optimizada
+FadeTransition(
+  opacity: _controller,
+  child: const ListaCompleja(),
+)
+
+// Mejor: opacidad aplicada directamente a la imagen
+Image.asset(
+  'assets/images/fondo.png',
+  opacity: const AlwaysStoppedAnimation(0.5),
+)
+''',
+    });
+
+    // Imágenes y listas eficientes
+    await db.insert('detail', {
+      'id': 206,
+      'subtopic_id': 's03t02l02',
+      'module': 'Sr',
+      'definition':
+          'Las imágenes son una de las principales causas de consumo excesivo de memoria. Una foto de 4000x3000 píxeles ocupa unos 48 MB decodificada, aunque se muestre en un cuadro de 100x100.\n'
+              '\n'
+              '**Técnicas**:\n'
+              '- `cacheWidth` y `cacheHeight` decodifican la imagen al tamaño en que se muestra.\n'
+              '- `precacheImage` carga imágenes antes de que aparezcan para evitar parpadeos.\n'
+              '- En listas largas usa siempre constructores `.builder` y `itemExtent` o `prototypeItem` cuando las filas tienen altura fija: Flutter calcula el scroll sin medir cada fila.',
+      'img_url': '',
+      'code_example': '''
+ListView.builder(
+  itemCount: productos.length,
+  itemExtent: 80, // Altura fija: scroll más eficiente
+  itemBuilder: (context, index) {
+    final producto = productos[index];
+    return ListTile(
+      leading: Image.network(
+        producto.imagenUrl,
+        width: 56,
+        height: 56,
+        cacheWidth: 112, // 56 dp x 2 de densidad de pantalla
+        fit: BoxFit.cover,
+      ),
+      title: Text(producto.nombre),
+    );
+  },
+)
+''',
+    });
+  }
+
+  Future<void> _insertDetailsSrTopic3Level2(Database db) async {
+    // Isolates y compute
+    await db.insert('detail', {
+      'id': 207,
+      'subtopic_id': 's01t03l02',
+      'module': 'Sr',
+      'definition':
+          'Dart ejecuta tu código en un solo hilo llamado **isolate principal**, que también dibuja la UI. Si haces un cálculo pesado en él (parsear un JSON enorme, procesar una imagen), la app se congela y se pierden frames.\n'
+              '\n'
+              '**Solución**: mover el trabajo a otro isolate, que tiene su propia memoria y corre en paralelo.\n'
+              '- `Isolate.run` ejecuta una función en un isolate nuevo y devuelve su resultado.\n'
+              '- `compute` es el equivalente de Flutter y funciona también en la web.\n'
+              '\n'
+              '`async` y `await` NO crean hilos: solo esperan operaciones de entrada y salida. Un cálculo pesado dentro de una función `async` igual bloquea la UI.',
+      'img_url': '',
+      'code_example': '''
+import 'dart:convert';
+import 'dart:isolate';
+
+List<Producto> _parsearProductos(String json) {
+  final data = jsonDecode(json) as List;
+  return data.map((e) => Producto.fromJson(e)).toList();
+}
+
+Future<List<Producto>> cargarCatalogo(String jsonGigante) {
+  // El parseo corre en otro isolate y la UI sigue fluida
+  return Isolate.run(() => _parsearProductos(jsonGigante));
+}
+''',
+    });
+
+    // Isolates de larga duración
+    await db.insert('detail', {
+      'id': 208,
+      'subtopic_id': 's02t03l02',
+      'module': 'Sr',
+      'definition':
+          '`Isolate.run` crea y destruye un isolate por cada tarea. Si necesitas procesar muchos mensajes seguidos (por ejemplo, frames de la cámara o eventos de un socket), conviene un **isolate de larga duración**.\n'
+              '\n'
+              '**Cómo se comunican**: los isolates no comparten memoria; se envían mensajes con `SendPort` y los reciben con `ReceivePort`.\n'
+              '\n'
+              '**Patrón**:\n'
+              '- El isolate principal crea un `ReceivePort` y lanza el isolate con `Isolate.spawn`.\n'
+              '- El isolate hijo devuelve su propio `SendPort` para recibir trabajos.\n'
+              '- Cada resultado vuelve por el puerto del isolate principal.',
+      'img_url': '',
+      'code_example': '''
+import 'dart:isolate';
+
+Future<SendPort> iniciarTrabajador(void Function(int) onResultado) async {
+  final receptor = ReceivePort();
+  await Isolate.spawn(_trabajador, receptor.sendPort);
+
+  final completer = Completer<SendPort>();
+  receptor.listen((mensaje) {
+    if (mensaje is SendPort) {
+      completer.complete(mensaje); // Puerto para enviar trabajos
+    } else if (mensaje is int) {
+      onResultado(mensaje);
+    }
+  });
+  return completer.future;
+}
+
+void _trabajador(SendPort principal) {
+  final entrada = ReceivePort();
+  principal.send(entrada.sendPort);
+  entrada.listen((n) => principal.send((n as int) * n));
+}
+''',
+    });
+
+    // Perfilado con DevTools
+    await db.insert('detail', {
+      'id': 209,
+      'subtopic_id': 's03t03l02',
+      'module': 'Sr',
+      'definition':
+          'Optimizar sin medir es adivinar. El rendimiento se mide siempre en **modo profile** en un dispositivo real: el modo debug es mucho más lento y no es representativo.\n'
+              '\n'
+              '**Herramientas de DevTools**:\n'
+              '- Performance: muestra cada frame. Los que superan 16 ms (a 60 Hz) aparecen en rojo como jank.\n'
+              '- CPU Profiler: indica qué funciones consumen más tiempo.\n'
+              '- Memory: detecta fugas y picos de memoria.\n'
+              '\n'
+              '**Cómo leer un frame**: si el tiempo alto está en el hilo de UI, el problema está en tu código Dart (builds o layouts). Si está en el hilo de raster, el problema está en lo que se pinta (saveLayer, imágenes, sombras).',
+      'img_url': '',
+      'code_example': '''
+# Ejecutar en modo profile en un dispositivo físico
+flutter run --profile
+
+# Abrir DevTools desde la terminal
+dart devtools
+
+# Ver el overlay de rendimiento dentro de la app
+MaterialApp(
+  showPerformanceOverlay: true,
+  home: const HomeScreen(),
+)
+''',
+    });
+  }
+
+  // ---- Nivel 4 (nuevo)
+  Future<void> insertDetailsSrLevel4(Database db) async {
+    try {
+      await _insertDetailsSrTopic1Level4(db); // Platform Channels
+      await _insertDetailsSrTopic2Level4(db); // Pigeon y FFI
+      await _insertDetailsSrTopic3Level4(db); // Plugins y vistas nativas
+    } catch (e) {
+      debugPrint("Error inserting details sr level 4: $e");
+    }
+  }
+
+  Future<void> _insertDetailsSrTopic1Level4(Database db) async {
+    // MethodChannel
+    await db.insert('detail', {
+      'id': 210,
+      'subtopic_id': 's01t01l04',
+      'module': 'Sr',
+      'definition':
+          'Los **Platform Channels** permiten que Dart se comunique con código nativo (Kotlin o Java en Android y Swift en iOS) para usar APIs que Flutter no expone, como sensores específicos o SDKs de terceros.\n'
+              '\n'
+              '**MethodChannel** funciona como una llamada a un método: Dart invoca un método por su nombre, el lado nativo lo ejecuta y devuelve un resultado de forma asíncrona.\n'
+              '\n'
+              '**Reglas clave**:\n'
+              '- El nombre del canal debe ser idéntico en Dart y en el código nativo.\n'
+              '- Solo se pueden enviar tipos compatibles con el codec estándar: números, String, listas, mapas y bytes.',
+      'img_url': '',
+      'code_example': '''
+// Dart
+const _canal = MethodChannel('com.rutaflutter/bateria');
+
+Future<int> obtenerNivelBateria() async {
+  final nivel = await _canal.invokeMethod<int>('getBatteryLevel');
+  return nivel ?? -1;
+}
+
+// Kotlin: android/app/src/main/kotlin/.../MainActivity.kt
+class MainActivity : FlutterActivity() {
+  override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+    super.configureFlutterEngine(flutterEngine)
+    MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.rutaflutter/bateria")
+      .setMethodCallHandler { call, result ->
+        if (call.method == "getBatteryLevel") {
+          val bm = getSystemService(BATTERY_SERVICE) as BatteryManager
+          result.success(bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY))
+        } else {
+          result.notImplemented()
+        }
+      }
+  }
+}
+''',
+    });
+
+    // EventChannel
+    await db.insert('detail', {
+      'id': 211,
+      'subtopic_id': 's02t01l04',
+      'module': 'Sr',
+      'definition':
+          'Cuando el lado nativo necesita enviar **un flujo continuo de datos** a Dart (cambios de conectividad, lecturas de un sensor, progreso de una descarga), se usa un `EventChannel`.\n'
+              '\n'
+              '**Cómo funciona**:\n'
+              '- En Dart, `receiveBroadcastStream()` devuelve un `Stream`.\n'
+              '- En el lado nativo, un `StreamHandler` recibe `onListen` cuando Dart empieza a escuchar y `onCancel` cuando deja de hacerlo.\n'
+              '\n'
+              'Es importante liberar los recursos nativos (listeners, sensores) en `onCancel` para no gastar batería.',
+      'img_url': '',
+      'code_example': '''
+// Dart
+const _eventos = EventChannel('com.rutaflutter/acelerometro');
+
+Stream<double> get aceleracionX =>
+    _eventos.receiveBroadcastStream().map((e) => (e as num).toDouble());
+
+// Kotlin
+EventChannel(messenger, "com.rutaflutter/acelerometro")
+  .setStreamHandler(object : EventChannel.StreamHandler {
+    private var listener: SensorEventListener? = null
+
+    override fun onListen(args: Any?, events: EventChannel.EventSink) {
+      listener = crearListener { x -> events.success(x) }
+      sensorManager.registerListener(listener, acelerometro, SENSOR_DELAY_UI)
+    }
+
+    override fun onCancel(args: Any?) {
+      sensorManager.unregisterListener(listener) // Liberar recursos
+    }
+  })
+''',
+    });
+
+    // Manejo de errores con PlatformException
+    await db.insert('detail', {
+      'id': 212,
+      'subtopic_id': 's03t01l04',
+      'module': 'Sr',
+      'definition':
+          'Cuando el código nativo falla, debe informar el error con `result.error(codigo, mensaje, detalles)`. En Dart, ese error llega como una `PlatformException`.\n'
+              '\n'
+              '**Errores posibles**:\n'
+              '- `PlatformException`: el código nativo reportó un error controlado.\n'
+              '- `MissingPluginException`: no hay nadie escuchando el canal (nombre mal escrito o plataforma no soportada).\n'
+              '\n'
+              '**Buena práctica**: envuelve las llamadas al canal en una clase de servicio que traduzca estas excepciones a errores propios de tu dominio, para que la UI no dependa de detalles de la plataforma.',
+      'img_url': '',
+      'code_example': '''
+class BateriaService {
+  static const _canal = MethodChannel('com.rutaflutter/bateria');
+
+  Future<int?> nivel() async {
+    try {
+      return await _canal.invokeMethod<int>('getBatteryLevel');
+    } on PlatformException catch (e) {
+      debugPrint('Error nativo [\${e.code}]: \${e.message}');
+      return null;
+    } on MissingPluginException {
+      debugPrint('Canal no disponible en esta plataforma');
+      return null;
+    }
+  }
+}
+
+// Kotlin: reportar un error controlado
+result.error("UNAVAILABLE", "Nivel de batería no disponible", null)
+''',
+    });
+  }
+
+  Future<void> _insertDetailsSrTopic2Level4(Database db) async {
+    // Canales tipados con Pigeon
+    await db.insert('detail', {
+      'id': 213,
+      'subtopic_id': 's01t02l04',
+      'module': 'Sr',
+      'definition':
+          'Escribir canales a mano es propenso a errores: nombres de métodos como texto, conversiones de tipos manuales y nada que te avise si Dart y Kotlin dejan de coincidir.\n'
+              '\n'
+              '**Pigeon** es un generador de código oficial: defines la API una sola vez en Dart y genera el código de comunicación para Dart, Kotlin, Java, Swift y Objective-C.\n'
+              '\n'
+              '**Ventajas**:\n'
+              '- Seguridad de tipos en ambos lados.\n'
+              '- Errores de compilación si cambias la interfaz y olvidas actualizar la implementación.\n'
+              '- Menos código repetitivo.',
+      'img_url': '',
+      'code_example': '''
+// pigeons/bateria_api.dart (definición)
+import 'package:pigeon/pigeon.dart';
+
+class InfoBateria {
+  int? nivel;
+  bool? cargando;
+}
+
+@HostApi()
+abstract class BateriaApi {
+  InfoBateria obtenerInfo();
+}
+
+// Generar el código
+// dart run pigeon --input pigeons/bateria_api.dart
+
+// Uso en Dart, totalmente tipado
+final info = await BateriaApi().obtenerInfo();
+print('Nivel: \${info.nivel} Cargando: \${info.cargando}');
+''',
+    });
+
+    // dart:ffi para librerías en C
+    await db.insert('detail', {
+      'id': 214,
+      'subtopic_id': 's02t02l04',
+      'module': 'Sr',
+      'definition':
+          '**FFI** (Foreign Function Interface) permite que Dart llame directamente a funciones escritas en C (o en lenguajes que exponen una interfaz C, como Rust o C++) sin pasar por canales.\n'
+              '\n'
+              '**Cuándo usarlo**:\n'
+              '- Reutilizar librerías nativas existentes (criptografía, procesamiento de imágenes o audio, bases de datos como SQLite).\n'
+              '- Cálculos intensivos donde el costo de los canales es muy alto.\n'
+              '\n'
+              '**Diferencia clave**: las llamadas FFI son **síncronas** y muy rápidas, mientras que los canales son asíncronos. El paquete `ffigen` genera los bindings de Dart a partir de los archivos de cabecera `.h`.',
+      'img_url': '',
+      'code_example': '''
+// C: suma.c
+// int sumar(int a, int b) { return a + b; }
+
+import 'dart:ffi';
+import 'dart:io';
+
+typedef SumarC = Int32 Function(Int32 a, Int32 b);
+typedef SumarDart = int Function(int a, int b);
+
+final DynamicLibrary libreria = Platform.isAndroid
+    ? DynamicLibrary.open('libsuma.so')
+    : DynamicLibrary.process();
+
+final sumar = libreria.lookupFunction<SumarC, SumarDart>('sumar');
+
+void main() {
+  print(sumar(3, 4)); // 7, llamada síncrona directa a C
+}
+''',
+    });
+
+    // Channels vs FFI vs Pigeon
+    await db.insert('detail', {
+      'id': 215,
+      'subtopic_id': 's03t02l04',
+      'module': 'Sr',
+      'definition':
+          'Elegir bien la herramienta de integración evita problemas de mantenimiento y rendimiento.\n'
+              '\n'
+              '**MethodChannel o EventChannel**: para APIs de la plataforma (Android SDK o iOS SDK) que se llaman de vez en cuando. Son asíncronos y sencillos.\n'
+              '\n'
+              '**Pigeon**: el mismo caso que los canales, pero en proyectos serios o con APIs grandes. Genera canales tipados y es la opción recomendada hoy.\n'
+              '\n'
+              '**FFI**: para librerías en C, C++ o Rust y llamadas frecuentes o síncronas. No sirve para llamar APIs de Kotlin o Swift directamente.\n'
+              '\n'
+              '**JNIgen y Swiftgen** (experimentales): generan bindings directos a APIs de Java, Kotlin y Swift usando FFI por debajo.',
+      'img_url': '',
+      'code_example': '''
+// Guía rápida de decisión
+
+// ¿Necesitas una API de Android o iOS (cámara, sensores, SDK)?
+//   -> Pigeon (o MethodChannel para algo pequeño)
+
+// ¿Necesitas un flujo continuo desde la plataforma?
+//   -> EventChannel (o Pigeon con @EventChannelApi)
+
+// ¿Tienes una librería en C, C++ o Rust?
+//   -> dart:ffi + ffigen
+
+// ¿Llamas a la función miles de veces por segundo?
+//   -> dart:ffi (sin el costo de serializar mensajes)
+''',
+    });
+  }
+
+  Future<void> _insertDetailsSrTopic3Level4(Database db) async {
+    // Crear un plugin
+    await db.insert('detail', {
+      'id': 216,
+      'subtopic_id': 's01t03l04',
+      'module': 'Sr',
+      'definition':
+          'Un **plugin** empaqueta código Dart junto con su implementación nativa para cada plataforma, de modo que se pueda reutilizar en varios proyectos o publicar en pub.dev.\n'
+              '\n'
+              '**Estructura generada**:\n'
+              '- `lib/`: la API pública en Dart.\n'
+              '- `android/` e `ios/`: las implementaciones nativas.\n'
+              '- `example/`: una app de ejemplo para probar el plugin.\n'
+              '\n'
+              'En el `pubspec.yaml` del plugin, la sección `flutter: plugin: platforms:` declara qué clase nativa implementa cada plataforma.',
+      'img_url': '',
+      'code_example': '''
+# Crear un plugin para Android e iOS
+flutter create --org com.rutaflutter --template=plugin \\
+  --platforms=android,ios bateria_plus
+
+# pubspec.yaml del plugin
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.rutaflutter.bateria_plus
+        pluginClass: BateriaPlusPlugin
+      ios:
+        pluginClass: BateriaPlusPlugin
+''',
+    });
+
+    // Plugins federados
+    await db.insert('detail', {
+      'id': 217,
+      'subtopic_id': 's02t03l04',
+      'module': 'Sr',
+      'definition':
+          'Un **plugin federado** divide la implementación en varios paquetes independientes:\n'
+              '\n'
+              '- **Paquete principal** (app-facing): la API que usan las apps, por ejemplo `url_launcher`.\n'
+              '- **Interfaz de plataforma** (platform interface): define el contrato común, por ejemplo `url_launcher_platform_interface`.\n'
+              '- **Implementaciones**: un paquete por plataforma, por ejemplo `url_launcher_android` o `url_launcher_web`.\n'
+              '\n'
+              '**Ventajas**: cada plataforma puede tener mantenedores distintos y cualquier persona puede agregar soporte para una nueva plataforma sin modificar el paquete original. La mayoría de los plugins oficiales siguen esta estructura.',
+      'img_url': '',
+      'code_example': '''
+// Paquete de interfaz: el contrato común
+abstract class BateriaPlatform extends PlatformInterface {
+  BateriaPlatform() : super(token: _token);
+  static final Object _token = Object();
+
+  static BateriaPlatform _instance = MethodChannelBateria();
+  static BateriaPlatform get instance => _instance;
+
+  static set instance(BateriaPlatform instance) {
+    PlatformInterface.verifyToken(instance, _token);
+    _instance = instance;
+  }
+
+  Future<int?> obtenerNivel();
+}
+
+// Paquete principal: delega en la implementación registrada
+class Bateria {
+  Future<int?> nivel() => BateriaPlatform.instance.obtenerNivel();
+}
+''',
+    });
+
+    // Platform Views
+    await db.insert('detail', {
+      'id': 218,
+      'subtopic_id': 's03t03l04',
+      'module': 'Sr',
+      'definition':
+          'Las **Platform Views** permiten incrustar una vista nativa real dentro del árbol de widgets de Flutter: un mapa, un reproductor de video nativo o un anuncio.\n'
+              '\n'
+              '**Widgets**:\n'
+              '- `AndroidView` en Android.\n'
+              '- `UiKitView` en iOS.\n'
+              '\n'
+              '**Consideraciones de rendimiento**: componer una vista nativa con el renderizado de Flutter tiene un costo extra, sobre todo en Android con dispositivos antiguos. Evita usarlas dentro de listas largas o animaciones complejas, y prefiere una solución en Flutter puro cuando exista.',
+      'img_url': '',
+      'code_example': '''
+class MapaNativo extends StatelessWidget {
+  const MapaNativo({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const viewType = 'com.rutaflutter/mapa';
+    final params = <String, dynamic>{'lat': 4.71, 'lng': -74.07};
+
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return AndroidView(
+        viewType: viewType,
+        creationParams: params,
+        creationParamsCodec: const StandardMessageCodec(),
+      );
+    }
+    return UiKitView(
+      viewType: viewType,
+      creationParams: params,
+      creationParamsCodec: const StandardMessageCodec(),
+    );
+  }
+}
+''',
+    });
+  }
+
+  // ---- Nivel 7 (nuevo)
+  Future<void> insertDetailsSrLevel7(Database db) async {
+    try {
+      await _insertDetailsSrTopic1Level7(db); // Almacenamiento seguro
+      await _insertDetailsSrTopic2Level7(db); // Protección del código
+      await _insertDetailsSrTopic3Level7(db); // Comunicación segura
+    } catch (e) {
+      debugPrint("Error inserting details sr level 7: $e");
+    }
+  }
+
+  Future<void> _insertDetailsSrTopic1Level7(Database db) async {
+    // flutter_secure_storage
+    await db.insert('detail', {
+      'id': 219,
+      'subtopic_id': 's01t01l07',
+      'module': 'Sr',
+      'definition':
+          '`SharedPreferences` guarda los datos en texto plano: cualquiera con acceso al dispositivo rooteado o a un respaldo puede leerlos. Para datos sensibles como tokens de sesión se usa `flutter_secure_storage`.\n'
+              '\n'
+              '**Cómo protege los datos**:\n'
+              '- En Android cifra los valores con claves guardadas en el **Android Keystore**.\n'
+              '- En iOS los guarda en el **Keychain** del sistema.\n'
+              '\n'
+              '**Qué guardar ahí**: tokens de acceso y de refresco, claves de cifrado locales e identificadores sensibles. No es una base de datos: úsalo para valores pequeños.',
+      'img_url': '',
+      'code_example': '''
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+class TokenStorage {
+  static const _storage = FlutterSecureStorage();
+  static const _keyAccess = 'access_token';
+
+  Future<void> guardarToken(String token) =>
+      _storage.write(key: _keyAccess, value: token);
+
+  Future<String?> leerToken() => _storage.read(key: _keyAccess);
+
+  Future<void> cerrarSesion() => _storage.delete(key: _keyAccess);
+}
+''',
+    });
+
+    // Secretos fuera del código
+    await db.insert('detail', {
+      'id': 220,
+      'subtopic_id': 's02t01l07',
+      'module': 'Sr',
+      'definition':
+          'Todo lo que incluyes en tu app puede ser extraído: el APK o IPA se puede descompilar y los textos del binario se pueden leer en minutos. Por eso **una clave secreta dentro de la app no es secreta**.\n'
+              '\n'
+              '**Qué NO incluir en la app**:\n'
+              '- Claves privadas de APIs de pago (OpenAI, Stripe en modo secreto, servicios de correo).\n'
+              '- Credenciales de bases de datos o cuentas de servicio.\n'
+              '\n'
+              '**Qué hacer en su lugar**:\n'
+              '- Llamar a esos servicios desde tu backend o desde Cloud Functions, que guardan la clave en el servidor.\n'
+              '- Para claves públicas por diseño (como la configuración de Firebase), restringirlas por app y por dominio en la consola del proveedor.',
+      'img_url': '',
+      'code_example': '''
+// MAL: la clave queda dentro del binario
+const apiKeySecreta = 'sk_live_51H...';
+
+// BIEN: la app llama a tu backend con el token del usuario
+Future<Respuesta> generarResumen(String texto) async {
+  final token = await tokenStorage.leerToken();
+  final res = await http.post(
+    Uri.parse('https://api.rutaflutter.com/resumen'),
+    headers: {'Authorization': 'Bearer \$token'},
+    body: jsonEncode({'texto': texto}),
+  );
+  return Respuesta.fromJson(jsonDecode(res.body));
+}
+// El backend es el único que conoce la clave secreta del proveedor
+''',
+    });
+
+    // Configuración con --dart-define
+    await db.insert('detail', {
+      'id': 221,
+      'subtopic_id': 's03t01l07',
+      'module': 'Sr',
+      'definition':
+          'Para manejar valores que cambian entre entornos (desarrollo, pruebas y producción) sin escribirlos en el código, Flutter ofrece `--dart-define` y `--dart-define-from-file`.\n'
+              '\n'
+              '**Cómo se usan**:\n'
+              '- Se pasan al compilar: `flutter run --dart-define=API_URL=...`.\n'
+              '- Se leen en Dart con `String.fromEnvironment` como constantes de compilación.\n'
+              '\n'
+              '**Importante**: esto mantiene la configuración fuera del repositorio, pero los valores igualmente quedan dentro del binario compilado. Sirve para URLs e identificadores de entorno, NO para ocultar secretos.',
+      'img_url': '',
+      'code_example': '''
+// config/prod.json
+// { "API_URL": "https://api.rutaflutter.com", "ENTORNO": "prod" }
+
+// Compilar con la configuración de producción
+// flutter build appbundle --dart-define-from-file=config/prod.json
+
+class Config {
+  static const apiUrl = String.fromEnvironment(
+    'API_URL',
+    defaultValue: 'http://localhost:8080',
+  );
+  static const entorno = String.fromEnvironment('ENTORNO', defaultValue: 'dev');
+  static bool get esProduccion => entorno == 'prod';
+}
+''',
+    });
+  }
+
+  Future<void> _insertDetailsSrTopic2Level7(Database db) async {
+    // Ofuscación con --obfuscate
+    await db.insert('detail', {
+      'id': 222,
+      'subtopic_id': 's01t02l07',
+      'module': 'Sr',
+      'definition':
+          'La **ofuscación** reemplaza los nombres de clases, funciones y variables del código Dart compilado por nombres sin sentido. Esto dificulta la ingeniería inversa de tu lógica de negocio.\n'
+              '\n'
+              '**Cómo activarla**: se compila en modo release con `--obfuscate` y `--split-debug-info`. Este último guarda los símbolos en una carpeta aparte para que la app pese menos.\n'
+              '\n'
+              '**Muy importante**: guarda la carpeta de símbolos de cada versión publicada. Sin ella no podrás leer los stack traces de los errores en producción; con ella usas `flutter symbolize` para traducirlos.\n'
+              '\n'
+              'La ofuscación no protege secretos: solo hace más difícil entender el código.',
+      'img_url': '',
+      'code_example': '''
+# Compilar ofuscado para Play Store
+flutter build appbundle --release \\
+  --obfuscate \\
+  --split-debug-info=build/symbols/1.0.7
+
+# Traducir un stack trace ofuscado de producción
+flutter symbolize \\
+  -i stacktrace_ofuscado.txt \\
+  -d build/symbols/1.0.7/app.android-arm64.symbols
+''',
+    });
+
+    // Detección de dispositivos comprometidos
+    await db.insert('detail', {
+      'id': 223,
+      'subtopic_id': 's02t02l07',
+      'module': 'Sr',
+      'definition':
+          'En un dispositivo **rooteado** (Android) o con **jailbreak** (iOS), otras apps o el propio usuario pueden leer la memoria de tu app, interceptar llamadas o modificar su comportamiento.\n'
+              '\n'
+              '**Qué se puede hacer**:\n'
+              '- Usar **Play Integrity API** (Android) y **App Attest** (iOS) para que tu backend verifique que la petición viene de tu app original en un dispositivo confiable.\n'
+              '- Paquetes como `freerasp` detectan root, depuradores, emuladores y apps modificadas.\n'
+              '\n'
+              '**Enfoque correcto**: la verificación decisiva debe hacerla el **servidor**, porque cualquier comprobación hecha solo en el cliente puede ser desactivada por un atacante. Reserva las medidas más estrictas para apps financieras o de salud.',
+      'img_url': '',
+      'code_example': '''
+// Flujo con Play Integrity (Android)
+Future<void> realizarPago(Pago pago) async {
+  // 1. La app pide un token de integridad a Google Play
+  final tokenIntegridad = await integrityService.solicitarToken(
+    nonce: pago.idUnico,
+  );
+
+  // 2. El backend valida el token con Google antes de procesar el pago
+  await api.post('/pagos', body: {
+    'pago': pago.toJson(),
+    'integrity_token': tokenIntegridad,
+  });
+  // Si el dispositivo o la app no son confiables el backend rechaza la petición
+}
+''',
+    });
+
+    // Validación de entradas y dependencias
+    await db.insert('detail', {
+      'id': 224,
+      'subtopic_id': 's03t02l07',
+      'module': 'Sr',
+      'definition':
+          'Muchas vulnerabilidades no vienen de ataques sofisticados, sino de confiar en datos externos o en dependencias sin revisar.\n'
+              '\n'
+              '**Entradas**:\n'
+              '- Usa consultas parametrizadas en SQLite (los `?` de `whereArgs`), nunca concatenes texto del usuario en el SQL.\n'
+              '- Valida los deep links y parámetros de rutas antes de usarlos.\n'
+              '- No muestres contenido HTML de terceros en un WebView con JavaScript habilitado sin control.\n'
+              '\n'
+              '**Dependencias**:\n'
+              '- Revisa la reputación y el mantenimiento de cada paquete en pub.dev.\n'
+              '- Mantén las versiones actualizadas con `flutter pub outdated`.',
+      'img_url': '',
+      'code_example': '''
+// MAL: inyección SQL si nombre viene del usuario
+await db.rawQuery("SELECT * FROM usuarios WHERE nombre = '\$nombre'");
+
+// BIEN: consulta parametrizada
+await db.query(
+  'usuarios',
+  where: 'nombre = ?',
+  whereArgs: [nombre],
+);
+
+// Validar un parámetro de ruta antes de usarlo
+final id = int.tryParse(state.pathParameters['id'] ?? '');
+if (id == null || id <= 0) return const PaginaNoEncontrada();
+''',
+    });
+  }
+
+  Future<void> _insertDetailsSrTopic3Level7(Database db) async {
+    // HTTPS y validación de certificados
+    await db.insert('detail', {
+      'id': 225,
+      'subtopic_id': 's01t03l07',
+      'module': 'Sr',
+      'definition':
+          'Toda comunicación con un servidor debe viajar por **HTTPS**, que cifra los datos para que nadie en la misma red WiFi pueda leerlos o modificarlos.\n'
+              '\n'
+              '**Configuración por plataforma**:\n'
+              '- Android bloquea el tráfico HTTP en texto plano desde la API 28 por defecto. No lo habilites con `usesCleartextTraffic` en producción.\n'
+              '- iOS lo bloquea mediante App Transport Security (ATS).\n'
+              '\n'
+              '**Error grave**: desactivar la validación de certificados con `badCertificateCallback` devolviendo `true` para "arreglar" un error de desarrollo. Eso permite que cualquiera intercepte el tráfico.',
+      'img_url': '',
+      'code_example': '''
+// NUNCA en producción: acepta cualquier certificado
+class InseguroHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) {
+    return super.createHttpClient(context)
+      ..badCertificateCallback = (cert, host, port) => true; // Peligroso
+  }
+}
+
+// Correcto: usar siempre https y dejar la validación por defecto
+final res = await http.get(Uri.parse('https://api.rutaflutter.com/cursos'));
+''',
+    });
+
+    // Certificate pinning
+    await db.insert('detail', {
+      'id': 226,
+      'subtopic_id': 's02t03l07',
+      'module': 'Sr',
+      'definition':
+          'HTTPS confía en cualquier certificado firmado por una autoridad reconocida por el dispositivo. Si un atacante instala su propia autoridad (algo común en dispositivos comprometidos o redes corporativas), puede interceptar el tráfico.\n'
+              '\n'
+              '**Certificate pinning** hace que la app solo acepte el certificado o la clave pública de **tu** servidor.\n'
+              '\n'
+              '**Riesgos a gestionar**:\n'
+              '- Si el certificado del servidor cambia y la app no lo conoce, la app deja de funcionar. Incluye un certificado de respaldo.\n'
+              '- Planifica la rotación de certificados antes de que venzan.\n'
+              '\n'
+              'Se recomienda para apps bancarias, de salud o que manejan datos muy sensibles.',
+      'img_url': '',
+      'code_example': '''
+import 'dart:io';
+import 'package:flutter/services.dart';
+
+Future<HttpClient> crearClienteConPinning() async {
+  // Certificado del servidor incluido como asset
+  final certificado = await rootBundle.load('assets/certs/api_rutaflutter.pem');
+
+  final context = SecurityContext(withTrustedRoots: false)
+    ..setTrustedCertificatesBytes(certificado.buffer.asUint8List());
+
+  // Solo acepta conexiones firmadas con ese certificado
+  return HttpClient(context: context);
+}
+''',
+    });
+
+    // Manejo seguro de tokens
+    await db.insert('detail', {
+      'id': 227,
+      'subtopic_id': 's03t03l07',
+      'module': 'Sr',
+      'definition':
+          'La autenticación moderna usa **tokens** en lugar de enviar la contraseña en cada petición.\n'
+              '\n'
+              '**Patrón recomendado**:\n'
+              '- **Access token** de corta duración (minutos) que se envía en el encabezado `Authorization`.\n'
+              '- **Refresh token** de larga duración, guardado en almacenamiento seguro, que sirve para pedir un nuevo access token.\n'
+              '- Un interceptor que, al recibir un error 401, renueva el token y repite la petición automáticamente.\n'
+              '\n'
+              '**Buenas prácticas**: nunca guardes la contraseña del usuario, no escribas tokens en los logs y bórralos de forma segura al cerrar sesión.',
+      'img_url': '',
+      'code_example': '''
+class AuthInterceptor extends Interceptor {
+  final TokenStorage storage;
+  final Dio dio;
+
+  AuthInterceptor(this.storage, this.dio);
+
+  @override
+  Future<void> onRequest(
+      RequestOptions options, RequestInterceptorHandler handler) async {
+    final token = await storage.leerToken();
+    if (token != null) options.headers['Authorization'] = 'Bearer \$token';
+    handler.next(options);
+  }
+
+  @override
+  Future<void> onError(
+      DioException err, ErrorInterceptorHandler handler) async {
+    if (err.response?.statusCode == 401 && await renovarToken()) {
+      final reintento = await dio.fetch(err.requestOptions);
+      return handler.resolve(reintento);
+    }
+    handler.next(err);
+  }
+}
 ''',
     });
   }

@@ -14,27 +14,30 @@ class DetailMidLocalDatabaseHelper {
       await insertDetailsMidLevel8(db);
       await insertDetailsMidLevel9(db);
       await insertDetailsMidLevel10(db);
+      await insertDetailsMidLevel11(db);
+      await insertDetailsMidLevel12(db);
+      await insertDetailsMidLevel13(db);
     } catch (e) {
       debugPrint("Error inserting details mid: $e");
     }
   }
 
-  Future<void> insertDetailsMidLevel1(Database db) async {
+  Future<void> insertDetailsMidLevel4(Database db) async {
     try {
-      await _insertDetailsMidTopic1Level1(db); // Riverpod
-      await _insertDetailsMidTopic2Level1(db); // Tipos de providers
-      await _insertDetailsMidTopic3Level1(db); // Notificar cambios
-      await _insertDetailsMidTopic4Level1(db); // Ejemplos prácticos
+      await _insertDetailsMidTopic1Level4(db); // Riverpod
+      await _insertDetailsMidTopic2Level4(db); // Tipos de providers
+      await _insertDetailsMidTopic3Level4(db); // Notificar cambios
+      await _insertDetailsMidTopic4Level4(db); // Ejemplos prácticos
     } catch (e) {
-      debugPrint("Error inserting details mid level 1: $e");
+      debugPrint("Error inserting details mid level 4: $e");
     }
   }
 
-  Future<void> _insertDetailsMidTopic1Level1(Database db) async {
+  Future<void> _insertDetailsMidTopic1Level4(Database db) async {
     // Qué es Riverpod
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t01l01',
+      'subtopic_id': 's01t01l04',
       'module': 'Mid',
       'definition':
           'Riverpod es una biblioteca de gestión de estado para Flutter que mejora el concepto original de Provider. Es como tener un supermercado bien organizado donde cada producto (estado) está en su lugar correcto y es fácil de encontrar.\n\n'
@@ -61,7 +64,7 @@ class MyWidget extends ConsumerWidget {
     // Ventajas de uso
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t01l01',
+      'subtopic_id': 's02t01l04',
       'module': 'Mid',
       'definition': 'Las principales ventajas de Riverpod son:\n\n'
           '1. **Seguridad en tiempo de compilación**: Te avisa de errores antes de que la app se ejecute.\n'
@@ -88,7 +91,7 @@ void main() {
     // Gestionar estado en Flutter
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t01l01',
+      'subtopic_id': 's03t01l04',
       'module': 'Mid',
       'definition':
           'Gestionar el estado significa controlar cómo los datos cambian y fluyen en tu app. Con Riverpod, es como tener un sistema central de climatización que mantiene cada habitación a la temperatura perfecta.\n\n'
@@ -132,11 +135,11 @@ class ProfileScreen extends ConsumerWidget {
     });
   }
 
-  Future<void> _insertDetailsMidTopic2Level1(Database db) async {
+  Future<void> _insertDetailsMidTopic2Level4(Database db) async {
     // StateProvider
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t02l01',
+      'subtopic_id': 's01t02l04',
       'module': 'Mid',
       'definition':
           'StateProvider es el provider más simple, perfecto para estados pequeños que cambian con frecuencia, como un contador.\n\n'
@@ -169,7 +172,7 @@ class ThemeToggle extends ConsumerWidget {
     // NotifierProvider
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t02l01',
+      'subtopic_id': 's02t02l04',
       'module': 'Mid',
       'definition':
           'NotifierProvider es para estados más complejos que necesitan lógica de negocio. Es como tener un asistente personal que maneja todas las operaciones relacionadas con un estado específico.\n\n'
@@ -216,7 +219,7 @@ class TodoList extends ConsumerWidget {
     // FutureProvider
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t02l01',
+      'subtopic_id': 's03t02l04',
       'module': 'Mid',
       'definition':
           'FutureProvider es ideal para operaciones asíncronas como llamadas a APIs. Es como un mensajero confiable que va por tus datos y te los trae cuando están listos.\n\n'
@@ -260,7 +263,7 @@ class ProfileScreen extends ConsumerWidget {
     // StreamProvider
     await db.insert('detail', {
       'id': 4,
-      'subtopic_id': 's04t02l01',
+      'subtopic_id': 's04t02l04',
       'module': 'Mid',
       'definition':
           'StreamProvider es para datos que cambian con el tiempo, como mensajes en un chat o actualizaciones en tiempo real. Imagínalo como una tubería que constantemente lleva agua fresca (datos) a tu app.\n\n'
@@ -303,7 +306,7 @@ class ChatScreen extends ConsumerWidget {
     // Diferencias entre providers
     await db.insert('detail', {
       'id': 5,
-      'subtopic_id': 's05t02l01',
+      'subtopic_id': 's05t02l04',
       'module': 'Mid',
       'definition': 'Cada provider en Riverpod tiene su propósito específico. Elegir el correcto es como seleccionar la herramienta adecuada para un trabajo:\n\n'
           '1. **StateProvider**: Martillo - simple pero efectivo para trabajos básicos\n'
@@ -334,11 +337,11 @@ final messagesProvider = StreamProvider<List<Message>>((ref) => chatStream());
     });
   }
 
-  Future<void> _insertDetailsMidTopic3Level1(Database db) async {
+  Future<void> _insertDetailsMidTopic3Level4(Database db) async {
     // watch
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t03l01',
+      'subtopic_id': 's01t03l04',
       'module': 'Mid',
       'definition':
           '`ref.watch()` es como suscribirte a un periódico - recibes actualizaciones cada vez que hay un nuevo número (cambio en el estado).\n\n'
@@ -380,7 +383,7 @@ class IncrementButton extends ConsumerWidget {
     // read
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t03l01',
+      'subtopic_id': 's02t03l04',
       'module': 'Mid',
       'definition':
           '`ref.read()` es como comprar un periódico una sola vez - obtienes el valor actual pero no recibes actualizaciones futuras.\n\n'
@@ -429,11 +432,11 @@ class BadExample extends ConsumerWidget {
     });
   }
 
-  Future<void> _insertDetailsMidTopic4Level1(Database db) async {
+  Future<void> _insertDetailsMidTopic4Level4(Database db) async {
     // Contador simple con StateProvider
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t04l01',
+      'subtopic_id': 's01t04l04',
       'module': 'Mid',
       'definition':
           'El contador es el "Hola Mundo" de la gestión de estado. Con Riverpod, es sorprendentemente simple pero muestra conceptos poderosos.\n\n'
@@ -495,7 +498,7 @@ class CounterScreen extends StatelessWidget {
     // Gestión de autenticación con NotifierProvider
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t04l01',
+      'subtopic_id': 's02t04l04',
       'module': 'Mid',
       'definition':
           'La autenticación es un caso de uso perfecto para NotifierProvider porque:\n'
@@ -571,20 +574,20 @@ class LoginScreen extends ConsumerWidget {
     });
   }
 
-  Future<void> insertDetailsMidLevel2(Database db) async {
+  Future<void> insertDetailsMidLevel1(Database db) async {
     try {
-      await _insertDetailsMidTopic1Level2(db); // Streams
-      await _insertDetailsMidTopic2Level2(db); // Futures
+      await _insertDetailsMidTopic1Level1(db); // Streams
+      await _insertDetailsMidTopic2Level1(db); // Futures
     } catch (e) {
-      debugPrint("Error inserting details mid level 2: $e");
+      debugPrint("Error inserting details mid level 1: $e");
     }
   }
 
-  Future<void> _insertDetailsMidTopic1Level2(Database db) async {
+  Future<void> _insertDetailsMidTopic1Level1(Database db) async {
     // Introducción a los Streams en Dart
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t01l02',
+      'subtopic_id': 's01t01l01',
       'module': 'Mid',
       'definition':
           'Los Streams en Dart son como tuberías de datos que fluyen continuamente. Imagina un grifo de agua que nunca se cierra: los datos son el agua que sigue llegando cuando hay nuevos disponibles.\n\n'
@@ -627,7 +630,7 @@ Número recibido: 5 (después de 5 segundos)
     // Uso de StreamControllers y StreamBuilders
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t01l02',
+      'subtopic_id': 's02t01l01',
       'module': 'Mid',
       'definition':
           'StreamController es el "grifo maestro" que controla el flujo de datos, mientras que StreamBuilder es el "fontanero" que conecta esos datos a tu interfaz de usuario.\n\n'
@@ -680,7 +683,7 @@ class StreamExample extends StatelessWidget {
     // Transformación de Streams con operadores
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t01l02',
+      'subtopic_id': 's03t01l01',
       'module': 'Mid',
       'definition':
           'Los operadores de Streams son como filtros y tuberías especializadas que transforman los datos mientras fluyen. Puedes modificar, filtrar, combinar o reaccionar a los datos sin alterar la fuente original.\n\n'
@@ -725,11 +728,11 @@ void main() async {
     });
   }
 
-  Future<void> _insertDetailsMidTopic2Level2(Database db) async {
+  Future<void> _insertDetailsMidTopic2Level1(Database db) async {
     // Introducción a los Futures en Dart
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t02l02',
+      'subtopic_id': 's01t02l01',
       'module': 'Mid',
       'definition':
           'Los Futures representan valores que estarán disponibles en el futuro, como una promesa de que tendrás algo más tarde. Imagina pedir comida a domicilio: el Future es el recibo que te dan, no la comida en sí.\n\n'
@@ -767,7 +770,7 @@ Nombre recibido: Juan Pérez
     // Uso de async y await
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t02l02',
+      'subtopic_id': 's02t02l01',
       'module': 'Mid',
       'definition':
           'async/await es como tener un asistente que te avisa cuando tu comida a domicilio llega, para que no tengas que estar revisando la puerta constantemente.\n\n'
@@ -823,7 +826,7 @@ Future<List<User>> fetchUserFriends(int userId) async {
     // Manejo de errores en Futures
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t02l02',
+      'subtopic_id': 's03t02l01',
       'module': 'Mid',
       'definition':
           'Manejar errores en Futures es como tener un plan B cuando las cosas salen mal. Imagina que el restaurante no tiene tu pedido: ¿cancelas toda la cena o pides otra cosa?\n\n'
@@ -884,20 +887,20 @@ Future<String> fetchDataFromInternet() async {
     });
   }
 
-  Future<void> insertDetailsMidLevel3(Database db) async {
+  Future<void> insertDetailsMidLevel2(Database db) async {
     try {
-      await _insertDetailsMidTopic1Level3(db); // Principios SOLID
-      await _insertDetailsMidTopic2Level3(db); // Patrones de diseño
+      await _insertDetailsMidTopic1Level2(db); // Principios SOLID
+      await _insertDetailsMidTopic2Level2(db); // Patrones de diseño
     } catch (e) {
-      debugPrint("Error inserting details mid level 3: $e");
+      debugPrint("Error inserting details mid level 2: $e");
     }
   }
 
-  Future<void> _insertDetailsMidTopic1Level3(Database db) async {
+  Future<void> _insertDetailsMidTopic1Level2(Database db) async {
     // Principio de Responsabilidad Única (SRP)
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t01l03',
+      'subtopic_id': 's01t01l02',
       'module': 'Mid',
       'definition':
           'SRP: Una clase debe tener una sola razón para cambiar. Imagina un restaurante donde el mismo lavaplatos también cocina, sirve y cobra - sería un caos. Cada clase debe hacer una sola cosa bien.\n\n'
@@ -944,7 +947,7 @@ class ReportGenerator {
     // Principio Abierto/Cerrado (OCP)
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t01l03',
+      'subtopic_id': 's02t01l02',
       'module': 'Mid',
       'definition':
           'OCP: Las clases deben estar abiertas para extensión pero cerradas para modificación. Como un teléfono: puedes añadir apps (extensión) sin modificar su sistema operativo.\n\n'
@@ -995,7 +998,7 @@ class Bitcoin implements PaymentMethod {
     // Principio de Sustitución de Liskov (LSP)
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t01l03',
+      'subtopic_id': 's03t01l02',
       'module': 'Mid',
       'definition':
           'LSP: Las clases derivadas deben poder sustituir a sus clases base sin romper el comportamiento. Si tienes un pájaro de juguete y un pájaro real, ambos deberían "volar" de alguna forma.\n\n'
@@ -1044,7 +1047,7 @@ void testRectangle(Rectangle r) {
     // Principio de Segregación de Interfaces (ISP)
     await db.insert('detail', {
       'id': 4,
-      'subtopic_id': 's04t01l03',
+      'subtopic_id': 's04t01l02',
       'module': 'Mid',
       'definition':
           'ISP: Los clientes no deben depender de interfaces que no usan. Es como un menú à la carte vs. buffet: ¿por qué pagar por comida que no comes?\n\n'
@@ -1103,7 +1106,7 @@ class Robot implements Workable {
     // Principio de Inversión de Dependencias (DIP)
     await db.insert('detail', {
       'id': 5,
-      'subtopic_id': 's05t01l03',
+      'subtopic_id': 's05t01l02',
       'module': 'Mid',
       'definition':
           'DIP: Depende de abstracciones, no de implementaciones concretas. Es como enchufar dispositivos: dependes del estándar USB, no de un cable específico.\n\n'
@@ -1151,11 +1154,11 @@ class SQLiteDatabase implements Database {
     });
   }
 
-  Future<void> _insertDetailsMidTopic2Level3(Database db) async {
+  Future<void> _insertDetailsMidTopic2Level2(Database db) async {
     // Introducción a los Patrones de Diseño
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t02l03',
+      'subtopic_id': 's01t02l02',
       'module': 'Mid',
       'definition':
           'Los patrones de diseño son soluciones probadas a problemas comunes, como planos arquitectónicos para problemas de software. No son código listo, sino guías para organizar tu código.\n\n'
@@ -1194,7 +1197,7 @@ class PlumbingInstaller implements ConstructionPattern { /* ... */ }
     // Patrón Singleton en Dart
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t02l03',
+      'subtopic_id': 's02t02l02',
       'module': 'Mid',
       'definition':
           'Singleton asegura que una clase tenga solo una instancia, con acceso global. Útil para recursos compartidos como configuraciones o conexiones a BD.\n\n'
@@ -1244,7 +1247,7 @@ true
     // Patrón Factory en Dart
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t02l03',
+      'subtopic_id': 's03t02l02',
       'module': 'Mid',
       'definition':
           'Factory es un patrón creacional que delega la creación de objetos a un método especial (la fábrica), en lugar de usar constructores directamente.\n\n'
@@ -1301,20 +1304,20 @@ void main() {
     });
   }
 
-  Future<void> insertDetailsMidLevel4(Database db) async {
+  Future<void> insertDetailsMidLevel7(Database db) async {
     try {
-      await _insertDetailsMidTopic1Level4(db); // Serialización JSON
-      await _insertDetailsMidTopic2Level4(db); // APIs RESTful
+      await _insertDetailsMidTopic1Level7(db); // Serialización JSON
+      await _insertDetailsMidTopic2Level7(db); // APIs RESTful
     } catch (e) {
-      debugPrint("Error inserting details mid level 4: $e");
+      debugPrint("Error inserting details mid level 7: $e");
     }
   }
 
-  Future<void> _insertDetailsMidTopic1Level4(Database db) async {
+  Future<void> _insertDetailsMidTopic1Level7(Database db) async {
     // Introducción a JSON en Dart
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t01l04',
+      'subtopic_id': 's01t01l07',
       'module': 'Mid',
       'definition':
           'JSON es el lenguaje universal para intercambiar datos entre apps y servidores. En Dart, trabajar con JSON es como traducir entre idiomas: necesitas convertir los datos brutos en algo que tu app pueda entender.\n\n'
@@ -1398,7 +1401,7 @@ class User {
     // Serialización de Objetos a JSON
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t01l04',
+      'subtopic_id': 's02t01l07',
       'module': 'Mid',
       'definition':
           'Serializar es convertir tus objetos Dart en JSON para enviarlos a un servidor o almacenarlos. Es como empaquetar una caja antes de enviarla por correo.\n\n'
@@ -1469,7 +1472,7 @@ void main() {
     // Deserialización de JSON a Objetos
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t01l04',
+      'subtopic_id': 's03t01l07',
       'module': 'Mid',
       'definition':
           'Deserializar es el proceso inverso: convertir JSON en objetos Dart. Es como desempaquetar una caja que recibiste y organizar su contenido.\n\n'
@@ -1551,11 +1554,11 @@ void main() {
     });
   }
 
-  Future<void> _insertDetailsMidTopic2Level4(Database db) async {
+  Future<void> _insertDetailsMidTopic2Level7(Database db) async {
     // Introducción a las APIs RESTful
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t02l04',
+      'subtopic_id': 's01t02l07',
       'module': 'Mid',
       'definition':
           'REST es el estándar para diseñar APIs web. Imagina un restaurante: tú (cliente) haces pedidos (requests) al mesero (API) que interactúa con la cocina (servidor).\n\n'
@@ -1611,7 +1614,7 @@ Future<void> searchProducts(String query) async {
     // Uso de http para consumir APIs RESTful
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t02l04',
+      'subtopic_id': 's02t02l07',
       'module': 'Mid',
       'definition':
           'El paquete http es la forma más básica de hacer requests en Dart. Es como un teléfono básico: hace lo esencial sin complicaciones.\n\n'
@@ -1702,7 +1705,7 @@ void createUser() async {
     // Manejo de Respuestas y Errores en APIs RESTful
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t02l04',
+      'subtopic_id': 's03t02l07',
       'module': 'Mid',
       'definition':
           'Manejar correctamente las respuestas y errores es crucial para una buena UX. Es como conducir: necesitas saber reaccionar ante semáforos (respuestas) y obstáculos (errores).\n\n'
@@ -1843,23 +1846,23 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     });
   }
 
-  Future<void> insertDetailsMidLevel5(Database db) async {
+  Future<void> insertDetailsMidLevel8(Database db) async {
     try {
-      await _insertDetailsMidTopic1Level5(db); // Firestore
-      await _insertDetailsMidTopic2Level5(db); // Autenticación
-      await _insertDetailsMidTopic3Level5(db); // Notificaciones Push
-      await _insertDetailsMidTopic4Level5(db); // Configuración Remota
-      await _insertDetailsMidTopic5Level5(db); // Cloud Functions
+      await _insertDetailsMidTopic1Level8(db); // Firestore
+      await _insertDetailsMidTopic2Level8(db); // Autenticación
+      await _insertDetailsMidTopic3Level8(db); // Notificaciones Push
+      await _insertDetailsMidTopic4Level8(db); // Configuración Remota
+      await _insertDetailsMidTopic5Level8(db); // Cloud Functions
     } catch (e) {
-      debugPrint("Error inserting details mid level 5: $e");
+      debugPrint("Error inserting details mid level 8: $e");
     }
   }
 
-  Future<void> _insertDetailsMidTopic1Level5(Database db) async {
+  Future<void> _insertDetailsMidTopic1Level8(Database db) async {
     // Introducción a Firestore
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t01l05',
+      'subtopic_id': 's01t01l08',
       'module': 'Mid',
       'definition':
           'Firestore es una base de datos NoSQL en la nube que sincroniza datos en tiempo real entre clientes. Imagínalo como un Google Docs para datos de tu app - todos ven los cambios al instante.\n\n'
@@ -1940,7 +1943,7 @@ class User {
     // Creación y Gestión de Colecciones
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t01l05',
+      'subtopic_id': 's02t01l08',
       'module': 'Mid',
       'definition':
           'Las colecciones en Firestore son como carpetas que contienen documentos (archivos). La estructura típica es: `colección > documento > subcolección > subdocumento`.\n\n'
@@ -2035,7 +2038,7 @@ class Order {
     // Consultas Básicas y Avanzadas
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t01l05',
+      'subtopic_id': 's03t01l08',
       'module': 'Mid',
       'definition':
           'Firestore permite consultas flexibles pero con limitaciones importantes. Es como un buscador avanzado con reglas específicas sobre cómo puedes buscar.\n\n'
@@ -2134,11 +2137,11 @@ Future<List<Product>> getProductsOnSaleOrFeatured() async {
     });
   }
 
-  Future<void> _insertDetailsMidTopic2Level5(Database db) async {
+  Future<void> _insertDetailsMidTopic2Level8(Database db) async {
     // Introducción a Firebase Authentication
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t02l05',
+      'subtopic_id': 's01t02l08',
       'module': 'Mid',
       'definition':
           'Firebase Auth proporciona autenticación lista para usar. Es como un portero digital que maneja el registro y acceso de usuarios por ti.\n\n'
@@ -2279,7 +2282,7 @@ class LoginScreen extends StatelessWidget {
     // Autenticación con Correo y Contraseña
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t02l05',
+      'subtopic_id': 's02t02l08',
       'module': 'Mid',
       'definition':
           'El método más tradicional pero aún importante. Firebase maneja todo el flujo seguro por ti:\n\n'
@@ -2393,7 +2396,7 @@ class EmailVerificationScreen extends StatelessWidget {
     // Autenticación con Proveedores Externos
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t02l05',
+      'subtopic_id': 's03t02l08',
       'module': 'Mid',
       'definition':
           'Los proveedores externos (OAuth) permiten inicio de sesión con cuentas existentes. Ventajas:\n\n'
@@ -2521,11 +2524,11 @@ Future<void> linkGoogleAccount() async {
     });
   }
 
-  Future<void> _insertDetailsMidTopic3Level5(Database db) async {
+  Future<void> _insertDetailsMidTopic3Level8(Database db) async {
     // Introducción a las Notificaciones Push
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t03l05',
+      'subtopic_id': 's01t03l08',
       'module': 'Mid',
       'definition':
           'Las notificaciones push son mensajes que llegan a tu app incluso cuando no está en uso. Firebase Cloud Messaging (FCM) es el servicio que maneja este proceso.\n\n'
@@ -2634,7 +2637,7 @@ admin.messaging().send(message)
     // Configuración de Firebase Cloud Messaging
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t03l05',
+      'subtopic_id': 's02t03l08',
       'module': 'Mid',
       'definition':
           'Configurar FCM correctamente requiere varios pasos en diferentes plataformas. Es como instalar un sistema de correo interno que necesita permisos especiales en cada departamento (plataforma).\n\n'
@@ -2732,7 +2735,7 @@ void handleNotificationActions() {
     // Recepción y Manejo de Notificaciones Push
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t03l05',
+      'subtopic_id': 's03t03l08',
       'module': 'Mid',
       'definition':
           'Manejar correctamente las notificaciones es crucial para la experiencia de usuario. Debes considerar:\n\n'
@@ -2856,11 +2859,11 @@ void main() async {
     });
   }
 
-  Future<void> _insertDetailsMidTopic4Level5(Database db) async {
+  Future<void> _insertDetailsMidTopic4Level8(Database db) async {
     // Introducción a Firebase Remote Config
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t04l05',
+      'subtopic_id': 's01t04l08',
       'module': 'Mid',
       'definition':
           'Remote Config te permite cambiar el comportamiento y apariencia de tu app sin publicar actualizaciones. Es como un panel de control remoto para tu aplicación.\n\n'
@@ -2957,7 +2960,7 @@ main_color           | "#EA4335"      | Durante temporada navideña
     // Configuración de Parámetros Remotos
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t04l05',
+      'subtopic_id': 's02t04l08',
       'module': 'Mid',
       'definition':
           'Configurar parámetros efectivos requiere planificación. Cada parámetro debe tener:\n\n'
@@ -3049,7 +3052,7 @@ Métrica objetivo: Tasa de conversión
     // Uso de Remote Config para Personalización
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t04l05',
+      'subtopic_id': 's03t04l08',
       'module': 'Mid',
       'definition':
           'Remote Config brinda poderosas opciones de personalización:\n\n'
@@ -3159,11 +3162,11 @@ primary_color_group_b | "#EA4335" (rojo)
     });
   }
 
-  Future<void> _insertDetailsMidTopic5Level5(Database db) async {
+  Future<void> _insertDetailsMidTopic5Level8(Database db) async {
     // Introducción a Firebase Cloud Functions
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t05l05',
+      'subtopic_id': 's01t05l08',
       'module': 'Mid',
       'definition':
           'Cloud Functions son código backend que se ejecuta en respuesta a eventos de Firebase. Ventajas:\n\n'
@@ -3232,7 +3235,7 @@ final result = await FirebaseFunctions.instance
     // Creación y Despliegue de Cloud Functions
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t05l05',
+      'subtopic_id': 's02t05l08',
       'module': 'Mid',
       'definition':
           'El flujo de desarrollo de Cloud Functions sigue estos pasos:\n\n'
@@ -3332,7 +3335,7 @@ Future<void> createStripePayment() async {
     // Uso de Cloud Functions para Lógica del Servidor
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t05l05',
+      'subtopic_id': 's03t05l08',
       'module': 'Mid',
       'definition':
           'Cloud Functions es ideal para lógica que no debe ejecutarse en el cliente:\n\n'
@@ -3457,22 +3460,22 @@ class PaymentResult {
     });
   }
 
-  Future<void> insertDetailsMidLevel6(Database db) async {
+  Future<void> insertDetailsMidLevel5(Database db) async {
     try {
-      await _insertDetailsMidTopic1Level6(db); // Provider
-      await _insertDetailsMidTopic2Level6(db); // Riverpod
-      await _insertDetailsMidTopic3Level6(db); // BLoC
-      await _insertDetailsMidTopic4Level6(db); // GetX
+      await _insertDetailsMidTopic1Level5(db); // Provider
+      await _insertDetailsMidTopic2Level5(db); // Riverpod
+      await _insertDetailsMidTopic3Level5(db); // BLoC
+      await _insertDetailsMidTopic4Level5(db); // GetX
     } catch (e) {
-      debugPrint("Error inserting details mid level 6: $e");
+      debugPrint("Error inserting details mid level 5: $e");
     }
   }
 
-  Future<void> _insertDetailsMidTopic1Level6(Database db) async {
+  Future<void> _insertDetailsMidTopic1Level5(Database db) async {
     // Introducción a Provider
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t01l06',
+      'subtopic_id': 's01t01l05',
       'module': 'Mid',
       'definition':
           'Provider es la solución oficial de Flutter para gestión de estado e inyección de dependencias. Funciona como un "transportador de valores" que hace que los datos estén disponibles en cualquier parte del árbol de widgets.\n\n'
@@ -3549,7 +3552,7 @@ class OptimizedCounterDisplay extends StatelessWidget {
     // Uso de Provider para Gestionar el Estado
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t01l06',
+      'subtopic_id': 's02t01l05',
       'module': 'Mid',
       'definition':
           'Provider brinda varias opciones para diferentes necesidades de estado:\n\n'
@@ -3662,7 +3665,7 @@ void main() {
     // Combinación de Provider con otros Patrones
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t01l06',
+      'subtopic_id': 's03t01l05',
       'module': 'Mid',
       'definition':
           'Provider puede combinarse con otros patrones arquitectónicos para soluciones más robustas:\n\n'
@@ -3772,11 +3775,11 @@ class CounterPage extends StatelessWidget {
     });
   }
 
-  Future<void> _insertDetailsMidTopic2Level6(Database db) async {
+  Future<void> _insertDetailsMidTopic2Level5(Database db) async {
     // Introducción a Riverpod
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t02l06',
+      'subtopic_id': 's01t02l05',
       'module': 'Mid',
       'definition':
           'Riverpod es la evolución de Provider, diseñado para resolver sus limitaciones. Es como Provider pero con superpoderes:\n\n'
@@ -3855,7 +3858,7 @@ class UserProfile extends ConsumerWidget {
     // Uso de Riverpod para Gestionar el Estado
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t02l06',
+      'subtopic_id': 's02t02l05',
       'module': 'Mid',
       'definition':
           'Riverpod ofrece varios tipos de providers para diferentes necesidades:\n\n'
@@ -3977,7 +3980,7 @@ class ProductDetail extends ConsumerWidget {
     // Diferencias entre Provider y Riverpod
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t02l06',
+      'subtopic_id': 's03t02l05',
       'module': 'Mid',
       'definition':
           'Aunque similares, Provider y Riverpod tienen diferencias clave:\n\n'
@@ -4094,11 +4097,11 @@ final serviceProvider = Provider<Service>((ref) {
     });
   }
 
-  Future<void> _insertDetailsMidTopic3Level6(Database db) async {
+  Future<void> _insertDetailsMidTopic3Level5(Database db) async {
     // Introducción a BLoC
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t03l06',
+      'subtopic_id': 's01t03l05',
       'module': 'Mid',
       'definition':
           'BLoC (Business Logic Component) es un patrón de diseño creado por Google que separa la lógica de negocio de la interfaz de usuario usando Streams. Es especialmente útil para aplicaciones complejas que manejan múltiples fuentes de datos.\n\n'
@@ -4196,7 +4199,7 @@ class IncrementButton extends StatelessWidget {
     // Uso de BLoC para Gestionar el Estado
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t03l06',
+      'subtopic_id': 's02t03l05',
       'module': 'Mid',
       'definition': 'BLoC ofrece varias herramientas para manejar estados complejos:\n\n'
           '1. **BlocProvider**: Provee una instancia de BLoC al árbol de widgets\n'
@@ -4350,7 +4353,7 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
     // Implementación de BLoC en una Aplicación Flutter
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t03l06',
+      'subtopic_id': 's03t03l05',
       'module': 'Mid',
       'definition':
           'Para implementar BLoC efectivamente en una aplicación Flutter:\n\n'
@@ -4570,11 +4573,11 @@ void main() {
     });
   }
 
-  Future<void> _insertDetailsMidTopic4Level6(Database db) async {
+  Future<void> _insertDetailsMidTopic4Level5(Database db) async {
     // Introducción a GetX
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t04l06',
+      'subtopic_id': 's01t04l05',
       'module': 'Mid',
       'definition':
           'GetX es un paquete todo-en-uno para Flutter que ofrece:\n\n'
@@ -4666,7 +4669,7 @@ Get.dialog(AlertDialog(title: Text('Dialog'))); // Mostrar diálogo
     // Uso de GetX para Gestionar el Estado
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t04l06',
+      'subtopic_id': 's02t04l05',
       'module': 'Mid',
       'definition': 'GetX ofrece dos enfoques para gestión de estado:\n\n'
           '1. **Reactivo (Rx)**: Usando .obs y Obx()\n'
@@ -4868,7 +4871,7 @@ class AuthController extends GetxController {
     // Ventajas y Desventajas de GetX
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t04l06',
+      'subtopic_id': 's03t04l05',
       'module': 'Mid',
       'definition': '**Ventajas de GetX**:\n\n'
           '- Todo-en-uno: Estado, navegación, DI, etc.\n'
@@ -5007,23 +5010,23 @@ class Controller extends GetxController {
     });
   }
 
-  Future<void> insertDetailsMidLevel7(Database db) async {
+  Future<void> insertDetailsMidLevel10(Database db) async {
     try {
-      await _insertDetailsMidTopic1Level7(db);
-      await _insertDetailsMidTopic2Level7(db);
-      await _insertDetailsMidTopic3Level7(db);
-      await _insertDetailsMidTopic4Level7(db);
-      await _insertDetailsMidTopic5Level7(db);
+      await _insertDetailsMidTopic1Level10(db);
+      await _insertDetailsMidTopic2Level10(db);
+      await _insertDetailsMidTopic3Level10(db);
+      await _insertDetailsMidTopic4Level10(db);
+      await _insertDetailsMidTopic5Level10(db);
     } catch (e) {
-      debugPrint("Error inserting details mid level 6: $e");
+      debugPrint("Error inserting details mid level 5: $e");
     }
   }
 
-  Future<void> _insertDetailsMidTopic1Level7(Database db) async {
+  Future<void> _insertDetailsMidTopic1Level10(Database db) async {
     // Introducción a las Animaciones Hero
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t01l07',
+      'subtopic_id': 's01t01l10',
       'module': 'Mid',
       'definition':
           'Las animaciones Hero permiten crear transiciones fluidas entre widgets que existen en diferentes rutas. Cuando navegas entre pantallas, el widget Hero "vuela" de una pantalla a otra, creando un efecto visual atractivo.\n\n'
@@ -5133,7 +5136,7 @@ class DetailsScreen extends StatelessWidget {
     // Uso de Hero para Transiciones entre Pantallas
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t01l07',
+      'subtopic_id': 's02t01l10',
       'module': 'Mid',
       'definition': 'Para implementar correctamente animaciones Hero:\n\n'
           '1. **Mismo tag**: Ambos widgets Hero deben usar el mismo tag\n'
@@ -5247,7 +5250,7 @@ class CustomHero extends StatelessWidget {
     // Personalización de Animaciones Hero
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t01l07',
+      'subtopic_id': 's03t01l10',
       'module': 'Mid',
       'definition':
           'Puedes personalizar las animaciones Hero usando FlightShuttleBuilder y CreateRectTween:\n\n'
@@ -5367,11 +5370,11 @@ void _navigateWithCustomTransition(BuildContext context) {
     });
   }
 
-  Future<void> _insertDetailsMidTopic2Level7(Database db) async {
+  Future<void> _insertDetailsMidTopic2Level10(Database db) async {
     // Introducción a las Animaciones de Opacidad
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t02l07',
+      'subtopic_id': 's01t02l10',
       'module': 'Mid',
       'definition':
           'Las animaciones de opacidad permiten crear transiciones suaves de aparición y desaparición de widgets. Flutter proporciona AnimatedOpacity para implementar fácilmente este tipo de animaciones.\n\n'
@@ -5479,7 +5482,7 @@ class _ConditionalOpacityState extends State<ConditionalOpacity> {
     // Uso de AnimatedOpacity para Transiciones Suaves
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t02l07',
+      'subtopic_id': 's02t02l10',
       'module': 'Mid',
       'definition':
           'AnimatedOpacity es ideal para crear interfaces más dinámicas y fluidas:\n\n'
@@ -5641,7 +5644,7 @@ class _OpacityWithCallbackState extends State<OpacityWithCallback> {
     // Combinación de Opacidad con otras Animaciones
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t02l07',
+      'subtopic_id': 's03t02l10',
       'module': 'Mid',
       'definition':
           'Las animaciones de opacidad se pueden combinar con otros tipos de animaciones para crear efectos más complejos y atractivos:\n\n'
@@ -5860,11 +5863,11 @@ class _AnimatedContainerExampleState extends State<AnimatedContainerExample> {
     });
   }
 
-  Future<void> _insertDetailsMidTopic3Level7(Database db) async {
+  Future<void> _insertDetailsMidTopic3Level10(Database db) async {
     // Introducción a los Controladores de Animación
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t03l07',
+      'subtopic_id': 's01t03l10',
       'module': 'Mid',
       'definition':
           'AnimationController es la clase fundamental para crear animaciones personalizadas en Flutter. Proporciona control preciso sobre:\n\n'
@@ -6006,7 +6009,7 @@ class _ManualControlAnimationState extends State<ManualControlAnimation>
     // Uso de AnimationController para Controlar Animaciones
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t03l07',
+      'subtopic_id': 's02t03l10',
       'module': 'Mid',
       'definition':
           'AnimationController se combina con otras clases para crear animaciones complejas:\n\n'
@@ -6184,7 +6187,7 @@ class _ChainedAnimationsState extends State<ChainedAnimations>
     // Sincronización de Animaciones con el Estado de la Aplicación
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t03l07',
+      'subtopic_id': 's03t03l10',
       'module': 'Mid',
       'definition': 'Las animaciones pueden sincronizarse con el estado de la aplicación para crear interfaces más dinámicas:\n\n'
           '**Técnicas comunes**:\n'
@@ -6427,11 +6430,11 @@ class _PhysicsAnimationState extends State<PhysicsAnimation>
     });
   }
 
-  Future<void> _insertDetailsMidTopic4Level7(Database db) async {
+  Future<void> _insertDetailsMidTopic4Level10(Database db) async {
     // Introducción a los Constructores Animados
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t04l07',
+      'subtopic_id': 's01t04l10',
       'module': 'Mid',
       'definition':
           'AnimatedBuilder es un widget que reconstruye su subtree cuando la animación cambia, permitiendo optimizar el rendimiento al reconstruir solo lo necesario.\n\n'
@@ -6564,7 +6567,7 @@ class _OptimizedAnimatedBuilderState extends State<OptimizedAnimatedBuilder>
     // Uso de AnimatedBuilder para Crear Animaciones Personalizadas
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t04l07',
+      'subtopic_id': 's02t04l10',
       'module': 'Mid',
       'definition': 'AnimatedBuilder permite crear animaciones altamente personalizadas con un excelente rendimiento:\n\n'
           '**Técnicas avanzadas**:\n'
@@ -6804,7 +6807,7 @@ class _CardFlipAnimationState extends State<CardFlipAnimation>
     // Combinación de Constructores Animados con otros Widgets
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t04l07',
+      'subtopic_id': 's03t04l10',
       'module': 'Mid',
       'definition':
           'AnimatedBuilder puede combinarse con otros widgets animados para crear efectos complejos:\n\n'
@@ -7030,11 +7033,11 @@ class _AnimatedPageViewState extends State<AnimatedPageView> {
     });
   }
 
-  Future<void> _insertDetailsMidTopic5Level7(Database db) async {
+  Future<void> _insertDetailsMidTopic5Level10(Database db) async {
     // Introducción a los Widgets Animados
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t05l07',
+      'subtopic_id': 's01t05l10',
       'module': 'Mid',
       'definition':
           'AnimatedWidget es una clase base que ayuda a crear widgets animados reutilizables. Simplifica el proceso de creación de widgets que dependen de animaciones.\n\n'
@@ -7190,7 +7193,7 @@ class _ReusableAnimatedWidgetState extends State<ReusableAnimatedWidget>
     // Uso de AnimatedWidget para Crear Animaciones Reutilizables
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t05l07',
+      'subtopic_id': 's02t05l10',
       'module': 'Mid',
       'definition':
           'AnimatedWidget es ideal para crear componentes animados reutilizables:\n\n'
@@ -7417,7 +7420,7 @@ class _AlwaysTickerProvider implements TickerProvider {
     // Personalización de Widgets Animados
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t05l07',
+      'subtopic_id': 's03t05l10',
       'module': 'Mid',
       'definition':
           'Los widgets animados pueden personalizarse extensamente para adaptarse a diferentes necesidades:\n\n'
@@ -7721,19 +7724,19 @@ class ColorPicker extends StatelessWidget {
     });
   }
 
-  Future<void> insertDetailsMidLevel8(Database db) async {
+  Future<void> insertDetailsMidLevel6(Database db) async {
     try {
-      await _insertDetailsMidTopic1Level8(db); // Introducción a RxDart
+      await _insertDetailsMidTopic1Level6(db); // Introducción a RxDart
     } catch (e) {
-      debugPrint("Error inserting details mid level 8: $e");
+      debugPrint("Error inserting details mid level 6: $e");
     }
   }
 
-  Future<void> _insertDetailsMidTopic1Level8(Database db) async {
+  Future<void> _insertDetailsMidTopic1Level6(Database db) async {
     // Introducción a RxDart
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t01l08',
+      'subtopic_id': 's01t01l06',
       'module': 'Mid',
       'definition':
           'RxDart es una librería que extiende las capacidades de los Streams nativos de Dart, añadiendo operadores y tipos de streams adicionales inspirados en ReactiveX.\n\n'
@@ -7826,7 +7829,7 @@ void compareWithNativeStream() {
     // Uso de Streams y Observables en RxDart
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's02t01l08',
+      'subtopic_id': 's02t01l06',
       'module': 'Mid',
       'definition':
           'RxDart extiende los Streams nativos de Dart con el concepto de Observables, que son Streams con operadores adicionales.\n\n'
@@ -7954,7 +7957,7 @@ class SearchBloc {
     // Combinación de RxDart con BLoC
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's03t01l08',
+      'subtopic_id': 's03t01l06',
       'module': 'Mid',
       'definition':
           'RxDart y BLoC son una combinación poderosa para la gestión de estado en Flutter:\n\n'
@@ -8108,33 +8111,33 @@ class SearchApi {
     });
   }
 
-  Future<void> insertDetailsMidLevel9(Database db) async {
+  Future<void> insertDetailsMidLevel13(Database db) async {
     try {
       // Topic 1: Fastlane
-      await _insertDetailsMidTopic1Level9(db); // Fastlane
+      await _insertDetailsMidTopic1Level13(db); // Fastlane
 
       // Topic 2: Codemagic
-      await _insertDetailsMidTopic2Level9(db); // Codemagic
+      await _insertDetailsMidTopic2Level13(db); // Codemagic
 
       // Topic 3: Bitrise
-      await _insertDetailsMidTopic3Level9(db); // Bitrise
+      await _insertDetailsMidTopic3Level13(db); // Bitrise
 
       // Topic 4: GitHub Actions
-      await _insertDetailsMidTopic4Level9(db); // GitHub Actions
+      await _insertDetailsMidTopic4Level13(db); // GitHub Actions
 
       // Topic 5: Firebase App Distribution
-      await _insertDetailsMidTopic5Level9(db); // Firebase App Distribution
+      await _insertDetailsMidTopic5Level13(db); // Firebase App Distribution
     } catch (e) {
-      debugPrint("Error inserting details mid level 9: $e");
+      debugPrint("Error inserting details mid level 13: $e");
     }
   }
 
   // Topic 1: Fastlane
-  Future<void> _insertDetailsMidTopic1Level9(Database db) async {
+  Future<void> _insertDetailsMidTopic1Level13(Database db) async {
     // Introducción a Fastlane
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t01l09',
+      'subtopic_id': 's01t01l13',
       'module': 'Mid',
       'definition':
           'Fastlane es una herramienta de automatización para desarrolladores móviles que simplifica los procesos de despliegue y publicación de aplicaciones.\n\n'
@@ -8194,7 +8197,7 @@ fastlane ios release
     // Automatización de Despliegues con Fastlane
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t01l09',
+      'subtopic_id': 's02t01l13',
       'module': 'Mid',
       'definition':
           'Fastlane permite automatizar todo el proceso de despliegue para aplicaciones Flutter:\n\n'
@@ -8276,7 +8279,7 @@ username("user@company.com")
     // Configuración de Fastlane para iOS y Android
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t01l09',
+      'subtopic_id': 's03t01l13',
       'module': 'Mid',
       'definition':
           'La configuración de Fastlane varía entre plataformas, pero sigue principios similares:\n\n'
@@ -8367,11 +8370,11 @@ end
   }
 
   // Topic 2: Codemagic
-  Future<void> _insertDetailsMidTopic2Level9(Database db) async {
+  Future<void> _insertDetailsMidTopic2Level13(Database db) async {
     // Introducción a Codemagic
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t02l09',
+      'subtopic_id': 's01t02l13',
       'module': 'Mid',
       'definition':
           'Codemagic es un servicio de CI/CD especializado en aplicaciones móviles, con soporte nativo para Flutter.\n\n'
@@ -8418,7 +8421,7 @@ workflows:
     // Configuración de CI/CD con Codemagic
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t02l09',
+      'subtopic_id': 's02t02l13',
       'module': 'Mid',
       'definition':
           'Configurar CI/CD en Codemagic implica definir flujos de trabajo en YAML que especifican:\n\n'
@@ -8504,7 +8507,7 @@ workflows:
     // Automatización de Pruebas y Despliegues con Codemagic
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t02l09',
+      'subtopic_id': 's03t02l13',
       'module': 'Mid',
       'definition':
           'Codemagic permite automatizar pruebas y despliegues en un flujo completo:\n\n'
@@ -8577,11 +8580,11 @@ workflows:
   }
 
   // Topic 3: Bitrise
-  Future<void> _insertDetailsMidTopic3Level9(Database db) async {
+  Future<void> _insertDetailsMidTopic3Level13(Database db) async {
     // Introducción a Bitrise
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t03l09',
+      'subtopic_id': 's01t03l13',
       'module': 'Mid',
       'definition':
           'Bitrise es una plataforma de CI/CD especializada en desarrollo móvil con soporte para Flutter.\n\n'
@@ -8629,7 +8632,7 @@ workflows:
     // Configuración de CI/CD con Bitrise
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t03l09',
+      'subtopic_id': 's02t03l13',
       'module': 'Mid',
       'definition':
           'Configurar CI/CD en Bitrise implica definir workflows con steps específicos:\n\n'
@@ -8714,7 +8717,7 @@ workflows:
     // Automatización de Pruebas y Despliegues con Bitrise
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t03l09',
+      'subtopic_id': 's03t03l13',
       'module': 'Mid',
       'definition':
           'Bitrise permite implementar flujos completos de CI/CD para Flutter:\n\n'
@@ -8818,11 +8821,11 @@ workflows:
   }
 
   // Topic 4: GitHub Actions
-  Future<void> _insertDetailsMidTopic4Level9(Database db) async {
+  Future<void> _insertDetailsMidTopic4Level13(Database db) async {
     // Introducción a GitHub Actions
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t04l09',
+      'subtopic_id': 's01t04l13',
       'module': 'Mid',
       'definition':
           'GitHub Actions es la solución de CI/CD integrada en GitHub, ideal para proyectos Flutter.\n\n'
@@ -8870,7 +8873,7 @@ jobs:
     // Configuración de CI/CD con GitHub Actions
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t04l09',
+      'subtopic_id': 's02t04l13',
       'module': 'Mid',
       'definition':
           'Configurar CI/CD con GitHub Actions implica crear workflows en YAML:\n\n'
@@ -8984,7 +8987,7 @@ jobs:
     // Automatización de Pruebas y Despliegues con GitHub Actions
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t04l09',
+      'subtopic_id': 's03t04l13',
       'module': 'Mid',
       'definition':
           'GitHub Actions permite implementar pipelines completos para Flutter:\n\n'
@@ -9123,11 +9126,11 @@ jobs:
   }
 
   // Topic 5: Firebase App Distribution
-  Future<void> _insertDetailsMidTopic5Level9(Database db) async {
+  Future<void> _insertDetailsMidTopic5Level13(Database db) async {
     // Introducción a Firebase App Distribution
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t05l09',
+      'subtopic_id': 's01t05l13',
       'module': 'Mid',
       'definition':
           'Firebase App Distribution es un servicio para distribuir aplicaciones a testers durante el desarrollo.\n\n'
@@ -9183,7 +9186,7 @@ end
     // Configuración de Firebase App Distribution
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t05l09',
+      'subtopic_id': 's02t05l13',
       'module': 'Mid',
       'definition': 'Configurar Firebase App Distribution requiere:\n\n'
           '**Para Android**:\n'
@@ -9263,7 +9266,7 @@ end
     // Distribución de Aplicaciones a Testers
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t05l09',
+      'subtopic_id': 's03t05l13',
       'module': 'Mid',
       'definition': 'El proceso de distribución a testers implica:\n\n'
           '1. **Preparación de builds**:\n'
@@ -9370,27 +9373,27 @@ jobs:
     });
   }
 
-  Future<void> insertDetailsMidLevel10(Database db) async {
+  Future<void> insertDetailsMidLevel12(Database db) async {
     try {
       // Topic 1: Flutter Inspector
-      await _insertDetailsMidTopic1Level10(db); // Flutter Inspector
+      await _insertDetailsMidTopic1Level12(db); // Flutter Inspector
 
       // Topic 2: Flutter Outline
-      await _insertDetailsMidTopic2Level10(db); // Flutter Outline
+      await _insertDetailsMidTopic2Level12(db); // Flutter Outline
 
       // Topic 3: Asignación de memoria
-      await _insertDetailsMidTopic3Level10(db); // Asignación de memoria
+      await _insertDetailsMidTopic3Level12(db); // Asignación de memoria
     } catch (e) {
-      debugPrint("Error inserting details mid level 10: $e");
+      debugPrint("Error inserting details mid level 12: $e");
     }
   }
 
   // Topic 1: Flutter Inspector
-  Future<void> _insertDetailsMidTopic1Level10(Database db) async {
+  Future<void> _insertDetailsMidTopic1Level12(Database db) async {
     // Introducción a Flutter Inspector
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t01l10',
+      'subtopic_id': 's01t01l12',
       'module': 'Mid',
       'definition':
           'Flutter Inspector es una herramienta poderosa integrada en DevTools que permite inspeccionar y analizar la estructura de widgets de una aplicación Flutter.\n\n'
@@ -9437,7 +9440,7 @@ jobs:
     // Uso de Flutter Inspector para Depurar Interfaces
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t01l10',
+      'subtopic_id': 's02t01l12',
       'module': 'Mid',
       'definition': 'Flutter Inspector es invaluable para depurar interfaces complejas:\n\n'
           '**Técnicas de depuración**:\n'
@@ -9512,7 +9515,7 @@ Widget build(BuildContext context) {
     // Análisis de Widgets y Render Trees con Flutter Inspector
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t01l10',
+      'subtopic_id': 's03t01l12',
       'module': 'Mid',
       'definition': 'Flutter Inspector permite analizar en profundidad la estructura de widgets y renderizado:\n\n'
           '**Árbol de Widgets vs Árbol de Renderizado**:\n'
@@ -9594,11 +9597,11 @@ void main() {
   }
 
   // Topic 2: Flutter Outline
-  Future<void> _insertDetailsMidTopic2Level10(Database db) async {
+  Future<void> _insertDetailsMidTopic2Level12(Database db) async {
     // Introducción a Flutter Outline
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t02l10',
+      'subtopic_id': 's01t02l12',
       'module': 'Mid',
       'definition':
           'Flutter Outline es una herramienta visual en IDEs como Android Studio y VS Code que muestra la estructura jerárquica de widgets de un archivo Dart.\n\n'
@@ -9653,7 +9656,7 @@ void main() {
     // Uso de Flutter Outline para Visualizar la Estructura de Widgets
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t02l10',
+      'subtopic_id': 's02t02l12',
       'module': 'Mid',
       'definition':
           'Flutter Outline es particularmente útil para visualizar y comprender estructuras de widgets complejas:\n\n'
@@ -9743,7 +9746,7 @@ class ComplexLayout extends StatelessWidget {
     // Optimización de Interfaces con Flutter Outline
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t02l10',
+      'subtopic_id': 's03t02l12',
       'module': 'Mid',
       'definition': 'Flutter Outline no solo ayuda a visualizar, sino también a optimizar estructuras de widgets:\n\n'
           '**Técnicas de optimización**:\n'
@@ -9856,11 +9859,11 @@ class _CounterWidgetState extends State<CounterWidget> {
   }
 
   // Topic 3: Asignación de memoria
-  Future<void> _insertDetailsMidTopic3Level10(Database db) async {
+  Future<void> _insertDetailsMidTopic3Level12(Database db) async {
     // Introducción a la Asignación de Memoria en Flutter
     await db.insert('detail', {
       'id': 1,
-      'subtopic_id': 's01t03l10',
+      'subtopic_id': 's01t03l12',
       'module': 'Mid',
       'definition':
           'Flutter gestiona la memoria automáticamente, pero entender su asignación es clave para optimizar aplicaciones.\n\n'
@@ -9932,7 +9935,7 @@ void loadImage(String url) {
     // Uso de Herramientas para Monitorear el Uso de Memoria
     await db.insert('detail', {
       'id': 2,
-      'subtopic_id': 's02t03l10',
+      'subtopic_id': 's02t03l12',
       'module': 'Mid',
       'definition':
           'Flutter y los IDEs proporcionan herramientas para monitorear y analizar el uso de memoria:\n\n'
@@ -10025,7 +10028,7 @@ void main() {
     // Optimización del Uso de Memoria en Aplicaciones Flutter
     await db.insert('detail', {
       'id': 3,
-      'subtopic_id': 's03t03l10',
+      'subtopic_id': 's03t03l12',
       'module': 'Mid',
       'definition':
           'Optimizar la memoria en Flutter requiere técnicas específicas y buen entendimiento del ciclo de vida:\n\n'
@@ -10163,6 +10166,1001 @@ class _ResourceOwnerState extends State<ResourceOwner> {
     super.dispose();
   }
 }
+''',
+    });
+  }
+
+  // ---- Nivel 3 (nuevo)
+  Future<void> insertDetailsMidLevel3(Database db) async {
+    try {
+      await _insertDetailsMidTopic1Level3(db); // Capas de Clean Architecture
+      await _insertDetailsMidTopic2Level3(db); // Repositorios y casos de uso
+      await _insertDetailsMidTopic3Level3(db); // Inyección de dependencias
+    } catch (e) {
+      debugPrint("Error inserting details mid level 3: $e");
+    }
+  }
+
+  Future<void> _insertDetailsMidTopic1Level3(Database db) async {
+    // Qué es Clean Architecture
+    await db.insert('detail', {
+      'id': 1,
+      'subtopic_id': 's01t01l03',
+      'module': 'Mid',
+      'definition':
+          'Clean Architecture es una forma de organizar el código en **capas con responsabilidades separadas**, de modo que la lógica de negocio no dependa de detalles como la UI, la base de datos o la API.\n'
+              '\n'
+              '**Las tres capas en Flutter**:\n'
+              '- Presentación: widgets y gestores de estado (Riverpod, BLoC).\n'
+              '- Dominio: entidades, contratos de repositorios y casos de uso. Es Dart puro.\n'
+              '- Datos: modelos, datasources (API, SQLite) e implementación de repositorios.\n'
+              '\n'
+              '**Regla de dependencia**: las capas externas dependen de las internas, nunca al revés. El dominio no importa nada de Flutter ni de paquetes de datos.\n'
+              '\n'
+              'Es como un restaurante: el mesero (presentación) no cocina, el chef (dominio) no sabe de dónde viene cada ingrediente y el proveedor (datos) solo entrega productos. Si cambias de proveedor, el chef sigue cocinando igual.',
+      'img_url': '',
+      'code_example': '''
+lib/
+  features/
+    cursos/
+      presentation/   // Widgets y providers
+        screens/
+        providers/
+      domain/         // Dart puro: reglas del negocio
+        entities/
+        repositories/ // Contratos (abstract class)
+        usecases/
+      data/           // Detalles de implementación
+        models/
+        datasources/
+        repositories/ // Implementaciones de los contratos
+''',
+    });
+
+    // Capa de dominio: entidades
+    await db.insert('detail', {
+      'id': 2,
+      'subtopic_id': 's02t01l03',
+      'module': 'Mid',
+      'definition':
+          'Las **entidades** son las clases que representan los conceptos centrales de tu negocio: un usuario, un curso, un pedido. Viven en la capa de dominio y no conocen nada de JSON, bases de datos ni widgets.\n'
+              '\n'
+              '**Características de una buena entidad**:\n'
+              '- Inmutable: campos `final` y constructor `const`.\n'
+              '- Sin métodos `fromJson` ni `toJson` (eso es tarea de los modelos de datos).\n'
+              '- Puede contener reglas de negocio simples propias del concepto.\n'
+              '\n'
+              'Al no depender de nada externo, las entidades son lo más estable de la app y son muy fáciles de probar.',
+      'img_url': '',
+      'code_example': '''
+// domain/entities/curso.dart
+class Curso {
+  final String id;
+  final String titulo;
+  final int totalLecciones;
+  final int leccionesCompletadas;
+
+  const Curso({
+    required this.id,
+    required this.titulo,
+    required this.totalLecciones,
+    required this.leccionesCompletadas,
+  });
+
+  // Regla de negocio propia de la entidad
+  double get progreso =>
+      totalLecciones == 0 ? 0 : leccionesCompletadas / totalLecciones;
+
+  bool get estaCompleto => leccionesCompletadas >= totalLecciones;
+}
+''',
+    });
+
+    // Capa de datos: modelos y datasources
+    await db.insert('detail', {
+      'id': 3,
+      'subtopic_id': 's03t01l03',
+      'module': 'Mid',
+      'definition':
+          'La capa de datos sabe **de dónde vienen** los datos y cómo transformarlos.\n'
+              '\n'
+              '**Componentes**:\n'
+              '- Modelos: extienden o mapean a la entidad y agregan `fromJson` y `toJson`.\n'
+              '- Datasources: hablan con una sola fuente, por ejemplo una API remota o SQLite local.\n'
+              '- Repositorios (implementación): combinan datasources y devuelven entidades al dominio.\n'
+              '\n'
+              'Así, si mañana cambias la API REST por Firebase, solo tocas esta capa y el resto de la app no se entera.',
+      'img_url': '',
+      'code_example': '''
+// data/models/curso_model.dart
+class CursoModel extends Curso {
+  const CursoModel({
+    required super.id,
+    required super.titulo,
+    required super.totalLecciones,
+    required super.leccionesCompletadas,
+  });
+
+  factory CursoModel.fromJson(Map<String, dynamic> json) => CursoModel(
+        id: json['id'] as String,
+        titulo: json['titulo'] as String,
+        totalLecciones: json['total_lecciones'] as int,
+        leccionesCompletadas: json['completadas'] as int,
+      );
+}
+
+// data/datasources/curso_remote_datasource.dart
+class CursoRemoteDataSource {
+  final http.Client client;
+  CursoRemoteDataSource(this.client);
+
+  Future<List<CursoModel>> obtenerCursos() async {
+    final res = await client.get(Uri.parse('https://api.ejemplo.com/cursos'));
+    final data = jsonDecode(res.body) as List;
+    return data.map((e) => CursoModel.fromJson(e)).toList();
+  }
+}
+''',
+    });
+  }
+
+  Future<void> _insertDetailsMidTopic2Level3(Database db) async {
+    // Contrato del repositorio
+    await db.insert('detail', {
+      'id': 4,
+      'subtopic_id': 's01t02l03',
+      'module': 'Mid',
+      'definition':
+          'En el dominio se define el repositorio como una **clase abstracta**: un contrato que dice qué operaciones existen, pero no cómo se hacen.\n'
+              '\n'
+              '**Por qué un contrato**:\n'
+              '- El dominio depende de una abstracción, no de una implementación (principio de inversión de dependencias).\n'
+              '- En las pruebas puedes reemplazarlo por un repositorio falso.\n'
+              '- Puedes tener varias implementaciones: remota, local o en caché.\n'
+              '\n'
+              'Es como un enchufe estándar: cualquier aparato que respete la forma del enchufe funciona, sin importar quién lo fabricó.',
+      'img_url': '',
+      'code_example': '''
+// domain/repositories/curso_repository.dart
+abstract class CursoRepository {
+  Future<List<Curso>> obtenerCursos();
+  Future<Curso> obtenerCurso(String id);
+  Future<void> marcarLeccionCompletada(String cursoId);
+}
+''',
+    });
+
+    // Implementación del repositorio
+    await db.insert('detail', {
+      'id': 5,
+      'subtopic_id': 's02t02l03',
+      'module': 'Mid',
+      'definition':
+          'La implementación vive en la capa de datos y cumple el contrato del dominio usando uno o varios datasources.\n'
+              '\n'
+              '**Responsabilidades típicas**:\n'
+              '- Decidir si los datos vienen de la red o de la caché local.\n'
+              '- Convertir modelos en entidades.\n'
+              '- Capturar excepciones técnicas (HTTP, SQL) y transformarlas en errores del dominio.\n'
+              '\n'
+              'La UI nunca sabe si los cursos llegaron de internet o de SQLite: solo recibe entidades.',
+      'img_url': '',
+      'code_example': '''
+class CursoRepositoryImpl implements CursoRepository {
+  final CursoRemoteDataSource remote;
+  final CursoLocalDataSource local;
+
+  CursoRepositoryImpl({required this.remote, required this.local});
+
+  @override
+  Future<List<Curso>> obtenerCursos() async {
+    try {
+      final cursos = await remote.obtenerCursos();
+      await local.guardarCursos(cursos); // Actualiza la caché
+      return cursos;
+    } on SocketException {
+      return local.obtenerCursos(); // Sin internet: usa la caché
+    }
+  }
+
+  @override
+  Future<Curso> obtenerCurso(String id) => local.obtenerCurso(id);
+
+  @override
+  Future<void> marcarLeccionCompletada(String cursoId) =>
+      local.marcarLeccion(cursoId);
+}
+''',
+    });
+
+    // Casos de uso
+    await db.insert('detail', {
+      'id': 6,
+      'subtopic_id': 's03t02l03',
+      'module': 'Mid',
+      'definition':
+          'Un **caso de uso** representa una sola acción que el usuario puede hacer en la app: obtener cursos, iniciar sesión, completar una lección.\n'
+              '\n'
+              '**Ventajas**:\n'
+              '- Cada caso de uso tiene una única responsabilidad y es fácil de probar.\n'
+              '- La lógica de negocio que combina varios repositorios queda fuera de la UI.\n'
+              '- Leer la carpeta `usecases` es como leer la lista de funciones de la app.\n'
+              '\n'
+              'Es común implementar el método `call` para poder invocar el caso de uso como si fuera una función.',
+      'img_url': '',
+      'code_example': '''
+class CompletarLeccion {
+  final CursoRepository repository;
+
+  CompletarLeccion(this.repository);
+
+  Future<Curso> call(String cursoId) async {
+    final curso = await repository.obtenerCurso(cursoId);
+    if (curso.estaCompleto) {
+      throw StateError('El curso ya está completo');
+    }
+    await repository.marcarLeccionCompletada(cursoId);
+    return repository.obtenerCurso(cursoId);
+  }
+}
+
+// Uso desde la presentación
+final cursoActualizado = await completarLeccion('flutter-101');
+''',
+    });
+  }
+
+  Future<void> _insertDetailsMidTopic3Level3(Database db) async {
+    // Qué es la inyección de dependencias
+    await db.insert('detail', {
+      'id': 7,
+      'subtopic_id': 's01t03l03',
+      'module': 'Mid',
+      'definition':
+          'La **inyección de dependencias** (DI) consiste en que una clase reciba desde afuera los objetos que necesita, en lugar de crearlos ella misma.\n'
+              '\n'
+              '**Sin DI**: la clase hace `final repo = CursoRepositoryImpl();` y queda atada a esa implementación.\n'
+              '**Con DI**: la clase recibe un `CursoRepository` por el constructor y no le importa cuál implementación le llega.\n'
+              '\n'
+              '**Beneficios**:\n'
+              '- Bajo acoplamiento entre clases.\n'
+              '- Pruebas sencillas pasando implementaciones falsas (mocks).\n'
+              '- Un solo lugar donde se arma todo el árbol de objetos.',
+      'img_url': '',
+      'code_example': '''
+// Sin inyección: difícil de probar
+class PerfilViewModel {
+  final repo = UsuarioRepositoryImpl(); // Acoplado
+}
+
+// Con inyección por constructor
+class PerfilViewModelDI {
+  final UsuarioRepository repo;
+  PerfilViewModelDI(this.repo);
+}
+
+// En una prueba
+final viewModel = PerfilViewModelDI(UsuarioRepositoryFalso());
+''',
+    });
+
+    // get_it como service locator
+    await db.insert('detail', {
+      'id': 8,
+      'subtopic_id': 's02t03l03',
+      'module': 'Mid',
+      'definition':
+          '`get_it` es un paquete que funciona como un **registro central de dependencias** (service locator). Registras cada clase una vez al iniciar la app y luego la pides desde cualquier lugar.\n'
+              '\n'
+              '**Tipos de registro**:\n'
+              '- `registerSingleton`: una sola instancia creada de inmediato.\n'
+              '- `registerLazySingleton`: una sola instancia creada la primera vez que se pide.\n'
+              '- `registerFactory`: una instancia nueva cada vez que se pide.\n'
+              '\n'
+              'Si usas Riverpod, los providers ya cumplen este rol y get_it no suele ser necesario.',
+      'img_url': '',
+      'code_example': '''
+import 'package:get_it/get_it.dart';
+
+final sl = GetIt.instance;
+
+Future<void> initDependencias() async {
+  // Externos
+  sl.registerLazySingleton(() => http.Client());
+
+  // Datasources y repositorios
+  sl.registerLazySingleton(() => CursoRemoteDataSource(sl()));
+  sl.registerLazySingleton<CursoRepository>(
+    () => CursoRepositoryImpl(remote: sl(), local: sl()),
+  );
+
+  // Casos de uso
+  sl.registerFactory(() => CompletarLeccion(sl()));
+}
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initDependencias();
+  runApp(const MyApp());
+}
+''',
+    });
+
+    // Organización por features
+    await db.insert('detail', {
+      'id': 9,
+      'subtopic_id': 's03t03l03',
+      'module': 'Mid',
+      'definition':
+          'En proyectos medianos y grandes se recomienda organizar las carpetas **por feature** (funcionalidad) y dentro de cada una aplicar las capas de Clean Architecture.\n'
+              '\n'
+              '**Ventajas frente a organizar por tipo de archivo**:\n'
+              '- Todo lo relacionado con una funcionalidad está junto.\n'
+              '- Varios desarrolladores pueden trabajar en features distintas sin conflictos.\n'
+              '- Es fácil eliminar o mover una feature completa.\n'
+              '\n'
+              'Lo que se comparte entre features (temas, red, base de datos, utilidades) va en una carpeta `core`.',
+      'img_url': '',
+      'code_example': '''
+lib/
+  core/
+    database/
+    network/
+    theme/
+  features/
+    auth/
+      data/
+      domain/
+      presentation/
+    cursos/
+      data/
+      domain/
+      presentation/
+    perfil/
+      data/
+      domain/
+      presentation/
+  main.dart
+''',
+    });
+  }
+
+  // ---- Nivel 9 (nuevo)
+  Future<void> insertDetailsMidLevel9(Database db) async {
+    try {
+      await _insertDetailsMidTopic1Level9(db); // Introducción a go_router
+      await _insertDetailsMidTopic2Level9(db); // Rutas y parámetros
+      await _insertDetailsMidTopic3Level9(db); // Navegación avanzada
+    } catch (e) {
+      debugPrint("Error inserting details mid level 9: $e");
+    }
+  }
+
+  Future<void> _insertDetailsMidTopic1Level9(Database db) async {
+    // Navegación declarativa vs imperativa
+    await db.insert('detail', {
+      'id': 1,
+      'subtopic_id': 's01t01l09',
+      'module': 'Mid',
+      'definition':
+          'Con `Navigator.push` navegas de forma **imperativa**: das órdenes paso a paso ("pon esta pantalla encima"). Con `go_router` navegas de forma **declarativa**: declaras todas las rutas de la app y navegas indicando una URL como `/cursos/42`.\n'
+              '\n'
+              '**Ventajas de la navegación declarativa**:\n'
+              '- Soporte natural para deep links y para la web (la URL refleja la pantalla).\n'
+              '- Todas las rutas definidas en un solo lugar.\n'
+              '- Redirecciones centralizadas, por ejemplo para exigir inicio de sesión.\n'
+              '\n'
+              '`go_router` es el paquete de navegación mantenido por el equipo de Flutter.',
+      'img_url': '',
+      'code_example': '''
+// Imperativo: se describe el paso
+Navigator.push(
+  context,
+  MaterialPageRoute(builder: (_) => const CursoScreen(id: '42')),
+);
+
+// Declarativo con go_router: se describe el destino
+context.go('/cursos/42');
+''',
+    });
+
+    // Configurar GoRouter
+    await db.insert('detail', {
+      'id': 2,
+      'subtopic_id': 's02t01l09',
+      'module': 'Mid',
+      'definition':
+          'Para usar go_router creas un objeto `GoRouter` con la lista de rutas (`GoRoute`) y se lo pasas a `MaterialApp.router`.\n'
+              '\n'
+              '**Cada GoRoute define**:\n'
+              '- `path`: la URL de la pantalla.\n'
+              '- `builder`: el widget que se muestra.\n'
+              '- `name` (opcional): un nombre para navegar sin escribir la URL.\n'
+              '\n'
+              'Se recomienda definir el router como una variable global o dentro de un provider para que no se cree de nuevo en cada build.',
+      'img_url': '',
+      'code_example': '''
+import 'package:go_router/go_router.dart';
+
+final router = GoRouter(
+  initialLocation: '/',
+  routes: [
+    GoRoute(
+      path: '/',
+      name: 'home',
+      builder: (context, state) => const HomeScreen(),
+    ),
+    GoRoute(
+      path: '/ajustes',
+      name: 'ajustes',
+      builder: (context, state) => const AjustesScreen(),
+    ),
+  ],
+);
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(routerConfig: router);
+  }
+}
+''',
+    });
+
+    // context.go vs context.push
+    await db.insert('detail', {
+      'id': 3,
+      'subtopic_id': 's03t01l09',
+      'module': 'Mid',
+      'definition':
+          'go_router ofrece dos formas principales de navegar y su diferencia es clave:\n'
+              '\n'
+              '- `context.go(ruta)`: **reemplaza** la pila de navegación para que coincida con la ruta. Es como escribir una URL nueva en el navegador.\n'
+              '- `context.push(ruta)`: **apila** la nueva pantalla sobre la actual, permitiendo volver con atrás.\n'
+              '- `context.pop()`: cierra la pantalla actual y puede devolver un resultado.\n'
+              '\n'
+              'Usa `go` para cambiar de sección (por ejemplo de login a home) y `push` para abrir detalles de los que el usuario querrá regresar.',
+      'img_url': '',
+      'code_example': '''
+// Cambiar de sección: el usuario no vuelve al login
+context.go('/home');
+
+// Abrir un detalle y poder volver
+context.push('/cursos/42');
+
+// Navegar por nombre
+context.goNamed('ajustes');
+
+// Esperar un resultado al volver
+final resultado = await context.push<bool>('/confirmar');
+''',
+    });
+  }
+
+  Future<void> _insertDetailsMidTopic2Level9(Database db) async {
+    // Parámetros de ruta y de consulta
+    await db.insert('detail', {
+      'id': 4,
+      'subtopic_id': 's01t02l09',
+      'module': 'Mid',
+      'definition':
+          'go_router permite enviar datos dentro de la URL de dos formas:\n'
+              '\n'
+              '- **Parámetros de ruta** (`pathParameters`): parte de la URL, definidos con dos puntos. Ejemplo: `/cursos/:id`.\n'
+              '- **Parámetros de consulta** (`uri.queryParameters`): opcionales después del signo de pregunta. Ejemplo: `/buscar?q=flutter`.\n'
+              '\n'
+              'Ambos llegan siempre como `String`, así que debes convertirlos al tipo que necesites. Al viajar en la URL, funcionan con deep links y en la web.',
+      'img_url': '',
+      'code_example': '''
+GoRoute(
+  path: '/cursos/:id',
+  builder: (context, state) {
+    final id = state.pathParameters['id']!;
+    return CursoScreen(id: id);
+  },
+),
+GoRoute(
+  path: '/buscar',
+  builder: (context, state) {
+    final query = state.uri.queryParameters['q'] ?? '';
+    return BuscarScreen(query: query);
+  },
+),
+
+// Navegar
+context.go('/cursos/42');
+context.go('/buscar?q=riverpod');
+''',
+    });
+
+    // Rutas anidadas
+    await db.insert('detail', {
+      'id': 5,
+      'subtopic_id': 's02t02l09',
+      'module': 'Mid',
+      'definition':
+          'Las rutas pueden tener **subrutas** (`routes` dentro de un `GoRoute`). La URL de la subruta se suma a la del padre y, al navegar a ella, go_router construye también la pantalla padre debajo.\n'
+              '\n'
+              '**Resultado**: si abres `/cursos/42` directamente desde un deep link, el botón atrás te lleva a `/cursos`, como esperaría el usuario.\n'
+              '\n'
+              'Las subrutas se escriben sin la barra inicial: `:id` en lugar de `/:id`.',
+      'img_url': '',
+      'code_example': '''
+GoRoute(
+  path: '/cursos',
+  builder: (context, state) => const ListaCursosScreen(),
+  routes: [
+    GoRoute(
+      path: ':id', // URL final: /cursos/:id
+      builder: (context, state) =>
+          CursoScreen(id: state.pathParameters['id']!),
+      routes: [
+        GoRoute(
+          path: 'leccion/:num', // URL final: /cursos/:id/leccion/:num
+          builder: (context, state) => LeccionScreen(
+            cursoId: state.pathParameters['id']!,
+            numero: int.parse(state.pathParameters['num']!),
+          ),
+        ),
+      ],
+    ),
+  ],
+)
+''',
+    });
+
+    // Pasar objetos con extra
+    await db.insert('detail', {
+      'id': 6,
+      'subtopic_id': 's03t02l09',
+      'module': 'Mid',
+      'definition':
+          'Cuando necesitas enviar un objeto completo que no cabe en la URL, puedes usar el parámetro `extra`.\n'
+              '\n'
+              '**Ventajas**: envías cualquier tipo de objeto sin convertirlo a texto.\n'
+              '**Desventajas**: el objeto no queda en la URL, así que se pierde en deep links, al recargar en la web o al restaurar el estado de la app.\n'
+              '\n'
+              '**Buena práctica**: envía el ID por la URL y usa `extra` solo como optimización para mostrar los datos al instante mientras se cargan desde el repositorio.',
+      'img_url': '',
+      'code_example': '''
+// Enviar el objeto
+context.push('/cursos/\${curso.id}', extra: curso);
+
+// Recibirlo en la ruta
+GoRoute(
+  path: '/cursos/:id',
+  builder: (context, state) {
+    final curso = state.extra as Curso?; // Puede ser null en un deep link
+    return CursoScreen(
+      id: state.pathParameters['id']!,
+      cursoInicial: curso,
+    );
+  },
+)
+''',
+    });
+  }
+
+  Future<void> _insertDetailsMidTopic3Level9(Database db) async {
+    // Redirecciones y guardas
+    await db.insert('detail', {
+      'id': 7,
+      'subtopic_id': 's01t03l09',
+      'module': 'Mid',
+      'definition':
+          'La propiedad `redirect` de GoRouter se ejecuta antes de cada navegación y permite **proteger rutas**: por ejemplo, enviar al login a quien no ha iniciado sesión.\n'
+              '\n'
+              '**Cómo funciona**:\n'
+              '- Devuelve una ruta para redirigir.\n'
+              '- Devuelve `null` para dejar pasar la navegación.\n'
+              '\n'
+              'Con `refreshListenable` el router vuelve a evaluar las redirecciones cuando cambia el estado de autenticación, sin que tengas que navegar manualmente.',
+      'img_url': '',
+      'code_example': '''
+final router = GoRouter(
+  refreshListenable: authNotifier, // Un ChangeNotifier o Listenable
+  redirect: (context, state) {
+    final logueado = authNotifier.isLoggedIn;
+    final enLogin = state.matchedLocation == '/login';
+
+    if (!logueado && !enLogin) return '/login';
+    if (logueado && enLogin) return '/';
+    return null; // Sin redirección
+  },
+  routes: [
+    GoRoute(path: '/', builder: (_, __) => const HomeScreen()),
+    GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
+  ],
+);
+''',
+    });
+
+    // ShellRoute y barra inferior
+    await db.insert('detail', {
+      'id': 8,
+      'subtopic_id': 's02t03l09',
+      'module': 'Mid',
+      'definition':
+          'Muchas apps tienen una barra de navegación inferior que debe mantenerse visible al cambiar de sección. Para eso go_router ofrece `StatefulShellRoute`.\n'
+              '\n'
+              '**Qué resuelve**:\n'
+              '- La barra inferior se construye una sola vez alrededor de las pantallas hijas.\n'
+              '- Cada pestaña (branch) mantiene su propia pila de navegación y su estado.\n'
+              '- Cambias de pestaña con `navigationShell.goBranch(indice)`.',
+      'img_url': '',
+      'code_example': '''
+StatefulShellRoute.indexedStack(
+  builder: (context, state, navigationShell) {
+    return Scaffold(
+      body: navigationShell,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: navigationShell.currentIndex,
+        onDestinationSelected: navigationShell.goBranch,
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.school), label: 'Cursos'),
+          NavigationDestination(icon: Icon(Icons.person), label: 'Perfil'),
+        ],
+      ),
+    );
+  },
+  branches: [
+    StatefulShellBranch(routes: [
+      GoRoute(path: '/cursos', builder: (_, __) => const CursosScreen()),
+    ]),
+    StatefulShellBranch(routes: [
+      GoRoute(path: '/perfil', builder: (_, __) => const PerfilScreen()),
+    ]),
+  ],
+)
+''',
+    });
+
+    // Deep links
+    await db.insert('detail', {
+      'id': 9,
+      'subtopic_id': 's03t03l09',
+      'module': 'Mid',
+      'definition':
+          'Un **deep link** es un enlace que abre tu app directamente en una pantalla específica, por ejemplo desde un correo o una notificación.\n'
+              '\n'
+              '**Tipos**:\n'
+              '- Esquema personalizado: `miapp://cursos/42`. Fácil de configurar pero no verificable.\n'
+              '- App Links (Android) y Universal Links (iOS): usan tu dominio `https://`, requieren verificar el dominio y son los recomendados.\n'
+              '\n'
+              'Con go_router no necesitas código extra: la ruta del enlace se compara con tus `GoRoute` y se abre la pantalla correspondiente. Solo debes declarar el dominio en el `AndroidManifest.xml` y en las capacidades de iOS.',
+      'img_url': '',
+      'code_example': '''
+<!-- android/app/src/main/AndroidManifest.xml, dentro de <activity> -->
+<meta-data
+    android:name="flutter_deeplinking_enabled"
+    android:value="true" />
+<intent-filter android:autoVerify="true">
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <category android:name="android.intent.category.BROWSABLE" />
+    <data android:scheme="https" android:host="rutaflutter.com" />
+</intent-filter>
+
+<!-- El enlace https://rutaflutter.com/cursos/42
+     abrirá la ruta /cursos/42 definida en GoRouter -->
+''',
+    });
+  }
+
+  // ---- Nivel 11 (nuevo)
+  Future<void> insertDetailsMidLevel11(Database db) async {
+    try {
+      await _insertDetailsMidTopic1Level11(db); // Internacionalización (i18n)
+      await _insertDetailsMidTopic2Level11(db); // Formatos regionales
+      await _insertDetailsMidTopic3Level11(db); // Accesibilidad
+    } catch (e) {
+      debugPrint("Error inserting details mid level 11: $e");
+    }
+  }
+
+  Future<void> _insertDetailsMidTopic1Level11(Database db) async {
+    // Configurar flutter_localizations
+    await db.insert('detail', {
+      'id': 1,
+      'subtopic_id': 's01t01l11',
+      'module': 'Mid',
+      'definition':
+          'La **internacionalización** (i18n) prepara tu app para mostrarse en varios idiomas y regiones. Flutter la soporta oficialmente con `flutter_localizations` y el paquete `intl`.\n'
+              '\n'
+              '**Pasos básicos**:\n'
+              '- Agregar `flutter_localizations` e `intl` en el `pubspec.yaml` y activar `generate: true`.\n'
+              '- Declarar en `MaterialApp` los `localizationsDelegates` y los `supportedLocales`.\n'
+              '\n'
+              'Con esto los widgets de Material (calendarios, botones de copiar y pegar) ya aparecen en el idioma del dispositivo.',
+      'img_url': '',
+      'code_example': '''
+# pubspec.yaml
+dependencies:
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+flutter:
+  generate: true
+
+// main.dart
+MaterialApp(
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: const HomeScreen(),
+)
+''',
+    });
+
+    // Archivos ARB y gen-l10n
+    await db.insert('detail', {
+      'id': 2,
+      'subtopic_id': 's02t01l11',
+      'module': 'Mid',
+      'definition':
+          'Los textos traducidos se guardan en archivos **ARB** (Application Resource Bundle), uno por idioma, dentro de `lib/l10n`. Son archivos JSON con una clave por cada texto.\n'
+              '\n'
+              'Al compilar, la herramienta `gen-l10n` genera la clase `AppLocalizations` con un getter por cada clave, así que obtienes autocompletado y errores en tiempo de compilación si falta un texto.\n'
+              '\n'
+              'La configuración se hace en el archivo `l10n.yaml` en la raíz del proyecto.',
+      'img_url': '',
+      'code_example': '''
+# l10n.yaml
+arb-dir: lib/l10n
+template-arb-file: app_es.arb
+output-localization-file: app_localizations.dart
+
+// lib/l10n/app_es.arb
+{
+  "tituloHome": "Ruta de aprendizaje",
+  "botonContinuar": "Continuar"
+}
+
+// lib/l10n/app_en.arb
+{
+  "tituloHome": "Learning path",
+  "botonContinuar": "Continue"
+}
+
+// Uso en un widget
+Text(AppLocalizations.of(context)!.tituloHome)
+''',
+    });
+
+    // Placeholders y plurales
+    await db.insert('detail', {
+      'id': 3,
+      'subtopic_id': 's03t01l11',
+      'module': 'Mid',
+      'definition':
+          'Los mensajes traducidos a menudo incluyen datos variables o cambian según una cantidad. Los archivos ARB lo resuelven con la sintaxis ICU:\n'
+              '\n'
+              '- **Placeholders**: `{nombre}` se convierte en un parámetro del método generado.\n'
+              '- **Plurales**: `{count, plural, =0{...} =1{...} other{...}}` elige el texto correcto según el número.\n'
+              '\n'
+              'Así evitas concatenar textos en el código, algo que casi nunca funciona bien al traducir a otros idiomas.',
+      'img_url': '',
+      'code_example': '''
+// lib/l10n/app_es.arb
+{
+  "saludo": "¡Hola {nombre}!",
+  "@saludo": {
+    "placeholders": { "nombre": { "type": "String" } }
+  },
+  "nivelesCompletados": "{count, plural, =0{Ningún nivel completado} =1{1 nivel completado} other{{count} niveles completados}}",
+  "@nivelesCompletados": {
+    "placeholders": { "count": { "type": "int" } }
+  }
+}
+
+// Uso
+final l10n = AppLocalizations.of(context)!;
+Text(l10n.saludo('Carlos'));
+Text(l10n.nivelesCompletados(3));
+''',
+    });
+  }
+
+  Future<void> _insertDetailsMidTopic2Level11(Database db) async {
+    // Fechas con DateFormat
+    await db.insert('detail', {
+      'id': 4,
+      'subtopic_id': 's01t02l11',
+      'module': 'Mid',
+      'definition':
+          'Cada país escribe las fechas de forma distinta: 25/12/2026, 12/25/2026 o 2026-12-25. La clase `DateFormat` del paquete `intl` formatea fechas según el idioma y la región.\n'
+              '\n'
+              '**Formas de usarla**:\n'
+              '- Formatos predefinidos como `yMMMd` o `yMMMMEEEEd`.\n'
+              '- Patrones propios como `dd/MM/yyyy HH:mm`.\n'
+              '\n'
+              'Antes de usar un idioma fuera de un widget localizado debes inicializar sus datos con `initializeDateFormatting`.',
+      'img_url': '',
+      'code_example': '''
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
+
+Future<void> main() async {
+  await initializeDateFormatting('es');
+
+  final fecha = DateTime(2026, 12, 25);
+
+  print(DateFormat.yMMMMEEEEd('es').format(fecha));
+  // viernes, 25 de diciembre de 2026
+
+  print(DateFormat.yMMMd('en_US').format(fecha));
+  // Dec 25, 2026
+
+  print(DateFormat('dd/MM/yyyy').format(fecha));
+  // 25/12/2026
+}
+''',
+    });
+
+    // Números y monedas con NumberFormat
+    await db.insert('detail', {
+      'id': 5,
+      'subtopic_id': 's02t02l11',
+      'module': 'Mid',
+      'definition':
+          '`NumberFormat` del paquete `intl` formatea números según la región: separadores de miles, decimales, porcentajes y monedas.\n'
+              '\n'
+              '**Por qué importa**: en Colombia se escribe 1.500,50 y en Estados Unidos 1,500.50. Mostrar un precio con el formato equivocado confunde al usuario.\n'
+              '\n'
+              '**Métodos útiles**:\n'
+              '- `NumberFormat.currency` para precios.\n'
+              '- `NumberFormat.compact` para cantidades grandes (1,2 mil).\n'
+              '- `NumberFormat.percentPattern` para porcentajes.',
+      'img_url': '',
+      'code_example': '''
+import 'package:intl/intl.dart';
+
+void main() {
+  final precio = 1500000.5;
+
+  print(NumberFormat.currency(locale: 'es_CO', symbol: 'COP').format(precio));
+  // COP 1.500.000,50
+
+  print(NumberFormat.currency(locale: 'en_US', symbol: 'USD').format(precio));
+  // USD1,500,000.50
+
+  print(NumberFormat.compact(locale: 'es').format(25000));
+  // 25 mil
+
+  print(NumberFormat.percentPattern('es').format(0.85));
+  // 85 %
+}
+''',
+    });
+
+    // Idiomas RTL y Directionality
+    await db.insert('detail', {
+      'id': 6,
+      'subtopic_id': 's03t02l11',
+      'module': 'Mid',
+      'definition':
+          'Idiomas como el árabe y el hebreo se escriben de derecha a izquierda (**RTL**). Cuando el idioma de la app es RTL, Flutter invierte automáticamente el layout: los `Row` empiezan por la derecha y los íconos de atrás apuntan al otro lado.\n'
+              '\n'
+              '**Buenas prácticas**:\n'
+              '- Usa `EdgeInsetsDirectional` con `start` y `end` en lugar de `left` y `right`.\n'
+              '- Usa `AlignmentDirectional` en lugar de `Alignment` cuando la posición depende del sentido de lectura.\n'
+              '- Consulta el sentido actual con `Directionality.of(context)`.',
+      'img_url': '',
+      'code_example': '''
+// Se adapta solo a LTR y RTL
+Padding(
+  padding: const EdgeInsetsDirectional.only(start: 16, end: 8),
+  child: Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: Text(titulo),
+  ),
+)
+
+// Consultar el sentido de lectura
+final esRtl = Directionality.of(context) == TextDirection.rtl;
+''',
+    });
+  }
+
+  Future<void> _insertDetailsMidTopic3Level11(Database db) async {
+    // Semantics y lectores de pantalla
+    await db.insert('detail', {
+      'id': 7,
+      'subtopic_id': 's01t03l11',
+      'module': 'Mid',
+      'definition':
+          'Los lectores de pantalla (TalkBack en Android y VoiceOver en iOS) leen en voz alta lo que hay en pantalla para personas con discapacidad visual. Flutter les envía esa información mediante el **árbol de semántica**.\n'
+              '\n'
+              '**Cómo mejorarla**:\n'
+              '- Usa `Semantics` para describir widgets personalizados.\n'
+              '- Agrega `semanticLabel` a imágenes e íconos con significado.\n'
+              '- Usa `tooltip` en los `IconButton`.\n'
+              '- Excluye elementos decorativos con `ExcludeSemantics`.\n'
+              '\n'
+              'Activa TalkBack o VoiceOver y recorre tu app: es la mejor forma de detectar problemas.',
+      'img_url': '',
+      'code_example': '''
+// Botón de ícono con descripción para el lector de pantalla
+IconButton(
+  icon: const Icon(Icons.favorite),
+  tooltip: 'Agregar a favoritos',
+  onPressed: () {},
+)
+
+// Widget personalizado descrito como un botón
+Semantics(
+  button: true,
+  label: 'Nivel 3: Tipos de Widgets. Completado',
+  child: GestureDetector(
+    onTap: abrirNivel,
+    child: const NivelCuadro(numero: 3),
+  ),
+)
+''',
+    });
+
+    // Escalado de texto
+    await db.insert('detail', {
+      'id': 8,
+      'subtopic_id': 's02t03l11',
+      'module': 'Mid',
+      'definition':
+          'Muchas personas aumentan el tamaño de la letra en los ajustes del sistema. Flutter respeta esa preferencia mediante el `TextScaler` de `MediaQuery`.\n'
+              '\n'
+              '**Errores comunes**:\n'
+              '- Contenedores con altura fija que cortan el texto cuando se agranda.\n'
+              '- Forzar `TextScaler.noScaling` en toda la app para evitar que el diseño se rompa.\n'
+              '\n'
+              '**Buenas prácticas**: deja que los contenedores crezcan con su contenido, prueba con escalas de 1.5x y 2x y, si es necesario, limita el escalado con `clamp` en lugar de desactivarlo.',
+      'img_url': '',
+      'code_example': '''
+// Limitar el escalado sin desactivarlo
+MaterialApp(
+  builder: (context, child) {
+    final mediaQuery = MediaQuery.of(context);
+    return MediaQuery(
+      data: mediaQuery.copyWith(
+        textScaler: mediaQuery.textScaler.clamp(
+          minScaleFactor: 1.0,
+          maxScaleFactor: 1.6,
+        ),
+      ),
+      child: child!,
+    );
+  },
+)
+''',
+    });
+
+    // Contraste y áreas táctiles
+    await db.insert('detail', {
+      'id': 9,
+      'subtopic_id': 's03t03l11',
+      'module': 'Mid',
+      'definition':
+          'Una app accesible debe poder verse y tocarse con facilidad.\n'
+              '\n'
+              '**Contraste**: el texto normal necesita una relación de contraste de al menos 4.5:1 con su fondo (pauta WCAG). Evita texto gris claro sobre blanco.\n'
+              '\n'
+              '**Áreas táctiles**: los elementos que se tocan deben medir al menos 48x48 dp en Android y 44x44 pt en iOS, aunque el ícono se vea más pequeño.\n'
+              '\n'
+              'Flutter incluye pruebas automáticas para esto con `meetsGuideline`, que puedes agregar a tus pruebas de widgets.',
+      'img_url': '',
+      'code_example': '''
+// Prueba automática de accesibilidad
+testWidgets('La pantalla de inicio cumple las pautas', (tester) async {
+  final handle = tester.ensureSemantics();
+  await tester.pumpWidget(const MyApp());
+
+  await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+  await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+  await expectLater(tester, meetsGuideline(textContrastGuideline));
+  await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+
+  handle.dispose();
+});
 ''',
     });
   }

@@ -4,7 +4,9 @@ import '../models/exam_question_model.dart';
 
 class LocalExamDataSource {
   static const String _tableName = 'exam_questions';
-  static const String _dbName = 'final_exam3.db';
+  // final_exam4: preguntas de los niveles nuevos (app 1.0.7)
+  static const String _dbName = 'final_exam4.db';
+  static const List<String> _oldDbNames = ['final_exam3.db'];
   Database? _database;
 
   // Inicializar la base de datos
@@ -17,6 +19,10 @@ class LocalExamDataSource {
   Future<Database> _initDatabase() async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, _dbName);
+
+    for (final oldName in _oldDbNames) {
+      await deleteDatabase(join(dbPath, oldName));
+    }
 
     return await openDatabase(
       path,
@@ -2003,6 +2009,363 @@ class LocalExamDataSource {
           'D) Todos los anteriores'
         ],
         correctAnswer: 'D',
+        moduleId: 'Sr',
+      ),
+
+      // Preguntas de los niveles nuevos del módulo Jr
+      ExamQuestionModel(
+        id: '300',
+        questionText:
+            '¿Qué widget hace que un hijo de un Row ocupe todo el espacio libre disponible?',
+        options: [
+          'A) Expanded',
+          'B) SizedBox',
+          'C) Padding',
+          'D) Center',
+        ],
+        correctAnswer: 'A',
+        moduleId: 'Jr',
+      ),
+      ExamQuestionModel(
+        id: '301',
+        questionText:
+            '¿Qué constructor de ListView es el más eficiente para mostrar una lista muy larga?',
+        options: [
+          'A) ListView()',
+          'B) ListView.builder()',
+          'C) ListView.custom()',
+          'D) Column()',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Jr',
+      ),
+      ExamQuestionModel(
+        id: '302',
+        questionText:
+            '¿Qué widget evita que el contenido quede debajo del notch o la barra de estado?',
+        options: [
+          'A) Container',
+          'B) Stack',
+          'C) SafeArea',
+          'D) Scaffold',
+        ],
+        correctAnswer: 'C',
+        moduleId: 'Jr',
+      ),
+      ExamQuestionModel(
+        id: '303',
+        questionText:
+            '¿Qué método reemplaza la pantalla actual para que el usuario no pueda volver a ella?',
+        options: [
+          'A) Navigator.push',
+          'B) Navigator.pop',
+          'C) Navigator.pushReplacement',
+          'D) Navigator.maybePop',
+        ],
+        correctAnswer: 'C',
+        moduleId: 'Jr',
+      ),
+      ExamQuestionModel(
+        id: '304',
+        questionText:
+            '¿Cómo se devuelve un valor a la pantalla anterior al cerrar la actual?',
+        options: [
+          'A) Navigator.pop(context valor)',
+          'B) return valor',
+          'C) setState(valor)',
+          'D) Navigator.push(valor)',
+        ],
+        correctAnswer: 'A',
+        moduleId: 'Jr',
+      ),
+      ExamQuestionModel(
+        id: '305',
+        questionText:
+            '¿Con qué función se muestra un AlertDialog?',
+        options: [
+          'A) showModalBottomSheet',
+          'B) showDialog',
+          'C) showSnackBar',
+          'D) showMenu',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Jr',
+      ),
+      ExamQuestionModel(
+        id: '306',
+        questionText:
+            '¿Qué debe devolver la función validator de un TextFormField cuando el valor es válido?',
+        options: [
+          'A) true',
+          'B) Un String vacío',
+          'C) null',
+          'D) false',
+        ],
+        correctAnswer: 'C',
+        moduleId: 'Jr',
+      ),
+      ExamQuestionModel(
+        id: '307',
+        questionText:
+            '¿Dónde se debe liberar un TextEditingController?',
+        options: [
+          'A) En build()',
+          'B) En initState()',
+          'C) En dispose()',
+          'D) No es necesario liberarlo',
+        ],
+        correctAnswer: 'C',
+        moduleId: 'Jr',
+      ),
+      ExamQuestionModel(
+        id: '308',
+        questionText:
+            '¿Qué propiedad de TextField oculta los caracteres de una contraseña?',
+        options: [
+          'A) hideText',
+          'B) obscureText',
+          'C) password',
+          'D) secure',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Jr',
+      ),
+
+      // Preguntas de los niveles nuevos del módulo Mid
+      ExamQuestionModel(
+        id: '309',
+        questionText:
+            'En Clean Architecture ¿qué capa NO debe depender de Flutter ni de paquetes de datos?',
+        options: [
+          'A) Presentación',
+          'B) Datos',
+          'C) Dominio',
+          'D) Todas dependen de Flutter',
+        ],
+        correctAnswer: 'C',
+        moduleId: 'Mid',
+      ),
+      ExamQuestionModel(
+        id: '310',
+        questionText:
+            '¿Dónde se define el contrato (clase abstracta) de un repositorio en Clean Architecture?',
+        options: [
+          'A) En la capa de dominio',
+          'B) En la capa de datos',
+          'C) En los widgets',
+          'D) En el main.dart',
+        ],
+        correctAnswer: 'A',
+        moduleId: 'Mid',
+      ),
+      ExamQuestionModel(
+        id: '311',
+        questionText:
+            'En get_it ¿qué registro crea una instancia nueva cada vez que se solicita?',
+        options: [
+          'A) registerSingleton',
+          'B) registerLazySingleton',
+          'C) registerFactory',
+          'D) registerInstance',
+        ],
+        correctAnswer: 'C',
+        moduleId: 'Mid',
+      ),
+      ExamQuestionModel(
+        id: '312',
+        questionText:
+            'En go_router ¿qué método apila una pantalla para poder volver con el botón atrás?',
+        options: [
+          'A) context.go',
+          'B) context.push',
+          'C) context.replace',
+          'D) context.redirect',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Mid',
+      ),
+      ExamQuestionModel(
+        id: '313',
+        questionText:
+            '¿Cómo se lee el parámetro id de la ruta /cursos/:id en go_router?',
+        options: [
+          'A) state.extra',
+          'B) state.pathParameters[id]',
+          'C) state.uri.fragment',
+          'D) state.name',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Mid',
+      ),
+      ExamQuestionModel(
+        id: '314',
+        questionText:
+            '¿Qué debe devolver la función redirect de GoRouter para permitir la navegación sin cambios?',
+        options: [
+          'A) La ruta actual',
+          'B) true',
+          'C) null',
+          'D) Una cadena vacía',
+        ],
+        correctAnswer: 'C',
+        moduleId: 'Mid',
+      ),
+      ExamQuestionModel(
+        id: '315',
+        questionText:
+            '¿En qué tipo de archivos se guardan los textos traducidos para gen-l10n?',
+        options: [
+          'A) .json',
+          'B) .arb',
+          'C) .yaml',
+          'D) .xml',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Mid',
+      ),
+      ExamQuestionModel(
+        id: '316',
+        questionText:
+            '¿Qué clase del paquete intl se usa para mostrar precios según la región?',
+        options: [
+          'A) DateFormat',
+          'B) NumberFormat',
+          'C) Intl.message',
+          'D) BidiFormatter',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Mid',
+      ),
+      ExamQuestionModel(
+        id: '317',
+        questionText:
+            '¿Qué widget se usa para describir un widget personalizado a los lectores de pantalla?',
+        options: [
+          'A) Tooltip',
+          'B) Semantics',
+          'C) Directionality',
+          'D) Focus',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Mid',
+      ),
+
+      // Preguntas de los niveles nuevos del módulo Sr
+      ExamQuestionModel(
+        id: '318',
+        questionText:
+            '¿Qué ventaja tiene crear un widget con const?',
+        options: [
+          'A) Se dibuja con la GPU',
+          'B) Flutter puede reutilizarlo y omitir su reconstrucción',
+          'C) Ocupa menos espacio en disco',
+          'D) Se ejecuta en otro isolate',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Sr',
+      ),
+      ExamQuestionModel(
+        id: '319',
+        questionText:
+            '¿Qué función ejecuta un cálculo pesado en otro isolate y devuelve el resultado?',
+        options: [
+          'A) Future.delayed',
+          'B) scheduleMicrotask',
+          'C) Isolate.run',
+          'D) setState',
+        ],
+        correctAnswer: 'C',
+        moduleId: 'Sr',
+      ),
+      ExamQuestionModel(
+        id: '320',
+        questionText:
+            '¿En qué modo se debe medir el rendimiento de una app Flutter?',
+        options: [
+          'A) Debug',
+          'B) Profile',
+          'C) Hot reload',
+          'D) Test',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Sr',
+      ),
+      ExamQuestionModel(
+        id: '321',
+        questionText:
+            '¿Qué tipo de canal se usa para recibir un flujo continuo de datos desde el código nativo?',
+        options: [
+          'A) MethodChannel',
+          'B) BasicMessageChannel',
+          'C) EventChannel',
+          'D) StreamChannel',
+        ],
+        correctAnswer: 'C',
+        moduleId: 'Sr',
+      ),
+      ExamQuestionModel(
+        id: '322',
+        questionText:
+            '¿Qué herramienta genera canales tipados entre Dart y el código nativo?',
+        options: [
+          'A) Pigeon',
+          'B) build_runner',
+          'C) ffigen',
+          'D) json_serializable',
+        ],
+        correctAnswer: 'A',
+        moduleId: 'Sr',
+      ),
+      ExamQuestionModel(
+        id: '323',
+        questionText:
+            '¿Qué excepción se lanza en Dart cuando ningún código nativo escucha el canal?',
+        options: [
+          'A) PlatformException',
+          'B) StateError',
+          'C) MissingPluginException',
+          'D) FormatException',
+        ],
+        correctAnswer: 'C',
+        moduleId: 'Sr',
+      ),
+      ExamQuestionModel(
+        id: '324',
+        questionText:
+            '¿Dónde guarda flutter_secure_storage los datos en iOS?',
+        options: [
+          'A) En SharedPreferences',
+          'B) En el Keychain',
+          'C) En un archivo JSON',
+          'D) En SQLite',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Sr',
+      ),
+      ExamQuestionModel(
+        id: '325',
+        questionText:
+            '¿Qué hace la bandera --obfuscate al compilar una app Flutter?',
+        options: [
+          'A) Cifra la base de datos',
+          'B) Reemplaza los nombres del código por nombres sin sentido',
+          'C) Oculta las claves de API',
+          'D) Reduce el tamaño de las imágenes',
+        ],
+        correctAnswer: 'B',
+        moduleId: 'Sr',
+      ),
+      ExamQuestionModel(
+        id: '326',
+        questionText:
+            '¿Qué técnica hace que la app solo acepte el certificado de su propio servidor?',
+        options: [
+          'A) Ofuscación',
+          'B) Certificate pinning',
+          'C) Code signing',
+          'D) Tree shaking',
+        ],
+        correctAnswer: 'B',
         moduleId: 'Sr',
       ),
     ];

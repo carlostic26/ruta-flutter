@@ -19,7 +19,7 @@ class DetailJrLocalDatabaseHelper {
       );
     ''');
 
-    insertDetailsJr(db);
+    await insertDetailsJr(db);
   }
 
   Future<void> insertDetailsJr(Database db) async {
@@ -33,6 +33,9 @@ class DetailJrLocalDatabaseHelper {
       await insertDetailsJrLevel7(db);
       await insertDetailsJrLevel8(db);
       await insertDetailsJrLevel9(db);
+      await insertDetailsJrLevel10(db);
+      await insertDetailsJrLevel11(db);
+      await insertDetailsJrLevel12(db);
     } catch (e) {
       //print("Error inserting details jr: $e");
     }
@@ -690,22 +693,22 @@ void main() {
     });
   }
 
-  Future<void> insertDetailsJrLevel2(Database db) async {
+  Future<void> insertDetailsJrLevel3(Database db) async {
     try {
-      await _insertDetailsJrTopic1Level2(db);
-      await _insertDetailsJrTopic2Level2(db);
-      await _insertDetailsJrTopic3Level2(db);
-      await _insertDetailsJrTopic4Level2(db);
+      await _insertDetailsJrTopic1Level3(db);
+      await _insertDetailsJrTopic2Level3(db);
+      await _insertDetailsJrTopic3Level3(db);
+      await _insertDetailsJrTopic4Level3(db);
     } catch (e) {
-      debugPrint("Error inserting details jr level 2: $e");
+      debugPrint("Error inserting details jr level 3: $e");
     }
   }
 
-  Future<void> _insertDetailsJrTopic1Level2(db) async {
+  Future<void> _insertDetailsJrTopic1Level3(db) async {
     // Detalle para 'Instalación de Flutter CLI'
     await db.insert('detail', {
       'id': 27,
-      'subtopic_id': 's01t01l02', // Subtopic 'Instalación de Flutter CLI'
+      'subtopic_id': 's01t01l03', // Subtopic 'Instalación de Flutter CLI'
       'module': 'Jr',
       'definition': 'La instalación de Flutter CLI es el primer paso para comenzar a desarrollar aplicaciones con Flutter. La CLI (Command Line Interface) es una herramienta que te permite interactuar con Flutter desde la terminal o consola.\n\n'
           '¿Por qué es importante instalar Flutter CLI? 🛠️\n\n'
@@ -728,7 +731,7 @@ flutter --version
     // Detalle para 'Comandos básicos de Flutter CLI'
     await db.insert('detail', {
       'id': 28,
-      'subtopic_id': 's02t01l02', // Subtopic 'Comandos básicos de Flutter CLI'
+      'subtopic_id': 's02t01l03', // Subtopic 'Comandos básicos de Flutter CLI'
       'module': 'Jr',
       'definition': 'Los comandos básicos de Flutter CLI son herramientas esenciales para gestionar y desarrollar aplicaciones Flutter de manera eficiente.\n\n'
           '¿Por qué son importantes estos comandos? 🚀\n\n'
@@ -758,7 +761,7 @@ flutter pub get
     await db.insert('detail', {
       'id': 29,
       'subtopic_id':
-          's03t01l02', // Subtopic 'Creación de un proyecto Flutter desde la CLI'
+          's03t01l03', // Subtopic 'Creación de un proyecto Flutter desde la CLI'
       'module': 'Jr',
       'definition': 'Crear un proyecto Flutter desde la CLI es el primer paso para comenzar a desarrollar una aplicación. Este proceso genera la estructura básica del proyecto, incluyendo archivos y carpetas esenciales.\n\n'
           '¿Por qué es importante crear un proyecto desde la CLI? 🏗️\n\n'
@@ -779,12 +782,12 @@ flutter run
     });
   }
 
-  Future<void> _insertDetailsJrTopic2Level2(db) async {
+  Future<void> _insertDetailsJrTopic2Level3(db) async {
     // Detalle para 'Configuración de VS Code para Flutter'
     await db.insert('detail', {
       'id': 30,
       'subtopic_id':
-          's01t02l02', // Subtopic 'Configuración de VS Code para Flutter'
+          's01t02l03', // Subtopic 'Configuración de VS Code para Flutter'
       'module': 'Jr',
       'definition': 'Configurar Visual Studio Code (VS Code) para Flutter es esencial para tener un entorno de desarrollo eficiente y productivo. VS Code es uno de los editores de código más populares para desarrollar aplicaciones Flutter.\n\n'
           '¿Por qué es importante configurar VS Code para Flutter? 🛠️\n\n'
@@ -805,7 +808,7 @@ flutter run
     await db.insert('detail', {
       'id': 31,
       'subtopic_id':
-          's02t02l02', // Subtopic 'Extensiones recomendadas para Flutter'
+          's02t02l03', // Subtopic 'Extensiones recomendadas para Flutter'
       'module': 'Jr',
       'definition': 'Las extensiones de VS Code son herramientas que mejoran tu experiencia de desarrollo con Flutter. Algunas extensiones son esenciales para aumentar tu productividad y aprovechar al máximo el editor.\n\n'
           '¿Por qué son importantes las extensiones? 🚀\n\n'
@@ -829,7 +832,7 @@ flutter run
     // Detalle para 'Depuración de código en VS Code'
     await db.insert('detail', {
       'id': 32,
-      'subtopic_id': 's03t02l02', // Subtopic 'Depuración de código en VS Code'
+      'subtopic_id': 's03t02l03', // Subtopic 'Depuración de código en VS Code'
       'module': 'Jr',
       'definition': 'La depuración de código en VS Code es una de las características más poderosas para identificar y corregir errores en tu aplicación Flutter. VS Code ofrece herramientas integradas para depurar tu código de manera eficiente.\n\n'
           '¿Por qué es importante la depuración en VS Code? 🔍\n\n'
@@ -850,12 +853,12 @@ flutter run
     });
   }
 
-  Future<void> _insertDetailsJrTopic3Level2(db) async {
+  Future<void> _insertDetailsJrTopic3Level3(db) async {
     // Detalle para 'Configuración de Android Studio para Flutter'
     await db.insert('detail', {
       'id': 33,
       'subtopic_id':
-          's01t03l02', // Subtopic 'Configuración de Android Studio para Flutter'
+          's01t03l03', // Subtopic 'Configuración de Android Studio para Flutter'
       'module': 'Jr',
       'definition': 'Configurar Android Studio para Flutter es esencial si prefieres un entorno de desarrollo más robusto y especializado en aplicaciones móviles. Android Studio es el IDE oficial para el desarrollo de Android y tiene un excelente soporte para Flutter.\n\n'
           '¿Por qué es importante configurar Android Studio para Flutter? 🛠️\n\n'
@@ -877,7 +880,7 @@ flutter run
     await db.insert('detail', {
       'id': 34,
       'subtopic_id':
-          's02t03l02', // Subtopic 'Uso del emulador en Android Studio'
+          's02t03l03', // Subtopic 'Uso del emulador en Android Studio'
       'module': 'Jr',
       'definition': 'El emulador de Android Studio es una herramienta poderosa para probar tus aplicaciones Flutter en diferentes dispositivos virtuales sin necesidad de hardware físico.\n\n'
           '¿Por qué es importante el emulador? 📱\n\n'
@@ -898,7 +901,7 @@ flutter run
     await db.insert('detail', {
       'id': 35,
       'subtopic_id':
-          's03t03l02', // Subtopic 'Integración con herramientas de desarrollo'
+          's03t03l03', // Subtopic 'Integración con herramientas de desarrollo'
       'module': 'Jr',
       'definition': 'Android Studio se integra con una variedad de herramientas de desarrollo que mejoran tu flujo de trabajo y te ayudan a crear aplicaciones Flutter de alta calidad.\n\n'
           '¿Por qué es importante la integración con herramientas de desarrollo? 🚀\n\n'
@@ -918,12 +921,12 @@ flutter run
     });
   }
 
-  Future<void> _insertDetailsJrTopic4Level2(db) async {
+  Future<void> _insertDetailsJrTopic4Level3(db) async {
     // Detalle para 'Configuración de IntelliJ IDEA para Flutter'
     await db.insert('detail', {
       'id': 36,
       'subtopic_id':
-          's01t04l02', // Subtopic 'Configuración de IntelliJ IDEA para Flutter'
+          's01t04l03', // Subtopic 'Configuración de IntelliJ IDEA para Flutter'
       'module': 'Jr',
       'definition': 'Configurar IntelliJ IDEA para Flutter es una excelente opción si prefieres un entorno de desarrollo robusto y altamente personalizable. IntelliJ IDEA es un IDE potente que ofrece soporte nativo para Flutter y Dart.\n\n'
           '¿Por qué es importante configurar IntelliJ IDEA para Flutter? 🛠️\n\n'
@@ -945,7 +948,7 @@ flutter run
     await db.insert('detail', {
       'id': 37,
       'subtopic_id':
-          's02t04l02', // Subtopic 'Comparación entre IntelliJ IDEA y VS Code'
+          's02t04l03', // Subtopic 'Comparación entre IntelliJ IDEA y VS Code'
       'module': 'Jr',
       'definition': 'IntelliJ IDEA y VS Code son dos de los entornos de desarrollo más populares para Flutter, pero cada uno tiene sus propias ventajas y desventajas.\n\n'
           '¿Cuál es la diferencia entre IntelliJ IDEA y VS Code? 🤔\n\n'
@@ -963,7 +966,7 @@ flutter run
     // Detalle para 'Depuración en IntelliJ IDEA'
     await db.insert('detail', {
       'id': 38,
-      'subtopic_id': 's03t04l02', // Subtopic 'Depuración en IntelliJ IDEA'
+      'subtopic_id': 's03t04l03', // Subtopic 'Depuración en IntelliJ IDEA'
       'module': 'Jr',
       'definition': 'La depuración en IntelliJ IDEA es una de las características más poderosas para identificar y corregir errores en tu aplicación Flutter. IntelliJ IDEA ofrece herramientas avanzadas de depuración que te permiten inspeccionar el estado de tu aplicación en tiempo real.\n\n'
           '¿Por qué es importante la depuración en IntelliJ IDEA? 🔍\n\n'
@@ -984,25 +987,25 @@ flutter run
     });
   }
 
-  Future<void> insertDetailsJrLevel3(Database db) async {
+  Future<void> insertDetailsJrLevel5(Database db) async {
     try {
-      await _insertDetailsJrTopic1Level3(db);
-      await _insertDetailsJrTopic2Level3(db);
-      await _insertDetailsJrTopic3Level3(db);
-      await _insertDetailsJrTopic4Level3(db);
-      await _insertDetailsJrTopic5Level3(db);
-      await _insertDetailsJrTopic6Level3(db);
+      await _insertDetailsJrTopic1Level5(db);
+      await _insertDetailsJrTopic2Level5(db);
+      await _insertDetailsJrTopic3Level5(db);
+      await _insertDetailsJrTopic4Level5(db);
+      await _insertDetailsJrTopic5Level5(db);
+      await _insertDetailsJrTopic6Level5(db);
     } catch (e) {
-      debugPrint("Error inserting details jr level 3: $e");
+      debugPrint("Error inserting details jr level 5: $e");
     }
   }
 
-  Future<void> _insertDetailsJrTopic1Level3(db) async {
+  Future<void> _insertDetailsJrTopic1Level5(db) async {
     // Detalle para 'Introducción a los widgets heredados'
     await db.insert('detail', {
       'id': 39,
       'subtopic_id':
-          's01t01l03', // Subtopic 'Introducción a los widgets heredados'
+          's01t01l05', // Subtopic 'Introducción a los widgets heredados'
       'module': 'Jr',
       'definition': 'Los widgets heredados en Flutter son aquellos que formaron parte de las primeras versiones del framework y que aún están disponibles para su uso. Estos widgets son la base sobre la cual se construyeron los widgets modernos.\n\n'
           '¿Qué son los widgets heredados? 🕰️\n\n'
@@ -1022,7 +1025,7 @@ Center(
     await db.insert('detail', {
       'id': 40,
       'subtopic_id':
-          's02t01l03', // Subtopic 'Uso de widgets heredados en Flutter'
+          's02t01l05', // Subtopic 'Uso de widgets heredados en Flutter'
       'module': 'Jr',
       'definition': 'Los widgets heredados en Flutter, como `Center`, `Padding`, y `Container`, se utilizan para construir interfaces de usuario de manera sencilla y eficiente. Aunque son básicos, siguen siendo útiles en muchos escenarios.\n\n'
           '¿Cómo se usan los widgets heredados? 🛠️\n\n'
@@ -1046,7 +1049,7 @@ Container(
     await db.insert('detail', {
       'id': 41,
       'subtopic_id':
-          's03t01l03', // Subtopic 'Diferencias entre widgets heredados y modernos'
+          's03t01l05', // Subtopic 'Diferencias entre widgets heredados y modernos'
       'module': 'Jr',
       'definition': 'Los widgets heredados y modernos en Flutter tienen diferencias clave en términos de funcionalidad, rendimiento y flexibilidad. Aunque los widgets heredados son más simples, los widgets modernos ofrecen más características y mejor optimización.\n\n'
           '¿Cuáles son las diferencias principales? 🤔\n\n'
@@ -1073,11 +1076,11 @@ Center(
     });
   }
 
-  Future<void> _insertDetailsJrTopic2Level3(db) async {
+  Future<void> _insertDetailsJrTopic2Level5(db) async {
     // Detalle para 'Creación de widgets Stateless'
     await db.insert('detail', {
       'id': 42,
-      'subtopic_id': 's01t02l03',
+      'subtopic_id': 's01t02l05',
       'module': 'Jr',
       'definition': 'Un widget Stateless en Flutter es un componente de interfaz de usuario que no mantiene ningún estado interno. Esto significa que su apariencia y comportamiento no cambian a lo largo de su ciclo de vida.\n\n'
           '¿Cómo se crea un widget Stateless? 🛠️\n\n'
@@ -1099,7 +1102,7 @@ class MiTexto extends StatelessWidget {
     // Detalle para 'Uso de widgets Stateless en interfaces'
     await db.insert('detail', {
       'id': 43,
-      'subtopic_id': 's02t02l03',
+      'subtopic_id': 's02t02l05',
       'module': 'Jr',
       'definition': 'Los widgets Stateless se utilizan ampliamente en Flutter para construir interfaces de usuario que no requieren cambios dinámicos. Son componentes ligeros y eficientes que se pueden combinar para crear layouts complejos.\n\n'
           '¿Cómo se usan los widgets Stateless en interfaces? 🖼️\n\n'
@@ -1128,7 +1131,7 @@ Scaffold(
     // Detalle para 'Ventajas y limitaciones de los widgets Stateless'
     await db.insert('detail', {
       'id': 44,
-      'subtopic_id': 's03t02l03',
+      'subtopic_id': 's03t02l05',
       'module': 'Jr',
       'definition': 'Los widgets Stateless tienen ventajas y limitaciones que los hacen ideales para ciertos casos de uso, pero no para todos.\n\n'
           '¿Cuáles son las ventajas y limitaciones de los widgets Stateless? 🤔\n\n'
@@ -1158,11 +1161,11 @@ class MiBoton extends StatelessWidget {
     });
   }
 
-  Future<void> _insertDetailsJrTopic3Level3(db) async {
+  Future<void> _insertDetailsJrTopic3Level5(db) async {
     // Detalle para 'Creación de widgets Stateful'
     await db.insert('detail', {
       'id': 45,
-      'subtopic_id': 's01t03l03',
+      'subtopic_id': 's01t03l05',
       'module': 'Jr',
       'definition': 'Un widget Stateful en Flutter es un componente de interfaz de usuario que puede mantener un estado interno. Esto significa que su apariencia y comportamiento pueden cambiar dinámicamente durante la ejecución de la aplicación.\n\n'
           '¿Cómo se crea un widget Stateful? 🛠️\n\n'
@@ -1203,7 +1206,7 @@ class _ContadorState extends State<Contador> {
     // Detalle para 'Uso de setState para actualizar la interfaz'
     await db.insert('detail', {
       'id': 46,
-      'subtopic_id': 's02t03l03',
+      'subtopic_id': 's02t03l05',
       'module': 'Jr',
       'definition': 'El método `setState` en Flutter se utiliza para actualizar el estado interno de un widget Stateful y notificar al framework que la interfaz debe reconstruirse.\n\n'
           '¿Cómo se usa `setState` para actualizar la interfaz? 🔄\n\n'
@@ -1241,7 +1244,7 @@ class _ContadorState extends State<Contador> {
     // Detalle para 'Ciclo de vida de un widget Stateful'
     await db.insert('detail', {
       'id': 47,
-      'subtopic_id': 's03t03l03',
+      'subtopic_id': 's03t03l05',
       'module': 'Jr',
       'definition': 'El ciclo de vida de un widget Stateful en Flutter consta de una serie de métodos que se ejecutan en diferentes momentos, desde la creación hasta la destrucción del widget.\n\n'
           '¿Cuál es el ciclo de vida de un widget Stateful? 🔄\n\n'
@@ -1276,11 +1279,11 @@ class _MiWidgetState extends State<MiWidget> {
     });
   }
 
-  Future<void> _insertDetailsJrTopic4Level3(db) async {
+  Future<void> _insertDetailsJrTopic4Level5(db) async {
     // Detalle para 'Uso de Container y Padding para estilos'
     await db.insert('detail', {
       'id': 48,
-      'subtopic_id': 's01t04l03',
+      'subtopic_id': 's01t04l05',
       'module': 'Jr',
       'definition': 'El widget `Container` en Flutter es una caja versátil que permite aplicar estilos como colores, bordes, márgenes y relleno (padding) a otros widgets. El widget `Padding` se utiliza específicamente para agregar espacio alrededor de un widget hijo.\n\n'
           '¿Cómo se usan `Container` y `Padding` para estilos? 🎨\n\n'
@@ -1310,7 +1313,7 @@ Container(
     // Detalle para 'Personalización de textos con TextStyle'
     await db.insert('detail', {
       'id': 49,
-      'subtopic_id': 's02t04l03',
+      'subtopic_id': 's02t04l05',
       'module': 'Jr',
       'definition': 'El widget `TextStyle` en Flutter se utiliza para personalizar la apariencia de los textos, como el color, el tamaño, la fuente y el estilo (negrita, cursiva, etc.).\n\n'
           '¿Cómo se personalizan los textos con `TextStyle`? ✍️\n\n'
@@ -1335,7 +1338,7 @@ Text(
     // Detalle para 'Uso de Theme para estilos globales'
     await db.insert('detail', {
       'id': 50,
-      'subtopic_id': 's03t04l03',
+      'subtopic_id': 's03t04l05',
       'module': 'Jr',
       'definition': 'El widget `Theme` en Flutter se utiliza para definir estilos globales que se aplican a toda la aplicación o a una parte de ella. Esto incluye colores, tipografías y otros estilos visuales.\n\n'
           '¿Por qué es importante usar `Theme` para estilos globales? 🌍\n\n'
@@ -1360,11 +1363,11 @@ MaterialApp(
     });
   }
 
-  Future<void> _insertDetailsJrTopic5Level3(db) async {
+  Future<void> _insertDetailsJrTopic5Level5(db) async {
     // Detalle para 'Introducción a los widgets Material'
     await db.insert('detail', {
       'id': 51,
-      'subtopic_id': 's01t05l03',
+      'subtopic_id': 's01t05l05',
       'module': 'Jr',
       'definition': 'Los widgets Material en Flutter son componentes de interfaz de usuario que siguen las pautas de diseño de Material Design, creadas por Google. Estos widgets ofrecen una apariencia y comportamiento consistentes con las aplicaciones de Android.\n\n'
           '¿Qué son los widgets Material? 🎨\n\n'
@@ -1390,7 +1393,7 @@ MaterialApp(
     // Detalle para 'Uso de AppBar, FloatingActionButton y Drawer'
     await db.insert('detail', {
       'id': 52,
-      'subtopic_id': 's02t05l03',
+      'subtopic_id': 's02t05l05',
       'module': 'Jr',
       'definition': 'Los widgets `AppBar`, `FloatingActionButton` y `Drawer` son componentes clave de Material Design que se utilizan para crear interfaces funcionales y atractivas.\n\n'
           '¿Cómo se usan estos widgets? 🛠️\n\n'
@@ -1439,7 +1442,7 @@ Scaffold(
     // Detalle para 'Personalización de widgets Material'
     await db.insert('detail', {
       'id': 53,
-      'subtopic_id': 's03t05l03',
+      'subtopic_id': 's03t05l05',
       'module': 'Jr',
       'definition': 'Los widgets Material en Flutter son altamente personalizables, lo que te permite adaptarlos a las necesidades específicas de tu aplicación.\n\n'
           '¿Cómo se personalizan los widgets Material? 🎨\n\n'
@@ -1469,11 +1472,11 @@ FloatingActionButton(
     });
   }
 
-  Future<void> _insertDetailsJrTopic6Level3(db) async {
+  Future<void> _insertDetailsJrTopic6Level5(db) async {
     // Detalle para 'Introducción a los widgets Cupertino'
     await db.insert('detail', {
       'id': 54,
-      'subtopic_id': 's01t06l03',
+      'subtopic_id': 's01t06l05',
       'module': 'Jr',
       'definition': 'Los widgets Cupertino en Flutter son componentes de interfaz de usuario que siguen las pautas de diseño de iOS. Estos widgets ofrecen una apariencia y comportamiento consistentes con las aplicaciones de Apple.\n\n'
           '¿Qué son los widgets Cupertino? 🍎\n\n'
@@ -1499,7 +1502,7 @@ CupertinoApp(
     // Detalle para 'Uso de CupertinoNavigationBar y CupertinoButton'
     await db.insert('detail', {
       'id': 55,
-      'subtopic_id': 's02t06l03',
+      'subtopic_id': 's02t06l05',
       'module': 'Jr',
       'definition': 'Los widgets `CupertinoNavigationBar` y `CupertinoButton` son componentes clave de Cupertino Design que se utilizan para crear interfaces funcionales y atractivas en iOS.\n\n'
           '¿Cómo se usan estos widgets? 🛠️\n\n'
@@ -1530,7 +1533,7 @@ CupertinoPageScaffold(
     // Detalle para 'Diferencias entre widgets Material y Cupertino'
     await db.insert('detail', {
       'id': 56,
-      'subtopic_id': 's03t06l03',
+      'subtopic_id': 's03t06l05',
       'module': 'Jr',
       'definition': 'Los widgets Material y Cupertino en Flutter tienen diferencias clave en términos de diseño, comportamiento y uso.\n\n'
           '¿Cuáles son las diferencias principales? 🤔\n\n'
@@ -1566,21 +1569,21 @@ CupertinoApp(
     });
   }
 
-  Future<void> insertDetailsJrLevel4(Database db) async {
+  Future<void> insertDetailsJrLevel7(Database db) async {
     try {
-      await _insertDetailsJrTopic1Level4(db);
-      await _insertDetailsJrTopic2Level4(db);
-      await _insertDetailsJrTopic3Level4(db);
+      await _insertDetailsJrTopic1Level7(db);
+      await _insertDetailsJrTopic2Level7(db);
+      await _insertDetailsJrTopic3Level7(db);
     } catch (e) {
-      debugPrint("Error inserting details jr level 4: $e");
+      debugPrint("Error inserting details jr level 7: $e");
     }
   }
 
-  Future<void> _insertDetailsJrTopic1Level4(db) async {
+  Future<void> _insertDetailsJrTopic1Level7(db) async {
     // Detalle para 'Agregar fuentes personalizadas a un proyecto Flutter'
     await db.insert('detail', {
       'id': 58,
-      'subtopic_id': 's01t01l04',
+      'subtopic_id': 's01t01l07',
       'module': 'Jr',
       'definition': 'Agregar fuentes personalizadas a un proyecto Flutter permite personalizar la tipografía de la aplicación para que coincida con la identidad visual de tu marca.\n\n'
           '¿Cómo se agregan fuentes personalizadas? 🖋️\n\n'
@@ -1613,7 +1616,7 @@ Text(
     // Detalle para 'Uso de fuentes en TextStyle'
     await db.insert('detail', {
       'id': 59,
-      'subtopic_id': 's02t01l04',
+      'subtopic_id': 's02t01l07',
       'module': 'Jr',
       'definition': 'El widget `TextStyle` en Flutter se utiliza para aplicar estilos a los textos, incluyendo el uso de fuentes personalizadas.\n\n'
           '¿Cómo se usan las fuentes en `TextStyle`? ✍️\n\n'
@@ -1638,7 +1641,7 @@ Text(
     // Detalle para 'Optimización de fuentes para diferentes dispositivos'
     await db.insert('detail', {
       'id': 60,
-      'subtopic_id': 's03t01l04',
+      'subtopic_id': 's03t01l07',
       'module': 'Jr',
       'definition': 'Optimizar fuentes para diferentes dispositivos es esencial para garantizar que tu aplicación se vea bien en pantallas de distintos tamaños y resoluciones.\n\n'
           '¿Cómo se optimizan las fuentes? 📱\n\n'
@@ -1660,11 +1663,11 @@ Text(
     });
   }
 
-  Future<void> _insertDetailsJrTopic2Level4(db) async {
+  Future<void> _insertDetailsJrTopic2Level7(db) async {
     // Detalle para 'Agregar imágenes a un proyecto Flutter'
     await db.insert('detail', {
       'id': 61,
-      'subtopic_id': 's01t02l04',
+      'subtopic_id': 's01t02l07',
       'module': 'Jr',
       'definition': 'Agregar imágenes a un proyecto Flutter es esencial para crear interfaces visualmente atractivas. Las imágenes pueden ser locales (almacenadas en el proyecto) o remotas (descargadas desde una URL).\n\n'
           '¿Cómo se agregan imágenes? 🖼️\n\n'
@@ -1689,7 +1692,7 @@ Image.network("https://example.com/mi_imagen.jpg")
     // Detalle para 'Uso de Image.asset y Image.network'
     await db.insert('detail', {
       'id': 62,
-      'subtopic_id': 's02t02l04',
+      'subtopic_id': 's02t02l07',
       'module': 'Jr',
       'definition': 'Los widgets `Image.asset` y `Image.network` en Flutter se utilizan para mostrar imágenes locales y remotas, respectivamente.\n\n'
           '¿Cómo se usan estos widgets? 🖼️\n\n'
@@ -1711,7 +1714,7 @@ Column(
     // Detalle para 'Optimización de imágenes para diferentes resoluciones'
     await db.insert('detail', {
       'id': 63,
-      'subtopic_id': 's03t02l04',
+      'subtopic_id': 's03t02l07',
       'module': 'Jr',
       'definition': 'Optimizar imágenes para diferentes resoluciones es esencial para garantizar que tu aplicación se vea bien en dispositivos con distintas densidades de pantalla.\n\n'
           '¿Cómo se optimizan las imágenes? 📱\n\n'
@@ -1736,11 +1739,11 @@ FadeInImage.assetNetwork(
     });
   }
 
-  Future<void> _insertDetailsJrTopic3Level4(db) async {
+  Future<void> _insertDetailsJrTopic3Level7(db) async {
     // Detalle para 'Carga de archivos de audio y video'
     await db.insert('detail', {
       'id': 64,
-      'subtopic_id': 's01t03l04',
+      'subtopic_id': 's01t03l07',
       'module': 'Jr',
       'definition': 'La carga de archivos de audio y video en Flutter permite agregar contenido multimedia a tu aplicación, como música, efectos de sonido o videos.\n\n'
           '¿Cómo se cargan archivos de audio y video? 🎵🎥\n\n'
@@ -1768,7 +1771,7 @@ controller.initialize().then((_) {
     // Detalle para 'Gestión de archivos en el sistema de archivos'
     await db.insert('detail', {
       'id': 65,
-      'subtopic_id': 's02t03l04',
+      'subtopic_id': 's02t03l07',
       'module': 'Jr',
       'definition': 'La gestión de archivos en el sistema de archivos permite a tu aplicación leer, escribir y manipular archivos en el dispositivo del usuario.\n\n'
           '¿Cómo se gestionan archivos en Flutter? 📂\n\n'
@@ -1797,20 +1800,20 @@ Future<void> leerArchivo() async {
     });
   }
 
-  Future<void> insertDetailsJrLevel5(Database db) async {
+  Future<void> insertDetailsJrLevel4(Database db) async {
     try {
-      await _insertDetailsJrTopic1Level5(db);
-      await _insertDetailsJrTopic2Level5(db);
+      await _insertDetailsJrTopic1Level4(db);
+      await _insertDetailsJrTopic2Level4(db);
     } catch (e) {
-      debugPrint("Error inserting details jr level 5: $e");
+      debugPrint("Error inserting details jr level 4: $e");
     }
   }
 
-  Future<void> _insertDetailsJrTopic1Level5(db) async {
+  Future<void> _insertDetailsJrTopic1Level4(db) async {
     // Detalle para 'Introducción a Git y comandos básicos'
     await db.insert('detail', {
       'id': 66,
-      'subtopic_id': 's01t01l05',
+      'subtopic_id': 's01t01l04',
       'module': 'Jr',
       'definition': 'Git es un sistema de control de versiones distribuido que te permite rastrear cambios en el código, colaborar con otros desarrolladores y gestionar proyectos de software de manera eficiente.\n\n'
           '¿Qué es Git y por qué es importante? 🛠️\n\n'
@@ -1833,7 +1836,7 @@ git status
     // Detalle para 'Creación y gestión de ramas'
     await db.insert('detail', {
       'id': 67,
-      'subtopic_id': 's02t01l05',
+      'subtopic_id': 's02t01l04',
       'module': 'Jr',
       'definition': 'Las ramas en Git te permiten trabajar en diferentes versiones de un proyecto de manera simultánea. Esto es útil para desarrollar nuevas características, corregir errores o experimentar sin afectar la rama principal.\n\n'
           '¿Cómo se crean y gestionan ramas? 🌿\n\n'
@@ -1854,7 +1857,7 @@ git merge nueva_rama
     // Detalle para 'Resolución de conflictos en Git'
     await db.insert('detail', {
       'id': 68,
-      'subtopic_id': 's03t01l05',
+      'subtopic_id': 's03t01l04',
       'module': 'Jr',
       'definition': 'Los conflictos en Git ocurren cuando dos ramas tienen cambios incompatibles en la misma parte del código. Resolver estos conflictos es esencial para mantener la integridad del proyecto.\n\n'
           '¿Cómo se resuelven conflictos en Git? ⚔️\n\n'
@@ -1878,11 +1881,11 @@ git commit -m "Conflicto resuelto"
     });
   }
 
-  Future<void> _insertDetailsJrTopic2Level5(db) async {
+  Future<void> _insertDetailsJrTopic2Level4(db) async {
     // Detalle para 'Creación de un repositorio en GitHub'
     await db.insert('detail', {
       'id': 69,
-      'subtopic_id': 's01t02l05',
+      'subtopic_id': 's01t02l04',
       'module': 'Jr',
       'definition': 'GitHub es una plataforma basada en Git que permite alojar repositorios, colaborar en proyectos y gestionar el ciclo de vida del software.\n\n'
           '¿Cómo se crea un repositorio en GitHub? 🚀\n\n'
@@ -1899,7 +1902,7 @@ git clone https://github.com/usuario/mi_repositorio.git
     // Detalle para 'Subir y actualizar proyectos en GitHub'
     await db.insert('detail', {
       'id': 70,
-      'subtopic_id': 's02t02l05',
+      'subtopic_id': 's02t02l04',
       'module': 'Jr',
       'definition': 'Subir y actualizar proyectos en GitHub te permite compartir tu código con otros desarrolladores y mantener un historial de cambios en la nube.\n\n'
           '¿Cómo se suben y actualizan proyectos? 📤\n\n'
@@ -1923,7 +1926,7 @@ git pull origin main
     // Detalle para 'Uso de Pull Requests y Code Reviews'
     await db.insert('detail', {
       'id': 71,
-      'subtopic_id': 's03t02l05',
+      'subtopic_id': 's03t02l04',
       'module': 'Jr',
       'definition': 'Los Pull Requests (PR) y las Code Reviews son prácticas esenciales en GitHub para colaborar en proyectos y garantizar la calidad del código.\n\n'
           '¿Cómo se usan Pull Requests y Code Reviews? 🔍\n\n'
@@ -1942,20 +1945,20 @@ git pull origin main
     });
   }
 
-  Future<void> insertDetailsJrLevel6(Database db) async {
+  Future<void> insertDetailsJrLevel10(Database db) async {
     try {
-      await _insertDetailsJrTopic1Level6(db);
-      await _insertDetailsJrTopic2Level6(db);
+      await _insertDetailsJrTopic1Level10(db);
+      await _insertDetailsJrTopic2Level10(db);
     } catch (e) {
-      debugPrint("Error inserting details jr level 6: $e");
+      debugPrint("Error inserting details jr level 10: $e");
     }
   }
 
-  Future<void> _insertDetailsJrTopic1Level6(db) async {
+  Future<void> _insertDetailsJrTopic1Level10(db) async {
     // Detalle para 'Introducción a SQLite en Flutter'
     await db.insert('detail', {
       'id': 72,
-      'subtopic_id': 's01t01l06',
+      'subtopic_id': 's01t01l10',
       'module': 'Jr',
       'definition': 'SQLite es una base de datos ligera y embebida que permite almacenar datos estructurados en aplicaciones Flutter. Es ideal para aplicaciones que necesitan persistencia de datos local.\n\n'
           '¿Qué es SQLite y por qué es importante? 🗄️\n\n'
@@ -1985,7 +1988,7 @@ Future<Database> abrirBaseDeDatos() async {
     // Detalle para 'Creación y gestión de una base de datos SQLite'
     await db.insert('detail', {
       'id': 73,
-      'subtopic_id': 's02t01l06',
+      'subtopic_id': 's02t01l10',
       'module': 'Jr',
       'definition': 'Crear y gestionar una base de datos SQLite en Flutter implica definir la estructura de la base de datos, abrir una conexión y realizar operaciones como insertar, actualizar o eliminar datos.\n\n'
           '¿Cómo se crea y gestiona una base de datos SQLite? 🛠️\n\n'
@@ -2025,7 +2028,7 @@ Future<void> eliminarUsuario(Database db, int id) async {
     // Detalle para 'Consultas básicas y avanzadas en SQLite'
     await db.insert('detail', {
       'id': 74,
-      'subtopic_id': 's03t01l06',
+      'subtopic_id': 's03t01l10',
       'module': 'Jr',
       'definition': 'Las consultas en SQLite te permiten recuperar datos de la base de datos de manera eficiente. Puedes realizar consultas básicas, como seleccionar todos los registros, o consultas avanzadas, como filtros, ordenamientos y joins.\n\n'
           '¿Cómo se realizan consultas en SQLite? 🔍\n\n'
@@ -2057,11 +2060,11 @@ Future<List<Map<String, dynamic>>> obtenerUsuariosOrdenados(Database db) async {
     });
   }
 
-  Future<void> _insertDetailsJrTopic2Level6(db) async {
+  Future<void> _insertDetailsJrTopic2Level10(db) async {
     // Detalle para 'Introducción a Shared Preferences'
     await db.insert('detail', {
       'id': 75,
-      'subtopic_id': 's01t02l06',
+      'subtopic_id': 's01t02l10',
       'module': 'Jr',
       'definition': 'Shared Preferences es una forma sencilla de almacenar datos simples en aplicaciones Flutter, como preferencias del usuario o configuraciones.\n\n'
           '¿Qué es Shared Preferences y por qué es importante? 🗂️\n\n'
@@ -2088,7 +2091,7 @@ Future<String?> obtenerPreferencia(String clave) async {
     // Detalle para 'Almacenamiento de datos simples en Shared Preferences'
     await db.insert('detail', {
       'id': 76,
-      'subtopic_id': 's02t02l06',
+      'subtopic_id': 's02t02l10',
       'module': 'Jr',
       'definition': 'El almacenamiento de datos simples en Shared Preferences es ideal para guardar información como configuraciones del usuario, preferencias de la aplicación o estados simples.\n\n'
           '¿Cómo se almacenan datos simples? 📝\n\n'
@@ -2119,7 +2122,7 @@ Future<bool?> esModoOscuro() async {
     // Detalle para 'Uso de Shared Preferences para guardar preferencias del usuario'
     await db.insert('detail', {
       'id': 77,
-      'subtopic_id': 's03t02l06',
+      'subtopic_id': 's03t02l10',
       'module': 'Jr',
       'definition': 'Shared Preferences es ideal para guardar preferencias del usuario, como el tema de la aplicación, el idioma seleccionado o configuraciones personalizadas.\n\n'
           '¿Cómo se usan Shared Preferences para preferencias del usuario? 🎨\n\n'
@@ -2151,22 +2154,22 @@ Future<void> aplicarTema() async {
     });
   }
 
-  Future<void> insertDetailsJrLevel7(Database db) async {
+  Future<void> insertDetailsJrLevel2(Database db) async {
     try {
-      await _insertDetailsJrTopic1Level7(db);
-      await _insertDetailsJrTopic2Level7(db);
-      await _insertDetailsJrTopic3Level7(db);
-      await _insertDetailsJrTopic4Level7(db);
+      await _insertDetailsJrTopic1Level2(db);
+      await _insertDetailsJrTopic2Level2(db);
+      await _insertDetailsJrTopic3Level2(db);
+      await _insertDetailsJrTopic4Level2(db);
     } catch (e) {
-      debugPrint("Error inserting details jr level 7: $e");
+      debugPrint("Error inserting details jr level 2: $e");
     }
   }
 
-  Future<void> _insertDetailsJrTopic1Level7(db) async {
+  Future<void> _insertDetailsJrTopic1Level2(db) async {
     // Detalle para 'Qué es la Programación Orientada a Objetos (POO)'
     await db.insert('detail', {
       'id': 78,
-      'subtopic_id': 's01t01l07',
+      'subtopic_id': 's01t01l02',
       'module': 'Jr',
       'definition': 'La Programación Orientada a Objetos (POO) es un paradigma de programación que organiza el código en "objetos", que son instancias de "clases". Estos objetos representan entidades del mundo real y contienen datos (atributos) y comportamientos (métodos).\n\n'
           '¿Qué es la POO y por qué es importante? 🧩\n\n'
@@ -2192,7 +2195,7 @@ class Coche {
     // Detalle para 'Ventajas de usar POO'
     await db.insert('detail', {
       'id': 79,
-      'subtopic_id': 's02t01l07',
+      'subtopic_id': 's02t01l02',
       'module': 'Jr',
       'definition': 'La Programación Orientada a Objetos (POO) ofrece varias ventajas que la hacen ideal para desarrollar aplicaciones complejas y mantenibles.\n\n'
           '¿Cuáles son las ventajas de usar POO? 🚀\n\n'
@@ -2223,7 +2226,7 @@ class Perro extends Animal {
     // Detalle para 'Conceptos básicos'
     await db.insert('detail', {
       'id': 80,
-      'subtopic_id': 's03t01l07',
+      'subtopic_id': 's03t01l02',
       'module': 'Jr',
       'definition': 'Los conceptos básicos de la POO incluyen clases, objetos, atributos, métodos, y la interacción entre ellos.\n\n'
           '¿Cuáles son los conceptos básicos de la POO? 🧠\n\n'
@@ -2254,11 +2257,11 @@ void main() {
     });
   }
 
-  Future<void> _insertDetailsJrTopic2Level7(db) async {
+  Future<void> _insertDetailsJrTopic2Level2(db) async {
     // Detalle para 'Declaración y definición de clases'
     await db.insert('detail', {
       'id': 81,
-      'subtopic_id': 's01t02l07',
+      'subtopic_id': 's01t02l02',
       'module': 'Jr',
       'definition': 'Una clase en Dart es una plantilla que define las propiedades (atributos) y comportamientos (métodos) de un objeto. Declarar y definir clases es el primer paso para trabajar con POO.\n\n'
           '¿Cómo se declara y define una clase? 🛠️\n\n'
@@ -2288,7 +2291,7 @@ class Coche {
     // Detalle para 'Instanciación de objetos'
     await db.insert('detail', {
       'id': 82,
-      'subtopic_id': 's02t02l07',
+      'subtopic_id': 's02t02l02',
       'module': 'Jr',
       'definition': 'La instanciación de objetos es el proceso de crear una instancia específica de una clase. Un objeto es una representación concreta de una clase, con valores específicos para sus atributos.\n\n'
           '¿Cómo se instancian objetos? 🏗️\n\n'
@@ -2309,7 +2312,7 @@ void main() {
     // Detalle para 'Constructores y destructores'
     await db.insert('detail', {
       'id': 83,
-      'subtopic_id': 's03t02l07',
+      'subtopic_id': 's03t02l02',
       'module': 'Jr',
       'definition': 'Los constructores son métodos especiales que se ejecutan al crear un objeto, mientras que los destructores (aunque no son comunes en Dart) se refieren a la limpieza de recursos cuando un objeto ya no se usa.\n\n'
           '¿Qué son los constructores y destructores? 🏭\n\n'
@@ -2341,11 +2344,11 @@ void main() {
     });
   }
 
-  Future<void> _insertDetailsJrTopic3Level7(db) async {
+  Future<void> _insertDetailsJrTopic3Level2(db) async {
     // Detalle para 'Abstracción'
     await db.insert('detail', {
       'id': 84,
-      'subtopic_id': 's01t03l07',
+      'subtopic_id': 's01t03l02',
       'module': 'Jr',
       'definition': 'La abstracción en POO es el proceso de ocultar los detalles de implementación y exponer solo lo necesario para interactuar con un objeto.\n\n'
           '¿Qué es la abstracción y por qué es importante? 🎭\n\n'
@@ -2377,7 +2380,7 @@ class Coche extends Vehiculo {
     // Detalle para 'Encapsulamiento'
     await db.insert('detail', {
       'id': 85,
-      'subtopic_id': 's02t03l07',
+      'subtopic_id': 's02t03l02',
       'module': 'Jr',
       'definition': 'El encapsulamiento en POO es el mecanismo que protege los datos internos de un objeto y controla cómo se accede a ellos.\n\n'
           '¿Qué es el encapsulamiento y por qué es importante? 🔒\n\n'
@@ -2406,7 +2409,7 @@ class CuentaBancaria {
     // Detalle para 'Herencia'
     await db.insert('detail', {
       'id': 86,
-      'subtopic_id': 's03t03l07',
+      'subtopic_id': 's03t03l02',
       'module': 'Jr',
       'definition': 'La herencia en POO es un mecanismo que permite crear nuevas clases basadas en clases existentes, reutilizando su código y extendiendo su funcionalidad.\n\n'
           '¿Qué es la herencia y por qué es importante? 🧬\n\n'
@@ -2434,7 +2437,7 @@ class Coche extends Vehiculo {
     // Detalle para 'Polimorfismo'
     await db.insert('detail', {
       'id': 87,
-      'subtopic_id': 's04t03l07',
+      'subtopic_id': 's04t03l02',
       'module': 'Jr',
       'definition': 'El polimorfismo en POO es la capacidad de que objetos de diferentes clases se comporten de manera similar cuando se usan a través de una interfaz común.\n\n'
           '¿Qué es el polimorfismo y por qué es importante? 🎭\n\n'
@@ -2475,11 +2478,11 @@ void main() {
     });
   }
 
-  Future<void> _insertDetailsJrTopic4Level7(db) async {
+  Future<void> _insertDetailsJrTopic4Level2(db) async {
     // Detalle para 'Cambiar el color de un auto'
     await db.insert('detail', {
       'id': 88, // Asegúrate de que este ID sea único
-      'subtopic_id': 's01t04l07', // Subtopic 'Cambiar el color de un auto'
+      'subtopic_id': 's01t04l02', // Subtopic 'Cambiar el color de un auto'
       'module': 'Jr',
       'definition':
           'En programación orientada a objetos (POO), podemos modelar un auto como un objeto con propiedades como color, marca y modelo. Un método para cambiar el color del auto permite modificar esta propiedad de manera dinámica.\n\n'
@@ -2513,7 +2516,7 @@ void main() {
 // Detalle para 'Jerarquías de vehículos'
     await db.insert('detail', {
       'id': 89, // Asegúrate de que este ID sea único
-      'subtopic_id': 's02t04l07', // Subtopic 'Jerarquías de vehículos'
+      'subtopic_id': 's02t04l02', // Subtopic 'Jerarquías de vehículos'
       'module': 'Jr',
       'definition':
           'En POO, las jerarquías de vehículos son un ejemplo clásico de herencia. Podemos crear una clase base "Vehículo" y luego derivar clases más específicas como "Auto", "Moto" o "Camión".\n\n'
@@ -2568,7 +2571,7 @@ void main() {
     // Detalle para 'Implementación de interfaces'
     await db.insert('detail', {
       'id': 90, // Asegúrate de que este ID sea único
-      'subtopic_id': 's03t04l07', // Subtopic 'Implementación de interfaces'
+      'subtopic_id': 's03t04l02', // Subtopic 'Implementación de interfaces'
       'module': 'Jr',
       'definition':
           'En POO, las interfaces son contratos que definen qué métodos debe implementar una clase. En Dart, no existen interfaces como tal, pero se pueden simular usando clases abstractas.\n\n'
@@ -2617,20 +2620,20 @@ void main() {
     });
   }
 
-  Future<void> insertDetailsJrLevel8(Database db) async {
+  Future<void> insertDetailsJrLevel11(Database db) async {
     try {
-      await _insertDetailsJrTopic1Level8(db);
-      await _insertDetailsJrTopic2Level8(db);
+      await _insertDetailsJrTopic1Level11(db);
+      await _insertDetailsJrTopic2Level11(db);
     } catch (e) {
-      debugPrint("Error inserting details jr level 8: $e");
+      debugPrint("Error inserting details jr level 11: $e");
     }
   }
 
-  Future<void> _insertDetailsJrTopic1Level8(db) async {
+  Future<void> _insertDetailsJrTopic1Level11(db) async {
     // Detalle para 'Introducción a las pruebas de widgets'
     await db.insert('detail', {
       'id': 91,
-      'subtopic_id': 's01t01l08',
+      'subtopic_id': 's01t01l11',
       'module': 'Jr',
       'definition':
           'Las pruebas de widgets son esenciales para garantizar que la interfaz de usuario de tu aplicación funcione correctamente. Estas pruebas verifican que los widgets se rendericen y se comporten como se espera.\n\n'
@@ -2657,7 +2660,7 @@ void main() {
     // Detalle para 'Uso de WidgetTester para pruebas de interfaz'
     await db.insert('detail', {
       'id': 92, // Siguiente ID
-      'subtopic_id': 's02t01l08', // Subtopic 02, Topic 01, Level 08
+      'subtopic_id': 's02t01l11', // Subtopic 02, Topic 01, Level 11
       'module': 'Jr',
       'definition':
           'El `WidgetTester` es una herramienta poderosa en Flutter para realizar pruebas de interfaz. Te permite interactuar con los widgets y verificar su comportamiento.\n\n'
@@ -2688,7 +2691,7 @@ void main() {
     // Detalle para 'Pruebas de interacción con widgets'
     await db.insert('detail', {
       'id': 93, // Siguiente ID
-      'subtopic_id': 's03t01l08', // Subtopic 03, Topic 01, Level 08
+      'subtopic_id': 's03t01l11', // Subtopic 03, Topic 01, Level 11
       'module': 'Jr',
       'definition':
           'Las pruebas de interacción con widgets verifican cómo los widgets responden a las acciones del usuario, como toques, deslizamientos o entradas de texto.\n\n'
@@ -2718,11 +2721,11 @@ void main() {
     });
   }
 
-  Future<void> _insertDetailsJrTopic2Level8(db) async {
+  Future<void> _insertDetailsJrTopic2Level11(db) async {
     // Detalle para 'Introducción a las pruebas unitarias'
     await db.insert('detail', {
       'id': 94,
-      'subtopic_id': 's01t02l08',
+      'subtopic_id': 's01t02l11',
       'module': 'Jr',
       'definition':
           'Las pruebas unitarias son pruebas que verifican el comportamiento de una función o método específico en tu código. Son esenciales para garantizar que cada parte de tu aplicación funcione correctamente.\n\n'
@@ -2748,7 +2751,7 @@ void main() {
     // Detalle para 'Uso de test y expect en pruebas unitarias'
     await db.insert('detail', {
       'id': 95, // Siguiente ID
-      'subtopic_id': 's02t02l08', // Subtopic 02, Topic 02, Level 08
+      'subtopic_id': 's02t02l11', // Subtopic 02, Topic 02, Level 11
       'module': 'Jr',
       'definition':
           'En Dart, las pruebas unitarias se escriben usando las funciones `test` y `expect`. `test` define una prueba, mientras que `expect` verifica que el resultado sea el esperado.\n\n'
@@ -2774,7 +2777,7 @@ void main() {
     // Detalle para 'Pruebas de funciones y métodos en Dart'
     await db.insert('detail', {
       'id': 96, // Siguiente ID
-      'subtopic_id': 's03t02l08', // Subtopic 03, Topic 02, Level 08
+      'subtopic_id': 's03t02l11', // Subtopic 03, Topic 02, Level 11
       'module': 'Jr',
       'definition':
           'Las pruebas de funciones y métodos en Dart te permiten verificar que cada parte de tu lógica de negocio funcione correctamente. Esto incluye funciones simples, métodos de clases y más.\n\n'
@@ -2799,20 +2802,20 @@ void main() {
     });
   }
 
-  Future<void> insertDetailsJrLevel9(Database db) async {
+  Future<void> insertDetailsJrLevel12(Database db) async {
     try {
-      await _insertDetailsJrTopic1Level9(db);
-      await _insertDetailsJrTopic2Level9(db);
+      await _insertDetailsJrTopic1Level12(db);
+      await _insertDetailsJrTopic2Level12(db);
     } catch (e) {
-      debugPrint("Error inserting details jr level 9: $e");
+      debugPrint("Error inserting details jr level 12: $e");
     }
   }
 
-  Future<void> _insertDetailsJrTopic1Level9(db) async {
+  Future<void> _insertDetailsJrTopic1Level12(db) async {
     // Detalle para 'Preparación de una aplicación para la App Store'
     await db.insert('detail', {
       'id': 97,
-      'subtopic_id': 's01t01l09',
+      'subtopic_id': 's01t01l12',
       'module': 'Jr',
       'definition':
           'Preparar una aplicación para la App Store implica varios pasos, como configurar el proyecto en Xcode, agregar íconos y pantallas de inicio, y asegurarse de que la aplicación cumpla con las pautas de Apple.\n\n'
@@ -2830,7 +2833,7 @@ void main() {
     // Detalle para 'Creación de un certificado de distribución'
     await db.insert('detail', {
       'id': 98,
-      'subtopic_id': 's02t01l09',
+      'subtopic_id': 's02t01l12',
       'module': 'Jr',
       'definition':
           'Un certificado de distribución es necesario para firmar tu aplicación antes de subirla a la App Store. Este certificado garantiza que la aplicación proviene de un desarrollador autorizado.\n\n'
@@ -2848,7 +2851,7 @@ void main() {
     // Detalle para 'Subida de una aplicación a la App Store'
     await db.insert('detail', {
       'id': 99,
-      'subtopic_id': 's03t01l09',
+      'subtopic_id': 's03t01l12',
       'module': 'Jr',
       'definition':
           'Subir una aplicación a la App Store es el último paso para publicarla. Esto implica crear un registro en App Store Connect, archivar la aplicación en Xcode y subirla usando Xcode o Application Loader.\n\n'
@@ -2864,11 +2867,11 @@ void main() {
     });
   }
 
-  Future<void> _insertDetailsJrTopic2Level9(db) async {
+  Future<void> _insertDetailsJrTopic2Level12(db) async {
     // Detalle para 'Preparación de una aplicación para la Play Store'
     await db.insert('detail', {
       'id': 100,
-      'subtopic_id': 's01t02l09',
+      'subtopic_id': 's01t02l12',
       'module': 'Jr',
       'definition':
           'Preparar una aplicación para la Play Store implica configurar el proyecto en Android Studio, generar un APK o AAB firmado, y asegurarse de que la aplicación cumpla con las políticas de Google.\n\n'
@@ -2885,7 +2888,7 @@ void main() {
     // Detalle para 'Creación de un keystore para firma'
     await db.insert('detail', {
       'id': 101,
-      'subtopic_id': 's02t02l09',
+      'subtopic_id': 's02t02l12',
       'module': 'Jr',
       'definition':
           'Un keystore es un archivo que contiene claves privadas y certificados necesarios para firmar tu aplicación. Es esencial para garantizar la autenticidad de la aplicación en la Play Store.\n\n'
@@ -2903,7 +2906,7 @@ void main() {
     // Detalle para 'Subida de una aplicación a la Play Store'
     await db.insert('detail', {
       'id': 102,
-      'subtopic_id': 's03t02l09',
+      'subtopic_id': 's03t02l12',
       'module': 'Jr',
       'definition':
           'Subir una aplicación a la Play Store es el último paso para publicarla. Esto implica crear un registro en Google Play Console, subir el APK o AAB firmado y completar la información de la lista.\n\n'
@@ -2915,6 +2918,1033 @@ void main() {
 2. Sube el APK o AAB firmado en la sección "Release" > "Production".
 3. Completa la información de la lista, como descripción y capturas de pantalla.
 4. Envía la aplicación para su revisión.
+''',
+    });
+  }
+
+  // ---- Nivel 6 (nuevo)
+  Future<void> insertDetailsJrLevel6(Database db) async {
+    try {
+      await _insertDetailsJrTopic1Level6(db); // Row, Column y Stack
+      await _insertDetailsJrTopic2Level6(db); // Listas y cuadrículas
+      await _insertDetailsJrTopic3Level6(db); // Diseño responsivo
+    } catch (e) {
+      debugPrint("Error inserting details jr level 6: $e");
+    }
+  }
+
+  Future<void> _insertDetailsJrTopic1Level6(Database db) async {
+    // Row y Column
+    await db.insert('detail', {
+      'id': 201,
+      'subtopic_id': 's01t01l06',
+      'module': 'Jr',
+      'definition':
+          '`Row` y `Column` son los widgets de layout más usados en Flutter. `Row` acomoda a sus hijos en horizontal y `Column` en vertical.\n'
+              '\n'
+              'Cada uno tiene un **eje principal** (la dirección en la que se acomodan los hijos) y un **eje cruzado** (el perpendicular). Con `mainAxisAlignment` controlas cómo se reparten en el eje principal y con `crossAxisAlignment` cómo se alinean en el cruzado.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Piensa en una fila de personas para entrar al cine: `Row` es la fila y `mainAxisAlignment` decide si se pegan al inicio, al final o se separan por igual. `crossAxisAlignment` decide si todos se alinean por la cabeza o por los pies.',
+      'img_url': '',
+      'code_example': '''
+class PerfilHeader extends StatelessWidget {
+  const PerfilHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: const [
+            Text('Carlos', style: TextStyle(fontSize: 20)),
+            Icon(Icons.verified, color: Colors.blue),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Text('Desarrollador Flutter'),
+      ],
+    );
+  }
+}
+''',
+    });
+
+    // Expanded y Flexible
+    await db.insert('detail', {
+      'id': 202,
+      'subtopic_id': 's02t01l06',
+      'module': 'Jr',
+      'definition':
+          'Cuando los hijos de un `Row` o `Column` no caben o quieres que ocupen el espacio sobrante, usas `Expanded` y `Flexible`.\n'
+              '\n'
+              '- `Expanded` obliga al hijo a ocupar todo el espacio libre disponible.\n'
+              '- `Flexible` permite que el hijo ocupe hasta ese espacio, pero puede ser más pequeño.\n'
+              '- La propiedad `flex` reparte el espacio en proporciones (por ejemplo 2 a 1).\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como repartir una pizza: `flex: 2` y `flex: 1` significa que uno se lleva dos porciones por cada porción del otro. Si olvidas usar `Expanded` con un texto largo dentro de un `Row`, verás la famosa franja amarilla y negra de overflow.',
+      'img_url': '',
+      'code_example': '''
+Row(
+  children: [
+    Expanded(
+      flex: 2,
+      child: Container(height: 60, color: Colors.blue),
+    ),
+    const SizedBox(width: 8),
+    Expanded(
+      flex: 1,
+      child: Container(height: 60, color: Colors.green),
+    ),
+  ],
+)
+
+// Texto largo sin overflow dentro de un Row
+Row(
+  children: const [
+    Icon(Icons.info),
+    SizedBox(width: 8),
+    Flexible(
+      child: Text('Este texto es muy largo y se ajustará sin desbordarse'),
+    ),
+  ],
+)
+''',
+    });
+
+    // Stack y Positioned
+    await db.insert('detail', {
+      'id': 203,
+      'subtopic_id': 's03t01l06',
+      'module': 'Jr',
+      'definition':
+          '`Stack` apila widgets uno encima de otro, como capas. El primer hijo queda al fondo y el último queda arriba.\n'
+              '\n'
+              'Con `Positioned` colocas un hijo en una posición exacta usando `top`, `bottom`, `left` y `right`. Con `Align` lo ubicas de forma relativa, por ejemplo en una esquina.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como pegar stickers sobre una foto: la foto es el fondo del `Stack` y cada sticker es un hijo que pegas encima en el lugar que quieras. Es ideal para badges de notificaciones, textos sobre imágenes o botones flotantes personalizados.',
+      'img_url': '',
+      'code_example': '''
+Stack(
+  children: [
+    const CircleAvatar(
+      radius: 30,
+      child: Icon(Icons.person),
+    ),
+    Positioned(
+      right: 0,
+      top: 0,
+      child: Container(
+        padding: const EdgeInsets.all(4),
+        decoration: const BoxDecoration(
+          color: Colors.red,
+          shape: BoxShape.circle,
+        ),
+        child: const Text('3', style: TextStyle(color: Colors.white)),
+      ),
+    ),
+  ],
+)
+''',
+    });
+  }
+
+  Future<void> _insertDetailsJrTopic2Level6(Database db) async {
+    // ListView
+    await db.insert('detail', {
+      'id': 204,
+      'subtopic_id': 's01t02l06',
+      'module': 'Jr',
+      'definition':
+          '`ListView` muestra una lista de widgets que se puede desplazar (scroll). Es la forma más sencilla de mostrar contenido que no cabe en la pantalla.\n'
+              '\n'
+              'Con el constructor por defecto le pasas una lista fija de `children`. Es perfecto para listas cortas como un menú de configuración.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Imagina un rollo de papel: aunque sea más largo que la mesa, puedes desenrollarlo y ver todo. `ListView` hace eso con tus widgets. Usa `ListTile` como hijo para obtener filas con título, subtítulo e íconos ya diseñados.',
+      'img_url': '',
+      'code_example': '''
+ListView(
+  padding: const EdgeInsets.all(8),
+  children: const [
+    ListTile(
+      leading: Icon(Icons.person),
+      title: Text('Perfil'),
+      subtitle: Text('Edita tu información'),
+    ),
+    ListTile(
+      leading: Icon(Icons.notifications),
+      title: Text('Notificaciones'),
+    ),
+    ListTile(
+      leading: Icon(Icons.logout),
+      title: Text('Cerrar sesión'),
+    ),
+  ],
+)
+''',
+    });
+
+    // ListView.builder
+    await db.insert('detail', {
+      'id': 205,
+      'subtopic_id': 's02t02l06',
+      'module': 'Jr',
+      'definition':
+          '`ListView.builder` crea los elementos de la lista **bajo demanda**: solo construye los que se ven en pantalla. Esto lo hace ideal para listas largas o que vienen de una base de datos o una API.\n'
+              '\n'
+              'Recibe un `itemCount` con el total de elementos y un `itemBuilder` que construye cada fila a partir de su índice.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como un restaurante que cocina cada plato cuando lo piden, en vez de preparar 1000 platos de una vez. Si tienes 1000 elementos y solo se ven 10, Flutter construye unos pocos y los va reemplazando al hacer scroll.',
+      'img_url': '',
+      'code_example': '''
+class ListaCursos extends StatelessWidget {
+  final List<String> cursos;
+
+  const ListaCursos({super.key, required this.cursos});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: cursos.length,
+      itemBuilder: (context, index) {
+        return ListTile(
+          leading: CircleAvatar(child: Text('\${index + 1}')),
+          title: Text(cursos[index]),
+        );
+      },
+    );
+  }
+}
+''',
+    });
+
+    // GridView
+    await db.insert('detail', {
+      'id': 206,
+      'subtopic_id': 's03t02l06',
+      'module': 'Jr',
+      'definition':
+          '`GridView` muestra elementos en una cuadrícula de filas y columnas, como una galería de fotos o un catálogo de productos.\n'
+              '\n'
+              '- `GridView.count` define un número fijo de columnas con `crossAxisCount`.\n'
+              '- `GridView.builder` construye las celdas bajo demanda, igual que `ListView.builder`.\n'
+              '- `SliverGridDelegateWithMaxCrossAxisExtent` ajusta las columnas al ancho de la pantalla.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como las cajas de huevos: cada huevo tiene su espacio y todos quedan ordenados en filas y columnas.',
+      'img_url': '',
+      'code_example': '''
+GridView.builder(
+  padding: const EdgeInsets.all(8),
+  itemCount: 20,
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 2,
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
+  ),
+  itemBuilder: (context, index) {
+    return Card(
+      child: Center(child: Text('Producto \$index')),
+    );
+  },
+)
+''',
+    });
+  }
+
+  Future<void> _insertDetailsJrTopic3Level6(Database db) async {
+    // MediaQuery
+    await db.insert('detail', {
+      'id': 207,
+      'subtopic_id': 's01t03l06',
+      'module': 'Jr',
+      'definition':
+          '`MediaQuery` te da información sobre la pantalla del dispositivo: su tamaño, la orientación, el padding del sistema y la escala de texto.\n'
+              '\n'
+              'Lo usas para que tu interfaz se adapte, por ejemplo calculando tamaños como un porcentaje del ancho de la pantalla con `MediaQuery.sizeOf(context)`.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como medir una pared antes de colgar un cuadro: primero preguntas cuánto espacio tienes y luego decides el tamaño. Así tu app se verá bien tanto en un teléfono pequeño como en una tablet.',
+      'img_url': '',
+      'code_example': '''
+@override
+Widget build(BuildContext context) {
+  final size = MediaQuery.sizeOf(context);
+  final esHorizontal =
+      MediaQuery.orientationOf(context) == Orientation.landscape;
+
+  return Container(
+    width: size.width * 0.8, // 80% del ancho de la pantalla
+    height: esHorizontal ? size.height * 0.5 : size.height * 0.3,
+    color: Colors.blue,
+  );
+}
+''',
+    });
+
+    // LayoutBuilder
+    await db.insert('detail', {
+      'id': 208,
+      'subtopic_id': 's02t03l06',
+      'module': 'Jr',
+      'definition':
+          '`LayoutBuilder` te dice cuánto espacio tiene disponible un widget dentro de su padre, no el tamaño total de la pantalla. Te entrega un objeto `BoxConstraints` con el ancho y alto máximos.\n'
+              '\n'
+              'Es la herramienta ideal para crear diseños que cambian según el espacio: por ejemplo, una lista en teléfonos y una cuadrícula en tablets.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              '`MediaQuery` te dice el tamaño de la casa; `LayoutBuilder` te dice el tamaño de la habitación donde vas a poner los muebles.',
+      'img_url': '',
+      'code_example': '''
+LayoutBuilder(
+  builder: (context, constraints) {
+    if (constraints.maxWidth > 600) {
+      // Tablet o pantalla ancha: dos columnas
+      return const Row(
+        children: [
+          Expanded(child: ListaDeChats()),
+          Expanded(flex: 2, child: DetalleChat()),
+        ],
+      );
+    }
+    // Teléfono: solo la lista
+    return const ListaDeChats();
+  },
+)
+''',
+    });
+
+    // SafeArea
+    await db.insert('detail', {
+      'id': 209,
+      'subtopic_id': 's03t03l06',
+      'module': 'Jr',
+      'definition':
+          '`SafeArea` agrega el espacio necesario para que tu contenido no quede tapado por partes del sistema como el notch, la barra de estado o la barra de navegación inferior.\n'
+              '\n'
+              'Puedes elegir qué lados proteger con `top`, `bottom`, `left` y `right`.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como dejar margen al escribir en una hoja con perforaciones: si escribes justo en el borde, parte del texto se pierde en los huecos. `SafeArea` te deja ese margen automáticamente en cada dispositivo.',
+      'img_url': '',
+      'code_example': '''
+Scaffold(
+  body: SafeArea(
+    child: Column(
+      children: const [
+        Text('Este texto no quedará debajo del notch'),
+        Expanded(child: Placeholder()),
+      ],
+    ),
+  ),
+)
+''',
+    });
+  }
+
+  // ---- Nivel 8 (nuevo)
+  Future<void> insertDetailsJrLevel8(Database db) async {
+    try {
+      await _insertDetailsJrTopic1Level8(db); // Navigator
+      await _insertDetailsJrTopic2Level8(db); // Pasar datos entre pantallas
+      await _insertDetailsJrTopic3Level8(db); // Diálogos y hojas
+    } catch (e) {
+      debugPrint("Error inserting details jr level 8: $e");
+    }
+  }
+
+  Future<void> _insertDetailsJrTopic1Level8(Database db) async {
+    // Navigator.push y pop
+    await db.insert('detail', {
+      'id': 210,
+      'subtopic_id': 's01t01l08',
+      'module': 'Jr',
+      'definition':
+          '`Navigator` maneja las pantallas de tu app como una **pila**. Con `Navigator.push` pones una pantalla nueva encima y con `Navigator.pop` quitas la de arriba para volver a la anterior.\n'
+              '\n'
+              'Cada pantalla se envuelve en una `MaterialPageRoute`, que además aplica la animación de transición de la plataforma.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como una pila de platos: el último que pones es el primero que quitas. Cuando el usuario toca la flecha de atrás, Flutter hace `pop` y aparece la pantalla que estaba debajo.',
+      'img_url': '',
+      'code_example': '''
+// Ir a la pantalla de detalle
+ElevatedButton(
+  onPressed: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const DetalleScreen()),
+    );
+  },
+  child: const Text('Ver detalle'),
+)
+
+// Dentro de DetalleScreen: volver
+ElevatedButton(
+  onPressed: () => Navigator.pop(context),
+  child: const Text('Volver'),
+)
+''',
+    });
+
+    // pushReplacement y pushAndRemoveUntil
+    await db.insert('detail', {
+      'id': 211,
+      'subtopic_id': 's02t01l08',
+      'module': 'Jr',
+      'definition':
+          'A veces no quieres que el usuario pueda volver a la pantalla anterior.\n'
+              '\n'
+              '- `pushReplacement` reemplaza la pantalla actual por la nueva. Útil al salir de una pantalla de carga o de login.\n'
+              '- `pushAndRemoveUntil` agrega la nueva pantalla y elimina las anteriores hasta que se cumpla una condición. Con `(route) => false` borra todo el historial.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Después de iniciar sesión no tiene sentido que el botón atrás te devuelva al login. Con estos métodos cambias el plato de la pila en lugar de apilar uno nuevo.',
+      'img_url': '',
+      'code_example': '''
+// Desde la pantalla de carga al Home (no se puede volver)
+Navigator.pushReplacement(
+  context,
+  MaterialPageRoute(builder: (context) => const HomeScreen()),
+);
+
+// Al cerrar sesión: limpiar todo el historial
+Navigator.pushAndRemoveUntil(
+  context,
+  MaterialPageRoute(builder: (context) => const LoginScreen()),
+  (route) => false,
+);
+''',
+    });
+
+    // Controlar el botón atrás con PopScope
+    await db.insert('detail', {
+      'id': 212,
+      'subtopic_id': 's03t01l08',
+      'module': 'Jr',
+      'definition':
+          '`PopScope` te permite decidir qué pasa cuando el usuario intenta salir de una pantalla con el botón o gesto de atrás del sistema.\n'
+              '\n'
+              '- `canPop: false` bloquea el regreso automático.\n'
+              '- `onPopInvokedWithResult` se ejecuta cuando se intenta volver, para que puedas mostrar una confirmación.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Si el usuario está a mitad de un examen o llenando un formulario, es mejor preguntar "¿Seguro que quieres salir?" antes de perder su progreso.',
+      'img_url': '',
+      'code_example': '''
+PopScope(
+  canPop: false,
+  onPopInvokedWithResult: (didPop, result) async {
+    if (didPop) return;
+    final salir = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('¿Salir del examen?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('No'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Sí'),
+          ),
+        ],
+      ),
+    );
+    if (salir == true && context.mounted) Navigator.pop(context);
+  },
+  child: const ExamenBody(),
+)
+''',
+    });
+  }
+
+  Future<void> _insertDetailsJrTopic2Level8(Database db) async {
+    // Enviar datos por el constructor
+    await db.insert('detail', {
+      'id': 213,
+      'subtopic_id': 's01t02l08',
+      'module': 'Jr',
+      'definition':
+          'La forma más simple de enviar información a otra pantalla es pasarla como parámetro en su constructor.\n'
+              '\n'
+              'La pantalla destino declara los datos que necesita como propiedades `final` y los marca como `required`.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como entregarle una carpeta a un compañero cuando le pasas un trabajo: la pantalla nueva recibe todo lo que necesita desde el momento en que se crea.',
+      'img_url': '',
+      'code_example': '''
+class DetalleProducto extends StatelessWidget {
+  final String nombre;
+  final double precio;
+
+  const DetalleProducto({
+    super.key,
+    required this.nombre,
+    required this.precio,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(nombre)),
+      body: Center(child: Text('Precio: USD \$precio')),
+    );
+  }
+}
+
+// Navegar enviando los datos
+Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => const DetalleProducto(nombre: 'Teclado', precio: 50),
+  ),
+);
+''',
+    });
+
+    // Devolver resultados con pop
+    await db.insert('detail', {
+      'id': 214,
+      'subtopic_id': 's02t02l08',
+      'module': 'Jr',
+      'definition':
+          '`Navigator.push` devuelve un `Future` que se completa cuando la pantalla nueva se cierra. Si esa pantalla llama a `Navigator.pop(context, valor)`, el valor llega de vuelta a la pantalla anterior.\n'
+              '\n'
+              'Es útil para pantallas de selección: elegir un color, una ciudad o confirmar una acción.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como mandar a alguien a la tienda: lo envías con `push`, esperas con `await` y cuando vuelve con `pop` te entrega lo que compró.',
+      'img_url': '',
+      'code_example': '''
+// Pantalla que pide el dato
+Future<void> elegirCiudad(BuildContext context) async {
+  final ciudad = await Navigator.push<String>(
+    context,
+    MaterialPageRoute(builder: (context) => const SelectorCiudad()),
+  );
+  if (ciudad != null) {
+    debugPrint('Ciudad elegida: \$ciudad');
+  }
+}
+
+// Dentro de SelectorCiudad
+ListTile(
+  title: const Text('Bogotá'),
+  onTap: () => Navigator.pop(context, 'Bogotá'),
+)
+''',
+    });
+
+    // Rutas nombradas y argumentos
+    await db.insert('detail', {
+      'id': 215,
+      'subtopic_id': 's03t02l08',
+      'module': 'Jr',
+      'definition':
+          'Las rutas nombradas te permiten navegar usando un texto como `/detalle` en vez de crear la pantalla en cada lugar. Se definen en la propiedad `routes` de `MaterialApp`.\n'
+              '\n'
+              'Para enviar datos usas el parámetro `arguments` y los lees en la pantalla destino con `ModalRoute.of(context)`.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como tener direcciones de casas: en lugar de describir el camino cada vez, solo dices "llévame a /perfil". Para apps grandes se recomienda `go_router`, que verás en el nivel Mid.',
+      'img_url': '',
+      'code_example': '''
+MaterialApp(
+  initialRoute: '/',
+  routes: {
+    '/': (context) => const HomeScreen(),
+    '/perfil': (context) => const PerfilScreen(),
+  },
+);
+
+// Navegar con argumentos
+Navigator.pushNamed(context, '/perfil', arguments: 'carlos26');
+
+// Leer los argumentos en PerfilScreen
+final usuario = ModalRoute.of(context)!.settings.arguments as String;
+''',
+    });
+  }
+
+  Future<void> _insertDetailsJrTopic3Level8(Database db) async {
+    // AlertDialog
+    await db.insert('detail', {
+      'id': 216,
+      'subtopic_id': 's01t03l08',
+      'module': 'Jr',
+      'definition':
+          '`AlertDialog` muestra una ventana emergente sobre la pantalla para avisar algo o pedir una confirmación. Se abre con la función `showDialog`.\n'
+              '\n'
+              'Tiene un `title`, un `content` y una lista de `actions` (normalmente botones). Para cerrarlo se usa `Navigator.pop`, porque un diálogo también es una ruta en la pila.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como cuando alguien te toca el hombro para preguntarte algo importante: detiene lo que estás haciendo hasta que respondes.',
+      'img_url': '',
+      'code_example': '''
+Future<void> confirmarBorrado(BuildContext context) async {
+  final confirmado = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Borrar progreso'),
+      content: const Text('Esta acción no se puede deshacer.'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: const Text('Cancelar'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: const Text('Borrar'),
+        ),
+      ],
+    ),
+  );
+  debugPrint('Confirmado: \$confirmado');
+}
+''',
+    });
+
+    // showModalBottomSheet
+    await db.insert('detail', {
+      'id': 217,
+      'subtopic_id': 's02t03l08',
+      'module': 'Jr',
+      'definition':
+          '`showModalBottomSheet` muestra un panel que sube desde la parte inferior de la pantalla. Es muy usado para menús de opciones, filtros o acciones rápidas.\n'
+              '\n'
+              'Con `isScrollControlled: true` puede ocupar más de la mitad de la pantalla, y con `showDragHandle: true` muestra la barrita para arrastrarlo.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como un cajón que se abre desde abajo: muestra opciones sin sacarte de la pantalla en la que estás.',
+      'img_url': '',
+      'code_example': '''
+showModalBottomSheet(
+  context: context,
+  showDragHandle: true,
+  builder: (context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ListTile(
+          leading: const Icon(Icons.share),
+          title: const Text('Compartir'),
+          onTap: () => Navigator.pop(context),
+        ),
+        ListTile(
+          leading: const Icon(Icons.delete),
+          title: const Text('Eliminar'),
+          onTap: () => Navigator.pop(context),
+        ),
+      ],
+    );
+  },
+);
+''',
+    });
+
+    // SnackBar
+    await db.insert('detail', {
+      'id': 218,
+      'subtopic_id': 's03t03l08',
+      'module': 'Jr',
+      'definition':
+          'Un `SnackBar` es un mensaje corto que aparece en la parte inferior de la pantalla y desaparece solo después de unos segundos. Se muestra con `ScaffoldMessenger.of(context).showSnackBar`.\n'
+              '\n'
+              'Puede incluir una acción, como "Deshacer", para revertir lo que el usuario acaba de hacer.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como una notificación discreta: confirma que algo pasó ("Guardado ✅") sin interrumpir al usuario como lo haría un diálogo.',
+      'img_url': '',
+      'code_example': '''
+ScaffoldMessenger.of(context).showSnackBar(
+  SnackBar(
+    content: const Text('Nota eliminada'),
+    duration: const Duration(seconds: 3),
+    action: SnackBarAction(
+      label: 'Deshacer',
+      onPressed: () {
+        // Restaurar la nota eliminada
+      },
+    ),
+  ),
+);
+''',
+    });
+  }
+
+  // ---- Nivel 9 (nuevo)
+  Future<void> insertDetailsJrLevel9(Database db) async {
+    try {
+      await _insertDetailsJrTopic1Level9(db); // Campos de texto
+      await _insertDetailsJrTopic2Level9(db); // Formularios y validación
+      await _insertDetailsJrTopic3Level9(db); // Controles e interacción
+    } catch (e) {
+      debugPrint("Error inserting details jr level 9: $e");
+    }
+  }
+
+  Future<void> _insertDetailsJrTopic1Level9(Database db) async {
+    // TextField y TextEditingController
+    await db.insert('detail', {
+      'id': 219,
+      'subtopic_id': 's01t01l09',
+      'module': 'Jr',
+      'definition':
+          '`TextField` es el widget para que el usuario escriba texto. Para leer o modificar lo que escribió se usa un `TextEditingController`.\n'
+              '\n'
+              'El controlador se crea en un `StatefulWidget` y se debe liberar en `dispose()` para no desperdiciar memoria. También puedes reaccionar a cada cambio con `onChanged`.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'El `TextField` es la caja donde escribes y el controlador es la persona que puede leer lo que hay en la caja en cualquier momento, o incluso borrarlo.',
+      'img_url': '',
+      'code_example': '''
+class BuscadorScreen extends StatefulWidget {
+  const BuscadorScreen({super.key});
+
+  @override
+  State<BuscadorScreen> createState() => _BuscadorScreenState();
+}
+
+class _BuscadorScreenState extends State<BuscadorScreen> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        TextField(controller: _controller),
+        ElevatedButton(
+          onPressed: () => debugPrint('Buscar: \${_controller.text}'),
+          child: const Text('Buscar'),
+        ),
+      ],
+    );
+  }
+}
+''',
+    });
+
+    // InputDecoration
+    await db.insert('detail', {
+      'id': 220,
+      'subtopic_id': 's02t01l09',
+      'module': 'Jr',
+      'definition':
+          '`InputDecoration` define cómo se ve un campo de texto: la etiqueta, el texto de ayuda, los íconos, el borde y el mensaje de error.\n'
+              '\n'
+              '- `labelText`: etiqueta que sube cuando el campo tiene foco.\n'
+              '- `hintText`: ejemplo de lo que se debe escribir.\n'
+              '- `prefixIcon` y `suffixIcon`: íconos al inicio y al final.\n'
+              '- `border`: estilo del borde, por ejemplo `OutlineInputBorder`.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es la ropa del campo de texto: no cambia lo que hace, pero sí lo fácil que es entender qué debe escribir el usuario.',
+      'img_url': '',
+      'code_example': '''
+TextField(
+  decoration: InputDecoration(
+    labelText: 'Correo electrónico',
+    hintText: 'ejemplo@correo.com',
+    prefixIcon: const Icon(Icons.email),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+    ),
+  ),
+)
+''',
+    });
+
+    // Tipos de teclado y obscureText
+    await db.insert('detail', {
+      'id': 221,
+      'subtopic_id': 's03t01l09',
+      'module': 'Jr',
+      'definition':
+          'Puedes adaptar el teclado al tipo de dato que el usuario debe escribir con `keyboardType`, lo que mejora mucho la experiencia.\n'
+              '\n'
+              '- `TextInputType.emailAddress` muestra la @.\n'
+              '- `TextInputType.number` muestra solo números.\n'
+              '- `TextInputType.phone` muestra el teclado telefónico.\n'
+              '\n'
+              'Para contraseñas usa `obscureText: true`, que oculta los caracteres. Con `textInputAction` cambias el botón de Enter por "Siguiente" o "Listo".\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Si pides un número de teléfono y aparece el teclado de letras, el usuario se frustra. Dale la herramienta correcta para cada campo.',
+      'img_url': '',
+      'code_example': '''
+Column(
+  children: const [
+    TextField(
+      keyboardType: TextInputType.emailAddress,
+      textInputAction: TextInputAction.next,
+      decoration: InputDecoration(labelText: 'Correo'),
+    ),
+    TextField(
+      obscureText: true,
+      textInputAction: TextInputAction.done,
+      decoration: InputDecoration(labelText: 'Contraseña'),
+    ),
+  ],
+)
+''',
+    });
+  }
+
+  Future<void> _insertDetailsJrTopic2Level9(Database db) async {
+    // Form y GlobalKey<FormState>
+    await db.insert('detail', {
+      'id': 222,
+      'subtopic_id': 's01t02l09',
+      'module': 'Jr',
+      'definition':
+          '`Form` agrupa varios campos para validarlos y guardarlos juntos. Para controlarlo se le asigna una `GlobalKey<FormState>`.\n'
+              '\n'
+              'Con `_formKey.currentState!.validate()` se ejecutan las validaciones de todos los campos a la vez y devuelve `true` solo si todos son válidos.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como el profesor que revisa todo el examen de una vez en lugar de pregunta por pregunta: si alguna está mal, te lo marca y no te deja entregar.',
+      'img_url': '',
+      'code_example': '''
+final _formKey = GlobalKey<FormState>();
+
+@override
+Widget build(BuildContext context) {
+  return Form(
+    key: _formKey,
+    child: Column(
+      children: [
+        TextFormField(decoration: const InputDecoration(labelText: 'Nombre')),
+        ElevatedButton(
+          onPressed: () {
+            if (_formKey.currentState!.validate()) {
+              debugPrint('Formulario válido, enviando...');
+            }
+          },
+          child: const Text('Enviar'),
+        ),
+      ],
+    ),
+  );
+}
+''',
+    });
+
+    // TextFormField y validator
+    await db.insert('detail', {
+      'id': 223,
+      'subtopic_id': 's02t02l09',
+      'module': 'Jr',
+      'definition':
+          '`TextFormField` es un `TextField` preparado para trabajar dentro de un `Form`. Su propiedad `validator` recibe el texto escrito y devuelve:\n'
+              '\n'
+              '- `null` si el valor es válido.\n'
+              '- Un `String` con el mensaje de error si no lo es.\n'
+              '\n'
+              'Con `autovalidateMode: AutovalidateMode.onUserInteraction` el error se muestra mientras el usuario escribe.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'El `validator` es el portero de la discoteca: si cumples las reglas te deja pasar (`null`), si no, te dice exactamente por qué no puedes entrar.',
+      'img_url': '',
+      'code_example': '''
+TextFormField(
+  keyboardType: TextInputType.emailAddress,
+  decoration: const InputDecoration(labelText: 'Correo'),
+  autovalidateMode: AutovalidateMode.onUserInteraction,
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return 'El correo es obligatorio';
+    }
+    if (!value.contains('@')) {
+      return 'Escribe un correo válido';
+    }
+    return null; // Válido
+  },
+)
+''',
+    });
+
+    // Manejo del foco con FocusNode
+    await db.insert('detail', {
+      'id': 224,
+      'subtopic_id': 's03t02l09',
+      'module': 'Jr',
+      'definition':
+          'El **foco** indica qué campo está recibiendo lo que escribe el usuario. Con `FocusNode` puedes controlarlo desde el código.\n'
+              '\n'
+              '- `FocusScope.of(context).requestFocus(nodo)` mueve el foco a otro campo.\n'
+              '- `FocusScope.of(context).unfocus()` cierra el teclado.\n'
+              '\n'
+              'Como el controlador de texto, un `FocusNode` también se libera en `dispose()`.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Al presionar "Siguiente" en el teclado, lo ideal es saltar al próximo campo automáticamente en vez de obligar al usuario a tocarlo.',
+      'img_url': '',
+      'code_example': '''
+final _passwordFocus = FocusNode();
+
+@override
+void dispose() {
+  _passwordFocus.dispose();
+  super.dispose();
+}
+
+// En el build
+TextField(
+  textInputAction: TextInputAction.next,
+  onSubmitted: (_) =>
+      FocusScope.of(context).requestFocus(_passwordFocus),
+  decoration: const InputDecoration(labelText: 'Usuario'),
+),
+TextField(
+  focusNode: _passwordFocus,
+  obscureText: true,
+  onSubmitted: (_) => FocusScope.of(context).unfocus(),
+  decoration: const InputDecoration(labelText: 'Contraseña'),
+),
+''',
+    });
+  }
+
+  Future<void> _insertDetailsJrTopic3Level9(Database db) async {
+    // Checkbox, Switch y Radio
+    await db.insert('detail', {
+      'id': 225,
+      'subtopic_id': 's01t03l09',
+      'module': 'Jr',
+      'definition':
+          'Estos controles permiten al usuario elegir opciones sin escribir:\n'
+              '\n'
+              '- `Checkbox`: marcar o desmarcar, por ejemplo aceptar términos.\n'
+              '- `Switch`: activar o desactivar una función, como el modo oscuro.\n'
+              '- `Radio`: elegir una sola opción de un grupo.\n'
+              '\n'
+              'Todos funcionan igual: reciben un `value` y un `onChanged`. Tú guardas el valor en el estado y lo actualizas con `setState`.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Son los interruptores de la casa: el widget solo dibuja el interruptor, pero eres tú quien recuerda si la luz está encendida o apagada.',
+      'img_url': '',
+      'code_example': '''
+bool _modoOscuro = false;
+bool _aceptaTerminos = false;
+
+// En el build
+SwitchListTile(
+  title: const Text('Modo oscuro'),
+  value: _modoOscuro,
+  onChanged: (valor) => setState(() => _modoOscuro = valor),
+),
+CheckboxListTile(
+  title: const Text('Acepto los términos'),
+  value: _aceptaTerminos,
+  onChanged: (valor) => setState(() => _aceptaTerminos = valor ?? false),
+),
+''',
+    });
+
+    // DropdownButton
+    await db.insert('detail', {
+      'id': 226,
+      'subtopic_id': 's02t03l09',
+      'module': 'Jr',
+      'definition':
+          '`DropdownButton` muestra una lista desplegable para elegir una opción. Cada opción es un `DropdownMenuItem` con su `value` y su `child` (lo que se ve).\n'
+              '\n'
+              'Igual que los demás controles, guarda el valor seleccionado en el estado. Dentro de un `Form` puedes usar `DropdownButtonFormField` para validarlo.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Es como el menú de un restaurante que se abre al tocarlo: ves todas las opciones, eliges una y el menú se cierra mostrando tu elección.',
+      'img_url': '',
+      'code_example': '''
+String _nivel = 'Jr';
+
+DropdownButton<String>(
+  value: _nivel,
+  items: const [
+    DropdownMenuItem(value: 'Jr', child: Text('Junior')),
+    DropdownMenuItem(value: 'Mid', child: Text('Semi senior')),
+    DropdownMenuItem(value: 'Sr', child: Text('Senior')),
+  ],
+  onChanged: (valor) {
+    if (valor != null) setState(() => _nivel = valor);
+  },
+)
+''',
+    });
+
+    // GestureDetector e InkWell
+    await db.insert('detail', {
+      'id': 227,
+      'subtopic_id': 's03t03l09',
+      'module': 'Jr',
+      'definition':
+          'Para que cualquier widget responda a toques y gestos se envuelve en `GestureDetector` o `InkWell`.\n'
+              '\n'
+              '- `GestureDetector` detecta muchos gestos: `onTap`, `onDoubleTap`, `onLongPress`, arrastres y más. No muestra ningún efecto visual.\n'
+              '- `InkWell` detecta toques y muestra el efecto de onda (ripple) de Material. Necesita un `Material` como ancestro.\n'
+              '\n'
+              'En otras palabras... 😅\n'
+              '\n'
+              'Convierten cualquier cosa en un botón: una tarjeta, una imagen o un texto. Usa `InkWell` cuando quieras que el usuario vea que tocó algo.',
+      'img_url': '',
+      'code_example': '''
+// Tarjeta con efecto ripple al tocarla
+Card(
+  clipBehavior: Clip.antiAlias,
+  child: InkWell(
+    onTap: () => debugPrint('Tarjeta tocada'),
+    child: const Padding(
+      padding: EdgeInsets.all(16),
+      child: Text('Curso de Flutter'),
+    ),
+  ),
+)
+
+// Imagen que reacciona a doble toque
+GestureDetector(
+  onDoubleTap: () => debugPrint('¡Me gusta!'),
+  onLongPress: () => debugPrint('Opciones'),
+  child: Image.asset('assets/images/logo.jpg', width: 120),
+)
 ''',
     });
   }

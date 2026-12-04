@@ -9,7 +9,10 @@ import 'package:rutas_flutter/features/list_items/data/datasources/topic_local_d
 
 class LocalDatabaseHelper {
   Database? _database;
-  int dbVersion = 1;
+  // El contenido (niveles, temas, subtemas, detalles) solo se inserta en onCreate,
+  // así que cada cambio de contenido usa un archivo nuevo.
+  // v2: nueva cronología de niveles y 9 niveles nuevos (app 1.0.7).
+  int dbVersion = 2;
 
   Future<Database> getDatabase() async {
     if (_database != null) return _database!;
@@ -21,6 +24,11 @@ class LocalDatabaseHelper {
     try {
       final dbPath = await getDatabasesPath();
       final String dbName = 'rutas_flutter_db_$dbVersion.db';
+
+      // Borrar las versiones anteriores del contenido (no guardan progreso)
+      for (int v = 1; v < dbVersion; v++) {
+        await deleteDatabase(join(dbPath, 'rutas_flutter_db_$v.db'));
+      }
 
       return await openDatabase(
         join(dbPath, dbName),
