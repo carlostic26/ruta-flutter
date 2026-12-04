@@ -33,7 +33,6 @@ Future<void> loadOpenAd() async {
           isAdLoaded = false;
         },
       ),
-      orientation: AppOpenAd.orientationPortrait,
     );
   } catch (e) {
     //print('Error loading open ad: $e');

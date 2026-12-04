@@ -59,7 +59,7 @@ class AdBannerNotifierResult extends StateNotifier<AdBannerStateResult> {
 
       // Obtener el tamaño adaptativo
       final adSize =
-          await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
+          await AdSize.getLargeAnchoredAdaptiveBannerAdSize(
         MediaQuery.of(context).size.width.truncate(),
       );
 
